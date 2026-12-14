@@ -1,6 +1,6 @@
 # Atop Design System
 
-[Open the guide](https://itsgracefrancia.github.io/AtopDesignSystem/) · [Components](https://itsgracefrancia.github.io/AtopDesignSystem/#/components) · [Widget inventory](https://itsgracefrancia.github.io/AtopDesignSystem/#/inventory/widgets) · [Settings menu](https://itsgracefrancia.github.io/AtopDesignSystem/#/inventory/settings)
+[Open the guide](https://itsgracefrancia.github.io/AtopDesignSystem/index.html) · [Components](https://itsgracefrancia.github.io/AtopDesignSystem/#/components) · [Widget inventory](https://itsgracefrancia.github.io/AtopDesignSystem/#/inventory/widgets) · [Settings menu](https://itsgracefrancia.github.io/AtopDesignSystem/#/inventory/settings)
 
 Atop’s design reference for the macOS notch, dashboard and agent conversations. This repository holds the original documentation, tokens and interactive web examples. It is independent of the Atop application.
 
@@ -46,6 +46,8 @@ Use ⌘ K, Ctrl K or / for search. Use arrow keys and Return to visit a result, 
 3. Use the supported Markdown subset of headings, paragraphs, lists, tables, links, code spans and notes. Leave a blank line between blocks. A line such as `::demo approval` inserts a local specimen. See [content rendering](assets/content.js) for the available blocks.
 4. Run the checks. Inspect the affected pages with a keyboard, missing data, both themes and a narrow viewport. Test the return path and failure states.
 5. Review the public diff and merge the documentation change into `main`. GitHub Pages serves the root of that branch.
+
+After Pages finishes deploying, run `node scripts/check-live.mjs` against the matching checkout. It compares the published pages and assets to their local bytes with and without compression. Both the project root and direct homepage must return the full document.
 
 ## Public content
 

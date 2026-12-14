@@ -41,6 +41,7 @@ svg.ico {display:inline-block; flex:none; vertical-align:middle}
 .plain:hover {background:var(--track); color:var(--ink)}
 .brand {color:var(--ink); gap:9px; font-size:20px; letter-spacing:-.045em; white-space:nowrap}
 .brand:hover {text-decoration:none}
+.brand img {width:39px; height:39px; object-fit:contain}
 .brand strong {font-weight:710}
 .brand span {border-radius:6px; background:var(--track); color:var(--body); font-size:12px; letter-spacing:-.01em; font-weight:560; padding:2px 8px; margin-left:1px}
 .actions {gap:16px}

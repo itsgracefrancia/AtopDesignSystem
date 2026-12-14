@@ -2,6 +2,7 @@
 import {readFileSync, readdirSync, existsSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
 import {strict as assert} from 'node:assert'
 const base=fileURLToPath(new URL('../',import.meta.url))
 const read=path=>readFileSync(base+path,'utf8')
@@ -86,6 +87,11 @@ check(checks.every(([label,items])=>label&&items.length),'Malformed review check
 for(const m of read('index.html').matchAll(/(?:href|src)="\.\/([^"]+)"/g))check(existsSync(base+m[1]),'Missing asset '+m[1])
 for(const path of paths.filter(f=>f.endsWith('.js')))execFileSync(process.execPath,['--check',base+path])
 for(const f of paths){
+  if(f==='assets/atop.png'){
+    const hash=createHash('sha256').update(readFileSync(base+f)).digest('hex')
+    check(hash==='6b1f471682ad74faae41675bdd863fd950dbb9f65a572e77d07278a0677b310a','Check application artwork before changing the identity reference')
+    continue
+  }
   const text=read(f)
   check(!text.includes('\0'),'Binary content needs manual review in '+f)
   check(!/(?:github_pat_|gh[pousr]_|sk-)[a-zA-Z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(text),'Review potential credential in '+f)
