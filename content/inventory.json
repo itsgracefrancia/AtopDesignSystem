@@ -1,0 +1,134 @@
+{
+  "settings": [
+    {
+      "section": "Preferences",
+      "items": [
+        "General",
+        "Appearance",
+        "Displays",
+        "Shortcuts",
+        "Privacy"
+      ]
+    },
+    {
+      "section": "Atop",
+      "items": [
+        "Agents",
+        "Connections",
+        "Dashboard",
+        "Music",
+        "Calendar",
+        "Clock",
+        "Services"
+      ]
+    },
+    {
+      "section": "Management",
+      "items": [
+        "Files",
+        "Storage",
+        "Updates"
+      ]
+    }
+  ],
+  "general": [
+    [
+      "Startup",
+      "Open at login, including the state where macOS requires approval."
+    ],
+    [
+      "Open the notch",
+      "Progressive, Click and Hover appear in the reference states."
+    ],
+    [
+      "Close the notch",
+      "Contextual, pointer exit and clicking outside are represented. A close delay of 400 ms is one example."
+    ],
+    [
+      "Power",
+      "Prevent idle system sleep on battery or on external power. Automatic follows local agent work. The display may still sleep. Individual agent choices take priority."
+    ],
+    [
+      "Setup and support",
+      "Show Setup or Resume Setup, Licenses and Support Atop. The support link can fail to open."
+    ],
+    [
+      "Window size",
+      "The General pane has minimum-size and collapsed-sidebar examples."
+    ]
+  ],
+  "widgets": [
+    {
+      "name": "AI Agents",
+      "group": "Agents",
+      "icon": "users",
+      "coverage": "One agent shows recent activity. Multiple agents share a roster with a distinct session action per person.",
+      "options": "Optional task summaries and agent sorting appear in the current editor.",
+      "phase": "Selected layout",
+      "route": "components/agents"
+    },
+    {
+      "name": "Pinned agent",
+      "group": "Agents",
+      "icon": "pin",
+      "coverage": "A named agent can appear independently. A pinned agent can also be offline.",
+      "options": "The relationship between pinned and roster widgets needs a design review.",
+      "phase": "Inventory",
+      "route": "inventory/agents"
+    },
+    {
+      "name": "Calendar",
+      "group": "Built-in",
+      "icon": "calendar",
+      "coverage": "The dashboard includes an access prompt. Other recorded states include agenda, month, combined layout, no upcoming events, cached data and denied access.",
+      "options": "Event end times and calendar layout. The combined view has a width constraint.",
+      "phase": "In context",
+      "route": "inventory/time"
+    },
+    {
+      "name": "Music & Media",
+      "group": "Built-in",
+      "icon": "music",
+      "coverage": "The dashboard includes Not Playing. Other states cover pause, seek, missing artwork, unknown duration and a disconnected source.",
+      "options": "Show the remaining time. Compact and expanded player states need review.",
+      "phase": "In context",
+      "route": "inventory/time"
+    },
+    {
+      "name": "Clock",
+      "group": "Built-in",
+      "icon": "clock",
+      "coverage": "Time, timers, alarms, stopwatch laps and focus intervals. A timer can be running, paused or finished.",
+      "options": "Seconds, a default timer and different widget sizes.",
+      "phase": "Inventory",
+      "route": "inventory/time"
+    },
+    {
+      "name": "System Monitor",
+      "group": "Built-in",
+      "icon": "activity",
+      "coverage": "CPU, memory, graphics and network readings. The reference includes waiting for values and a missing graphics reading.",
+      "options": "Network units in bits per second. Unavailable metrics need a review.",
+      "phase": "Inventory",
+      "route": "inventory/widgets:custom-and-protected-content"
+    },
+    {
+      "name": "Temporary widget",
+      "group": "Custom",
+      "icon": "box",
+      "coverage": "An incoming widget can appear in a preview, on another page or on another profile. A temporary placement can be kept.",
+      "options": "Show the heading, keep the widget or review its access.",
+      "phase": "Inventory",
+      "route": "inventory/widgets:custom-and-protected-content"
+    },
+    {
+      "name": "Saved widget",
+      "group": "Custom",
+      "icon": "grid",
+      "coverage": "A kept widget can have multiple placements. Missing sources and revoked access have their own states.",
+      "options": "Show the heading and review access. Placement and permission are separate questions.",
+      "phase": "Inventory",
+      "route": "inventory/widgets:custom-and-protected-content"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "name": "Atop",
+  "version": "0.1",
+  "updated": "2026-12-13",
+  "repo": "https://github.com/itsgracefrancia/AtopDesignSystem",
+  "sections": [
+    {
+      "id": "get-started",
+      "label": "Get started",
+      "icon": "compass",
+      "pages": [
+        {
+          "path": "get-started",
+          "label": "Overview",
+          "title": "Atop Design System",
+          "lead": "Guidance for designing the macOS notch, dashboard and agent conversations. Explore a component, follow a complete interaction or check a design before review.",
+          "phase": "guide",
+          "keywords": "home start design language standards",
+          "file": "pages/get-started.md"
+        },
+        {
+          "path": "get-started/build",
+          "label": "Design a surface",
+          "title": "Design a surface",
+          "lead": "Start with the person’s task. Decide which information earns space before picking a control.",
+          "phase": "guide",
+          "keywords": "layout composition macOS new screen",
+          "file": "pages/get-started/build.md"
+        },
+        {
+          "path": "get-started/checklist",
+          "label": "Review checklist",
+          "title": "Review checklist",
+          "lead": "Use this list at actual size before handing a design to engineering. Checks stay on this device.",
+          "phase": "guide",
+          "keywords": "QA accessibility review acceptance criteria",
+          "file": "pages/get-started/checklist.md"
+        },
+        {
+          "path": "get-started/maintain",
+          "label": "Maintain the guide",
+          "title": "Maintain the guide",
+          "lead": "Keep the working designs, component examples and documented decisions in step.",
+          "phase": "guide",
+          "keywords": "edit source governance release workflow publishing add component",
+          "file": "pages/get-started/maintain.md"
+        }
+      ]
+    },
+    {
+      "id": "foundations",
+      "label": "Foundations",
+      "icon": "layers",
+      "pages": [
+        {
+          "path": "foundations",
+          "label": "Overview",
+          "title": "Foundations",
+          "lead": "The few shared decisions behind the shape, hierarchy and behavior of Atop surfaces.",
+          "phase": "guide",
+          "keywords": "design language principles",
+          "file": "pages/foundations.md"
+        },
+        {
+          "path": "foundations/tokens",
+          "label": "Token reference",
+          "title": "Token reference",
+          "lead": "Inspect and copy values used by the working designs. Measurements are in logical points at 1×.",
+          "phase": "review",
+          "keywords": "variables primitives sizes thickness stroke values CSS",
+          "file": "pages/foundations/tokens.md"
+        },
+        {
+          "path": "foundations/colour",
+          "label": "Color & materials",
+          "title": "Color & materials",
+          "lead": "Black connects the sheet to the hardware. Translucent layers group content, while color signals meaningful changes.",
+          "phase": "review",
+          "keywords": "colour surface glass palette approval contrast dark light",
+          "file": "pages/foundations/colour.md"
+        },
+        {
+          "path": "foundations/type",
+          "label": "Typography & writing",
+          "title": "Typography & writing",
+          "lead": "Use the system typeface and a small set of roles. Write for the moment a person is deciding what to do.",
+          "phase": "review",
+          "keywords": "type text copy writing content truncation labels fonts",
+          "file": "pages/foundations/type.md"
+        },
+        {
+          "path": "foundations/layout",
+          "label": "Shape & spacing",
+          "title": "Shape & spacing",
+          "lead": "Use the center of the current display as the horizontal anchor. Keep the upper edge fixed as the surface changes size.",
+          "phase": "review",
+          "keywords": "geometry padding spacing radius display corners top y = 0 margins",
+          "file": "pages/foundations/layout.md"
+        },
+        {
+          "path": "foundations/icons",
+          "label": "Iconography",
+          "title": "Iconography",
+          "lead": "Let the symbol describe the action. Keep navigation, decisions and status distinct.",
+          "phase": "review",
+          "keywords": "icons SF Symbols chevron pin hand",
+          "file": "pages/foundations/icons.md"
+        },
+        {
+          "path": "foundations/motion",
+          "label": "Motion",
+          "title": "Motion",
+          "lead": "Make each transition preserve the position of the display edge and the user’s place in the conversation.",
+          "phase": "review",
+          "keywords": "animation transition duration reduce",
+          "file": "pages/foundations/motion.md"
+        },
+        {
+          "path": "foundations/access",
+          "label": "Accessibility & privacy",
+          "title": "Accessibility & privacy",
+          "lead": "Keep the action understandable without color, a pointer or a translucent background. Keep personal data out of examples.",
+          "phase": "review",
+          "keywords": "voiceover keyboard privacy contrast reduced transparency",
+          "file": "pages/foundations/access.md"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "label": "Components",
+      "icon": "grid",
+      "pages": [
+        {
+          "path": "components",
+          "label": "All components",
+          "title": "Components",
+          "lead": "Explore the selected building blocks and their supported states. Each example is a local simulation.",
+          "phase": "guide",
+          "keywords": "catalog catalogue library overview examples",
+          "file": "pages/components.md"
+        },
+        {
+          "path": "components/shell",
+          "label": "Notch & preview",
+          "title": "Notch & preview",
+          "lead": "Reveal more information below the camera while keeping the visible sheet centered on its own display.",
+          "phase": "review",
+          "keywords": "collapsed grouped external pressure cap camera notch preview",
+          "file": "components/shell.md"
+        },
+        {
+          "path": "components/dashboard",
+          "label": "Dashboard header",
+          "title": "Dashboard header",
+          "lead": "Make the active profile easy to recognize. Give Edit and Settings independent buttons on the right.",
+          "phase": "review",
+          "keywords": "essentials profile header edit settings menu",
+          "file": "components/dashboard.md"
+        },
+        {
+          "path": "components/glass",
+          "label": "Glass buttons",
+          "title": "Liquid Glass buttons",
+          "lead": "Reserve glass for independent actions. A row and its disclosure chevron share a single target.",
+          "phase": "review",
+          "keywords": "control toolbar back open window more search view all",
+          "file": "components/glass.md"
+        },
+        {
+          "path": "components/agents",
+          "label": "AI Agents widget",
+          "title": "AI Agents widget",
+          "lead": "With one agent, show recent activity. With several, give each agent its own route to the session.",
+          "phase": "review",
+          "keywords": "one agent three agents multiple roster iris robin maya dashboard",
+          "file": "components/agents.md"
+        },
+        {
+          "path": "components/sessions",
+          "label": "Session picker",
+          "title": "Session picker",
+          "lead": "Choose a conversation without leaving the widget. A single cell includes its status, summary and chevron.",
+          "phase": "review",
+          "keywords": "several sessions list search empty state",
+          "file": "components/sessions.md"
+        },
+        {
+          "path": "components/tasks",
+          "label": "Task count",
+          "title": "Task count",
+          "lead": "Report the completed count when the agent supplies a total. Keep the session useful when there are no task details.",
+          "phase": "review",
+          "keywords": "completion progress counter unavailable missing tasks",
+          "file": "components/tasks.md"
+        },
+        {
+          "path": "components/composer",
+          "label": "Message field",
+          "title": "Message field",
+          "lead": "Use the same neutral focus treatment in Quick Reply and a conversation. Treat the model name as optional information.",
+          "phase": "review",
+          "keywords": "input chat model field compact focus keyboard missing disabled",
+          "file": "components/composer.md"
+        },
+        {
+          "path": "components/approval",
+          "label": "Permission panel",
+          "title": "Permission panel",
+          "lead": "Keep a request next to the reply field so the user can approve, deny or ask a question in context.",
+          "phase": "review",
+          "keywords": "waiting approval permission approve deny orange retry cancel recovery",
+          "file": "components/approval.md"
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "label": "Patterns",
+      "icon": "path",
+      "pages": [
+        {
+          "path": "patterns",
+          "label": "Review a task",
+          "title": "Review a task from the notch",
+          "lead": "Follow the full sequence from the collapsed notch through a task request and back to the same display.",
+          "phase": "review",
+          "keywords": "19 steps flow journey response sent return keyboard",
+          "file": "pages/patterns.md"
+        },
+        {
+          "path": "patterns/open-session",
+          "label": "Open a session",
+          "title": "Open a session and return",
+          "lead": "Compare a single agent with a roster. Check the route back after opening a conversation, a request or a session without tasks.",
+          "phase": "review",
+          "keywords": "flow journey 12 steps quick reply all agents",
+          "file": "pages/patterns/open-session.md"
+        },
+        {
+          "path": "patterns/permissions",
+          "label": "Respond in chat",
+          "title": "Respond in chat",
+          "lead": "Distinguish access decisions from follow-up messages. Test failure, cancellation and recovery without touching any files.",
+          "phase": "review",
+          "keywords": "approval request retry queued message draft deny cancellation folded",
+          "file": "pages/patterns/permissions.md"
+        },
+        {
+          "path": "patterns/missing",
+          "label": "Missing information",
+          "title": "Missing information",
+          "lead": "Let the task count and model name disappear independently. Preserve the message, agent identity and available actions.",
+          "phase": "review",
+          "keywords": "no model optional missing data tasks empty fallback offline",
+          "file": "pages/patterns/missing.md"
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "label": "Product inventory",
+      "icon": "box",
+      "pages": [
+        {
+          "path": "inventory",
+          "label": "Coverage map",
+          "title": "Product coverage",
+          "lead": "Find what has a selected design and what still needs a decision. Inventory entries describe known surfaces without prescribing new controls.",
+          "phase": "inventory",
+          "keywords": "product scope all work reference coverage status backlog",
+          "file": "pages/inventory.md"
+        },
+        {
+          "path": "inventory/widgets",
+          "label": "All widgets",
+          "title": "Widget inventory",
+          "lead": "Check the current widget families, known conditions and the decisions that are still open.",
+          "phase": "inventory",
+          "keywords": "clock system music calendar agents temporary custom protected widgets gallery",
+          "file": "pages/inventory/widgets.md"
+        },
+        {
+          "path": "inventory/settings",
+          "label": "Settings menu",
+          "title": "Settings menu",
+          "lead": "Explore the current navigation and the documented General states. Unreviewed destinations have names only.",
+          "phase": "inventory",
+          "keywords": "general settings privacy appearance login management storage displays preferences sidebar",
+          "file": "pages/inventory/settings.md"
+        },
+        {
+          "path": "inventory/display",
+          "label": "Notch & displays",
+          "title": "Notch & displays",
+          "lead": "The centered shell is the working rule. Display routing, menu pressure and system integration have separate review needs.",
+          "phase": "inventory",
+          "keywords": "context menu mirrored monitors hardware full screen external",
+          "file": "pages/inventory/display.md"
+        },
+        {
+          "path": "inventory/dashboard",
+          "label": "Dashboard & editor",
+          "title": "Dashboard & editor",
+          "lead": "Track profiles, pages, the gallery and placement changes independently from the selected dashboard header.",
+          "phase": "inventory",
+          "keywords": "dashboard widgets gallery grid editing profiles pages temporary placements",
+          "file": "pages/inventory/dashboard.md"
+        },
+        {
+          "path": "inventory/agents",
+          "label": "Agents & requests",
+          "title": "Agents & requests",
+          "lead": "Map the surrounding agent, activity and request states beyond the selected session path.",
+          "phase": "inventory",
+          "keywords": "attention pending notifications queue approvals request inputs search transcript",
+          "file": "pages/inventory/agents.md"
+        },
+        {
+          "path": "inventory/windows",
+          "label": "Windows & tabs",
+          "title": "Windows & tabs",
+          "lead": "Track conversation windows, tabs and the routes back to the notch.",
+          "phase": "inventory",
+          "keywords": "windows detach groups tabs pin return",
+          "file": "pages/inventory/windows.md"
+        },
+        {
+          "path": "inventory/files",
+          "label": "Files & access",
+          "title": "Files & access",
+          "lead": "Track file previews, transfers and access decisions separately from the one-file approval example.",
+          "phase": "inventory",
+          "keywords": "file types grants attachments access recovery privacy",
+          "file": "pages/inventory/files.md"
+        },
+        {
+          "path": "inventory/time",
+          "label": "Clock, music & events",
+          "title": "Clock, music & events",
+          "lead": "Review timing, playback, calendars and meeting states together wherever they compete for limited space.",
+          "phase": "inventory",
+          "keywords": "timer alarms Pomodoro stopwatch music media meetings calendar agenda events",
+          "file": "pages/inventory/time.md"
+        },
+        {
+          "path": "inventory/setup",
+          "label": "Setup & About",
+          "title": "Setup & About",
+          "lead": "Track the first-run sequence, deferred choices and support destinations.",
+          "phase": "inventory",
+          "keywords": "onboarding setup preferences host manual welcome about licenses support",
+          "file": "pages/inventory/setup.md"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "label": "What’s new",
+      "icon": "history",
+      "pages": [
+        {
+          "path": "updates",
+          "label": "Decision log",
+          "title": "Decision log",
+          "lead": "Read the choices behind the current guide. Entries describe design decisions and their review status.",
+          "phase": "guide",
+          "keywords": "changelog changes release updates history 04 future updates",
+          "file": "pages/updates.md"
+        }
+      ]
+    }
+  ]
+}

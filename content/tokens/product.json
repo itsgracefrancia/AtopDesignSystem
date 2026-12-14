@@ -1,0 +1,292 @@
+[
+  {
+    "id": "colour",
+    "label": "Color & material",
+    "items": [
+      {
+        "name": "surface",
+        "value": "#000000",
+        "use": "Sheet and camera surround"
+      },
+      {
+        "name": "ink",
+        "value": "#ffffff",
+        "use": "Primary label and caret"
+      },
+      {
+        "name": "secondary",
+        "value": "#ffffffab",
+        "use": "Secondary text over dark surfaces"
+      },
+      {
+        "name": "neutral",
+        "value": "#ffffff7a",
+        "use": "Focus rim at 48% white"
+      },
+      {
+        "name": "widget",
+        "value": "#ffffff13",
+        "use": "Widget fill on the black sheet"
+      },
+      {
+        "name": "raised",
+        "value": "#ffffff22",
+        "use": "Message field and raised cells on black"
+      },
+      {
+        "name": "glass",
+        "value": "#111214b8",
+        "use": "Independent action material base"
+      },
+      {
+        "name": "glint",
+        "value": "#fdfdff1c",
+        "use": "Fine glass highlight"
+      },
+      {
+        "name": "working",
+        "value": "#00daca",
+        "use": "Working status with label or activity glyph"
+      },
+      {
+        "name": "attention",
+        "value": "#ff9f0a",
+        "use": "Waiting for approval and attention labels"
+      },
+      {
+        "name": "hand",
+        "value": "#e66612",
+        "use": "Solid approval disc with white icon"
+      },
+      {
+        "name": "complete",
+        "value": "#30d158",
+        "use": "Confirmed success with supporting text"
+      },
+      {
+        "name": "failure",
+        "value": "#ff453a",
+        "use": "Failure icon with an explicit error"
+      },
+      {
+        "name": "warning",
+        "value": "#ffd60a",
+        "use": "Warning with context"
+      },
+      {
+        "name": "leaf",
+        "value": "#b5e718",
+        "use": "Brand mark only on product surfaces"
+      }
+    ]
+  },
+  {
+    "id": "size",
+    "label": "Geometry",
+    "items": [
+      {
+        "name": "edge",
+        "value": "0px",
+        "use": "Fixed top edge"
+      },
+      {
+        "name": "bar",
+        "value": "33px",
+        "use": "Reference menu bar"
+      },
+      {
+        "name": "cap",
+        "value": "10px",
+        "use": "Outward curve on both top corners"
+      },
+      {
+        "name": "preview",
+        "value": "354px",
+        "use": "Visible preview body"
+      },
+      {
+        "name": "preview-radius",
+        "value": "27px",
+        "use": "Preview lower corners"
+      },
+      {
+        "name": "sheet-radius",
+        "value": "31px",
+        "use": "Dashboard and conversation lower corners"
+      },
+      {
+        "name": "dashboard",
+        "value": "680px",
+        "use": "Dashboard body"
+      },
+      {
+        "name": "chat",
+        "value": "536px",
+        "use": "Conversation body"
+      },
+      {
+        "name": "tile-width",
+        "value": "316px",
+        "use": "AI Agents width"
+      },
+      {
+        "name": "tile-height",
+        "value": "290px",
+        "use": "AI Agents height"
+      },
+      {
+        "name": "tile-radius",
+        "value": "17px",
+        "use": "Widget corner radius"
+      },
+      {
+        "name": "row",
+        "value": "47px",
+        "use": "Session row height"
+      },
+      {
+        "name": "chevron",
+        "value": "12px",
+        "use": "Session disclosure icon"
+      },
+      {
+        "name": "action",
+        "value": "27px",
+        "use": "Conversation header button"
+      },
+      {
+        "name": "shortcut",
+        "value": "24px",
+        "use": "Compact header action"
+      },
+      {
+        "name": "field",
+        "value": "49px",
+        "use": "Conversation input without model"
+      },
+      {
+        "name": "compact",
+        "value": "41px",
+        "use": "Quick Reply input without model"
+      },
+      {
+        "name": "model",
+        "value": "25px",
+        "use": "Regular model line"
+      },
+      {
+        "name": "model-small",
+        "value": "23px",
+        "use": "Compact model line"
+      },
+      {
+        "name": "field-radius",
+        "value": "19px",
+        "use": "Regular message field radius"
+      },
+      {
+        "name": "permission-radius",
+        "value": "16px",
+        "use": "Request panel radius"
+      },
+      {
+        "name": "decision",
+        "value": "36px",
+        "use": "Permission action height"
+      }
+    ]
+  },
+  {
+    "id": "spacing",
+    "label": "Spacing & focus",
+    "items": [
+      {
+        "name": "inset",
+        "value": "8px",
+        "use": "First preview content below the menu bar"
+      },
+      {
+        "name": "sibling",
+        "value": "8px",
+        "use": "Gap between rows or sibling header actions"
+      },
+      {
+        "name": "request-gap",
+        "value": "10px",
+        "use": "Request to composer"
+      },
+      {
+        "name": "grid",
+        "value": "12px",
+        "use": "Dashboard tile gap"
+      },
+      {
+        "name": "pad",
+        "value": "16px",
+        "use": "Inside the widget and permission panel"
+      },
+      {
+        "name": "gutter",
+        "value": "18px",
+        "use": "Inside the sheet at each side"
+      },
+      {
+        "name": "rim",
+        "value": "1.5px",
+        "use": "Inset focus line"
+      }
+    ]
+  },
+  {
+    "id": "type",
+    "label": "System type",
+    "items": [
+      {
+        "name": "caption",
+        "value": "11px",
+        "use": "Compact status and count"
+      },
+      {
+        "name": "label",
+        "value": "12px",
+        "use": "Helper labels, model and timestamps"
+      },
+      {
+        "name": "body",
+        "value": "13px",
+        "use": "Task and scope details"
+      },
+      {
+        "name": "name",
+        "value": "15px",
+        "use": "Featured agent name"
+      },
+      {
+        "name": "picker-title",
+        "value": "16px",
+        "use": "Session picker title"
+      },
+      {
+        "name": "question",
+        "value": "17px",
+        "use": "Permission question"
+      },
+      {
+        "name": "profile",
+        "value": "20px",
+        "use": "Dashboard profile"
+      }
+    ]
+  },
+  {
+    "id": "motion",
+    "label": "Feedback",
+    "items": [
+      {
+        "name": "feedback",
+        "value": "140ms",
+        "use": "Permission feedback fade with motion enabled"
+      }
+    ]
+  }
+]

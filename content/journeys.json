@@ -1,0 +1,161 @@
+{
+  "task": [
+    [
+      "Collapsed notch",
+      "Activity sits beside the hardware. Keep the center clear.",
+      "collapsed"
+    ],
+    [
+      "Task preview",
+      "Robin is reviewing typography. Read the count below the task.",
+      "preview"
+    ],
+    [
+      "Dashboard",
+      "Essentials opens under the same display center.",
+      "one"
+    ],
+    [
+      "Pinned dashboard",
+      "Pin has its own selected state.",
+      "pinned"
+    ],
+    [
+      "Unpinned dashboard",
+      "Toggle Pin again. The profile and widget positions stay put.",
+      "one"
+    ],
+    [
+      "Quick Reply",
+      "Check Robin’s compact field and optional read-only model.",
+      "quick"
+    ],
+    [
+      "Back to Essentials",
+      "Leave the reply and return to the same dashboard.",
+      "one"
+    ],
+    [
+      "All agents",
+      "View All is the entry point from the widget.",
+      "directory"
+    ],
+    [
+      "Design session",
+      "Open Robin’s Design conversation and inspect the reported task count.",
+      "robin"
+    ],
+    [
+      "Task details",
+      "Open the current task to see the work in context.",
+      "details"
+    ],
+    [
+      "Task in progress",
+      "Return to the ongoing conversation.",
+      "robin"
+    ],
+    [
+      "Task request",
+      "A file permission appears above the message field.",
+      "request"
+    ],
+    [
+      "Folded request",
+      "Folding leaves one pending request and keeps the input available.",
+      "folded"
+    ],
+    [
+      "Request reopened",
+      "Check the same agent, file and scope before responding.",
+      "request"
+    ],
+    [
+      "Response queued",
+      "An acknowledgment is outstanding. Queued and confirmed are distinct.",
+      "queued"
+    ],
+    [
+      "Response sent",
+      "After confirmation, clear the pending question.",
+      "robin"
+    ],
+    [
+      "Back to agents",
+      "Return to the list from which the session opened.",
+      "directory"
+    ],
+    [
+      "Back to Essentials",
+      "The profile and widget layout are preserved.",
+      "one"
+    ],
+    [
+      "Collapsed again",
+      "The sheet closes back to its original top edge.",
+      "collapsed"
+    ]
+  ],
+  "sessions": [
+    [
+      "Recent activity",
+      "One agent has space for three recent updates.",
+      "one"
+    ],
+    [
+      "Robin · Design",
+      "Open Session goes to Robin’s conversation.",
+      "robin"
+    ],
+    [
+      "Return to Robin",
+      "Back restores the same widget.",
+      "one"
+    ],
+    [
+      "Compact roster",
+      "Three agents share a widget. Each has a trailing chevron.",
+      "many"
+    ],
+    [
+      "Robin · Design",
+      "The session includes its task summary and reported model.",
+      "robin"
+    ],
+    [
+      "Return to the roster",
+      "Return to the same agent order.",
+      "many"
+    ],
+    [
+      "Iris · Writing",
+      "Open the conversation without answering the folded request.",
+      "irisfold"
+    ],
+    [
+      "Return to Iris",
+      "The hand remains visible while the decision is outstanding.",
+      "many"
+    ],
+    [
+      "Iris · Pending request",
+      "Opening the hand shows the request in context. It grants no access.",
+      "iris"
+    ],
+    [
+      "Return without responding",
+      "Leaving the session keeps the request pending.",
+      "many"
+    ],
+    [
+      "Maya · Engineering",
+      "No tasks or model are reported. The composer stays available.",
+      "maya"
+    ],
+    [
+      "Back to the roster",
+      "Finish with the same task and approval states.",
+      "many"
+    ]
+  ]
+}

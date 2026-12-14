@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+*.log
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.local
+.cache/
+coverage/
+playwright-report/
+test-results/

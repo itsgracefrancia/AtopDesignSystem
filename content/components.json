@@ -1,0 +1,66 @@
+[
+  {
+    "id": "shell",
+    "group": "Display",
+    "states": "Collapsed, preview, dashboard, conversation",
+    "properties": "State · Display width · Trigger position",
+    "description": "Keep the top fixed and center the visible body.",
+    "icon": "notch"
+  },
+  {
+    "id": "dashboard",
+    "group": "Navigation",
+    "states": "Default, pinned",
+    "properties": "Profile · Pin state · Edit · Settings",
+    "description": "Give the active profile the leading position.",
+    "icon": "layout"
+  },
+  {
+    "id": "glass",
+    "group": "Navigation",
+    "states": "Icon, labeled, selected, disabled",
+    "properties": "Action · Accessible name · State",
+    "description": "Give each independent command a target.",
+    "icon": "spark"
+  },
+  {
+    "id": "agents",
+    "group": "Widget",
+    "states": "One agent, multiple agents",
+    "properties": "Agent · Activity · Task count · Session",
+    "description": "Change density when another agent appears.",
+    "icon": "users"
+  },
+  {
+    "id": "sessions",
+    "group": "Widget",
+    "states": "Approval, working, idle",
+    "properties": "Name · Status · Detail · Open",
+    "description": "Keep the disclosure inside the whole-row target.",
+    "icon": "list"
+  },
+  {
+    "id": "tasks",
+    "group": "Feedback",
+    "states": "Reported, absent",
+    "properties": "Completed · Total · Task name",
+    "description": "Show progress only from reported task data.",
+    "icon": "tasks"
+  },
+  {
+    "id": "composer",
+    "group": "Conversation",
+    "states": "Regular, compact, focused, resting",
+    "properties": "Draft · Show model · Model name",
+    "description": "Keep model metadata optional and read-only.",
+    "icon": "message"
+  },
+  {
+    "id": "approval",
+    "group": "Conversation",
+    "states": "Open, folded, queued, confirmed, failed",
+    "properties": "Agent · File · Scope · Response",
+    "description": "Keep the request in the conversation above the input.",
+    "icon": "hand"
+  }
+]

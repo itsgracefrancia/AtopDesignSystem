@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Design foundations, interactive components, review journeys and product coverage for Atop on macOS.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Atop Design System</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/atop.svg">
+  <script src="./assets/theme.js"></script>
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/specimens.css">
+  <script type="module" src="./assets/site.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="bar">
+    <div class="brand-wrap">
+      <button class="plain" id="menu" aria-label="Toggle navigation" title="Toggle navigation" aria-controls="nav" aria-expanded="true" data-icon="menu"></button>
+      <a class="brand" href="#/get-started">
+        <img src="./assets/atop.svg" alt="" width="32" height="32">
+        <strong>Atop</strong><span>Design System</span>
+      </a>
+    </div>
+    <div class="actions">
+      <button id="search" aria-label="Search the guide" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+        <span data-icon="search"></span><span class="search-label">Search the guide</span><kbd id="shortcut" aria-hidden="true" data-shortcut="⌘ K"></kbd>
+      </button>
+      <div id="theme" role="group" aria-label="Theme" class="segments">
+        <button data-theme-mode="system" aria-label="System" title="Use system appearance"><span data-icon="monitor"></span><span class="theme-label">System</span></button>
+        <button data-theme-mode="light" aria-label="Light" title="Light"><span data-icon="sun"></span><span class="theme-label">Light</span></button>
+        <button data-theme-mode="dark" aria-label="Dark" title="Dark"><span data-icon="moon"></span><span class="theme-label">Dark</span></button>
+      </div>
+      <a class="plain repo" href="https://github.com/itsgracefrancia/AtopDesignSystem" title="GitHub repository" aria-label="GitHub repository" data-icon="code"></a>
+    </div>
+  </header>
+  <div id="scrim" hidden></div>
+  <nav id="nav" aria-label="Guide navigation"></nav>
+  <div class="shell">
+    <main id="main" tabindex="-1">
+      <div role="status" class="initial">Opening the Atop Design System…</div>
+      <noscript>Turn on JavaScript to view the interactive guide, or <a href="https://github.com/itsgracefrancia/AtopDesignSystem/tree/main/content">read the source documents</a>.</noscript>
+    </main>
+    <aside id="outline" aria-label="On this page"></aside>
+  </div>
+  <dialog id="finder" aria-labelledby="search-title">
+    <h2 id="search-title" class="sr-only">Search the design system</h2>
+    <div class="query">
+      <span data-icon="search"></span>
+      <input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search components, tokens, settings…" aria-label="Search components, tokens and guidance" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="true">
+      <button id="close-search" aria-label="Esc, close search">Esc</button>
+    </div>
+    <div id="matches" role="listbox" aria-label="Search suggestions"></div>
+    <div class="search-help"><span id="result-count" role="status"></span><span>↑ ↓ Move &nbsp; ↵ Open</span></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
