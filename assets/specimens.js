@@ -427,9 +427,17 @@ function attachLab(root, data) {
     }
   })
   draw()
-  const observer=new ResizeObserver(fit)
+  // Defer width changes to the next frame. Measuring here and changing the
+  // parent height synchronously would create a resize loop in WebKit.
+  let width=root.clientWidth,frame=0
+  const observer=new ResizeObserver(()=>{
+    if(width===root.clientWidth)return
+    width=root.clientWidth
+    cancelAnimationFrame(frame)
+    frame=requestAnimationFrame(fit)
+  })
   observer.observe(root)
-  return ()=>{clearResponse();observer.disconnect()}
+  return ()=>{clearResponse();cancelAnimationFrame(frame);observer.disconnect()}
 }
 export function mountSpecimens(main,journeys) {
   const clean=[...main.querySelectorAll('[data-demo]')].map(root=>attachLab(root,journeys))
