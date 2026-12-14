@@ -1,211 +1,206 @@
-import { icon as i, escapeHTML as esc } from './icons.js'
-import { createContent, slug } from './content.js'
-import { mountSpecimens } from './specimens.js'
+import {icon as i,escapeHTML as esc} from './icons.js'
+import {widgetsPage,setupSettings,setupWidgets} from './panes.js'
+import {read,route,terms} from './content.js'
+import {dictionary,entry,applyFilters,foundations,matches} from './library.js'
+import {mountSpecimens,mountFigures} from './specimens.js'
 
-const $ = id=>document.getElementById(id)
-const main=$('main'),nav=$('nav'),outline=$('outline'),menu=$('menu'),dialog=$('finder'),query=$('query')
-const compact = matchMedia('(max-width: 940px)')
-const phases = {review:'Ready for review',inventory:'Current inventory',guide:'Guide'}
-const read = async file=>{
-  const res=await fetch('./content/'+file)
-  if(!res.ok)throw Error('Could not load '+file)
-  return file.endsWith('.json') ? res.json() : res.text()
+const $=id=>document.getElementById(id)
+const main=$('main'),nav=$('nav'),finder=$('finder'),query=$('query')
+const filters={group:'All',q:''}
+const publicURL='https://itsgracefrancia.github.io/AtopDesignSystem/index.html'
+let active,libraryReturn,release=()=>{},timeout
+function announce(text){
+  clearTimeout(timeout)
+  $('notice').textContent=text
+  timeout=setTimeout(()=>{$('notice').textContent=''},2600)
 }
-let toastTimer
-function toast(message) {
-  clearTimeout(toastTimer)
-  $('toast').textContent=message
-  $('toast').classList.add('shown')
-  toastTimer=setTimeout(()=>$('toast').classList.remove('shown'),2000)
+function appearance(event){
+  const mode=document.documentElement.dataset.mode
+  const name={system:'System',light:'Light',dark:'Dark'}[mode]
+  const next={system:'Light',light:'Dark',dark:'System'}[mode]
+  const button=$('theme-toggle')
+  button.title=name+' appearance · Switch to '+next
+  button.setAttribute('aria-label',button.title)
+  button.innerHTML=i({system:'monitor',light:'sun',dark:'moon'}[mode],17)
+  if(event)announce(name+' appearance')
 }
-function openNav(value) {
-  menu.setAttribute('aria-expanded',value)
-  document.body.classList.toggle('nav-closed',!value)
-  nav.inert=!value
-  $('scrim').hidden=!value||!compact.matches
-  main.inert=outline.inert=value&&compact.matches
-  if(compact.matches&&value)nav.querySelector('[aria-current]')?.focus()
-}
-function icons() {
-  document.querySelectorAll('[data-icon]').forEach(n=>{n.innerHTML=i(n.dataset.icon,n===menu?20:17)})
-}
-function wireNavigation() {
-  openNav(!compact.matches)
-  compact.addEventListener('change',()=>openNav(!compact.matches))
-  menu.onclick=()=>openNav(menu.getAttribute('aria-expanded')!=='true')
-  $('scrim').onclick=()=>{openNav(false);menu.focus()}
-  nav.addEventListener('click',event=>{if(event.target.closest('a')&&compact.matches) openNav(false)})
-  document.querySelector('.skip').onclick=event=>{event.preventDefault();if(compact.matches)openNav(false);main.focus();scrollTo(0,0)}
-  document.addEventListener('keydown',event=>{
-    if(!dialog.open&&event.key==='Escape'&&compact.matches&&!$('scrim').hidden) {openNav(false);menu.focus()}
-  })
-  document.addEventListener('click',async event=>{
-    const btn=event.target.closest('[data-copy]')
-    if(!btn)return
-    const target=btn.dataset.copy
-    try {
-      await navigator.clipboard.writeText(target)
-      toast('Copied '+target)
-    }catch{
-      const range=document.createRange()
-      range.selectNodeContents(btn)
-      const selection=getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-      toast('Value selected. Use your keyboard to copy.')
-    }
-  })
-}
-function setupSearch({site,components,pages,tokens,inventory}) {
-  const list=pages.map(page=>({path:page.path,title:page.title,group:page.section.label,
-    extra:[page.label,page.keywords,page.lead].join(' '),icon:page.section.icon}))
-  for(const g of tokens)for(const t of g.items)list.push({
-    path:'foundations/tokens:token-'+t.name,title:'--at-'+t.name,group:'Token · '+t.value,extra:t.use+' '+t.value,icon:'layers'
-  })
-  for(const group of inventory.settings)for(const label of group.items)list.push({
-    path:'inventory/settings:pref-'+slug(label),title:label,group:'Settings · '+group.section,extra:'settings preference menu '+(label==='General'?inventory.general.flat().join(' '):''),icon:'gear'
-  })
-  for(const w of inventory.widgets)list.push({
-    path:'inventory/widgets:widget-'+slug(w.name),title:w.name,group:'Widget · '+w.group,extra:'widget '+w.coverage+' '+w.options,icon:w.icon
-  })
-  for(const c of components) list.find(item=>item.path==='components/'+c.id).extra+=' '+c.states+' '+c.properties
-  let current=0,results=[]
-  const matches=$('matches')
-  function focus(index) {
-    if(!results.length){query.removeAttribute('aria-activedescendant');return}
-    current=(index+results.length)%results.length
-    const options=matches.querySelectorAll('[role="option"]')
-    options.forEach((item,k)=>item.setAttribute('aria-selected',k===current))
-    query.setAttribute('aria-activedescendant','result-'+current)
-    options[current]?.scrollIntoView({block:'nearest'})
+function menu(data){
+  $('nav-items').innerHTML=data.site.sections.map(s=>`<a class="index-row" href="#/${s.id}"><span class="index-icon">${i(s.icon,19)}</span><span><b>${s.name}</b><small>${s.description}</small></span>${i('right',13)}</a>`).join('')
+  $('menu').onclick=()=>{$('menu').focus({preventScroll:true});nav.showModal()}
+  for(const box of [nav,finder]){
+    box.querySelector('.dismiss').onclick=()=>box.close()
+    box.addEventListener('click',event=>{
+      if(event.target.closest('a'))box.close()
+      if(event.target===box){
+        const {bottom,left,right}=box.getBoundingClientRect()
+        if(event.clientY>bottom||event.clientX<left||event.clientX>right)box.close()
+      }
+    })
   }
-  function filter() {
-    const value=query.value.trim().toLowerCase(),terms=value.split(/\s+/)
+  const db=terms(data)
+  let list=[],selection=0
+  function select(n){
+    if(!list.length)return
+    selection=(n+list.length)%list.length
+    const option=$('match-'+selection)
+    $('results').querySelector('[aria-selected=true]')?.setAttribute('aria-selected','false')
+    option.setAttribute('aria-selected','true')
+    query.setAttribute('aria-activedescendant',option.id)
+    option.scrollIntoView({block:'nearest'})
+  }
+  function update(){
+    const value=query.value.toLowerCase().trim()
     const rank=item=>{
-      const name=item.title.toLowerCase(),text=(item.title+' '+item.group+' '+item.extra).toLowerCase()
-      if(terms.some(term=>!text.includes(term)))return 0
-      return name===value?8:name.startsWith(value)?6:name.includes(value)?5:terms.every(term=>name.includes(term))?4:2
+      const key=item.title.toLowerCase()
+      return key===value?100:key.startsWith(value)?80:key.includes(value)?60:item.group.toLowerCase().includes(value)?30:10
     }
-    const suggestions=['components/agents','components/composer','components/approval','inventory/widgets','inventory/settings','foundations/tokens','patterns','get-started/checklist']
-    results=value?list.filter(rank).sort((a,b)=>rank(b)-rank(a)):suggestions.map(path=>list.find(r=>r.path===path))
-    matches.innerHTML=results.length?results.map((r,k)=>`<div role="option" aria-selected="false" id="result-${k}" data-position="${k}">
-      ${i(r.icon,17)}<div><strong>${esc(r.title)}</strong><span>${esc(r.group)}</span></div>${i('right',14)}</div>`).join(''):'<div class="empty-results">No matches. Try “model”, “focus” or “widgets”.</div>'
-    $('result-count').textContent=value?results.length+(results.length===1?' result':' results'):'Useful pages'
-    matches.scrollTop=0;focus(0)
+    list=value?db.filter(item=>matches(item.haystack,value)).sort((a,b)=>rank(b)-rank(a)):
+      ['widgets/ai-agents','components/dropdown','components/approval','foundations:rule-size','components/settings','components/sessions'].map(path=>db.find(item=>item.path===path))
+    $('results').innerHTML=list.length?list.map(({title,group,icon},n)=>`<div id="match-${n}" class="result" role="option" aria-selected="false" data-match="${n}">${i(icon,16)} <b>${esc(title)}</b><small>${esc(group)}</small></div>`).join(''):'<div class="no-result">No matches. Try a component name or value.</div>'
+    $('result-count').textContent=value?list.length+(list.length===1?' result':' results'):'Quick links'
+    query.removeAttribute('aria-activedescendant')
+    select(0)
   }
-  function visit(k) {
-    if(!results[k])return
-    dialog.close()
-    if(compact.matches)openNav(false)
-    const hash='#/'+results[k].path
-    if(location.hash===hash) window.dispatchEvent(new Event('hashchange'))
-    else location.hash=hash
-  }
-  function openSearch() {
-    if(dialog.open)return
-    query.value=''
-    dialog.showModal()
+  function open(){
+    if(nav.open)nav.close()
+    if(!finder.open){query.value='';finder.showModal();update()}
     query.focus()
-    filter()
   }
-  $('shortcut').dataset.shortcut=/Mac|iPad|iPhone/.test(navigator.platform)?'⌘ K':'Ctrl K'
-  $('search').onclick=openSearch
-  $('close-search').onclick=()=>dialog.close()
-  query.oninput=filter
-  matches.onclick=e=>{const opt=e.target.closest('[data-position]');if(opt)visit(+opt.dataset.position)}
-  query.onkeydown=e=>{
-    if(e.isComposing)return
-    if(e.key==='Enter'){e.preventDefault();visit(current)}
-    if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();focus(current+(e.key==='ArrowUp'?-1:1))}
-    if(e.key==='Escape'){e.preventDefault();dialog.close()}
+  function pick(n){
+    if(!list[n])return
+    finder.close()
+    const target='#/'+list[n].path
+    if(location.hash===target)render(data)
+    else location.hash=target
   }
-  dialog.addEventListener('click',e=>{if(e.target!==dialog)return
-    const rect=dialog.getBoundingClientRect()
-    if(e.clientY<rect.top||e.clientY>rect.bottom||e.clientX<rect.left||e.clientX>rect.right)dialog.close()})
+  $('guide-search').onclick=()=>{$('guide-search').focus({preventScroll:true});open()}
+  query.oninput=update
+  query.addEventListener('keydown',event=>{
+    if(event.isComposing)return
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault()
+      select(selection+(event.key==='ArrowUp'?-1:1))
+    }else if(event.key==='Enter'){event.preventDefault();pick(selection)}
+    else if(event.key==='Escape'){event.preventDefault();finder.close()}
+  })
+  $('results').onclick=e=>{
+    const row=e.target.closest('[data-match]')
+    if(row)pick(+row.dataset.match)
+  }
   document.addEventListener('keydown',e=>{
-    if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||
-      (e.key==='/'&&!dialog.open&&!e.target.matches('input,textarea,select'))){
-      e.preventDefault();openSearch()
+    if(e.isComposing||e.defaultPrevented)return
+    if((e.key.toLowerCase()==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!e.target.closest('input,textarea,select,[contenteditable]'))){
+      e.preventDefault();open()
     }
   })
 }
-async function start(){
-  icons()
-  const [site,components,tokens,inventory,journeys,checks]=await Promise.all(
-    ['site','components','tokens/product','inventory','journeys','checklist'].map(name=>read(name+'.json')))
-  const pages=site.sections.flatMap(section=>section.pages.map(page=>({...page,section})))
-  const data={site,components,tokens,inventory,journeys,checks,pages}
-  const content=createContent(data)
-  tokens.forEach(g=>g.items.forEach(t=>document.documentElement.style.setProperty('--at-'+t.name,t.value)))
-  nav.innerHTML=`<div class="nav-list">${site.sections.map(section=>`<details id="nav-${section.id}" ${['get-started','foundations','components'].includes(section.id)?'open':''}>
-    <summary>${i(section.icon,17)}<span>${esc(section.label)}</span>${i('right',13)}</summary>
-    <div>${section.pages.map(page=>`<a href="#/${page.path}">${esc(page.label)}</a>`).join('')}</div>
-  </details>`).join('')}</div>
-  <a class="nav-version" href="#/updates">${i('history',15)}<span>Guide v${esc(site.version)}</span>${i('arrow',14)}</a>`
-  wireNavigation()
-  setupSearch(data)
-  let dispose=()=>{},seq=0,current='',anchors=[]
-  const cache=new Map()
-  function updateOutline(){
-    const active=anchors.filter(el=>el.getBoundingClientRect().top<130).at(-1)||anchors[0]
-    outline.querySelectorAll('[data-heading]').forEach(a=>a.classList.toggle('here',active&&a.dataset.heading===active.id))
+function syncHeader(){
+  document.body.classList.toggle('moved',window.scrollY>3)
+}
+function goto(item){
+  if(item.tagName==='DETAILS')item.open=true
+  item.tabIndex=-1
+  item.focus({preventScroll:true})
+  item.scrollIntoView({block:'start'})
+  item.classList.add('located')
+}
+function render(data,first=false) {
+  const previous=active
+  active=route(location.hash,data)
+  const {page,home,focus,unknown}=active
+  const c=active.entry
+  if(previous?.page==='components'&&!previous.entry&&c&&c.group!=='Widgets'){
+    libraryReturn={y:scrollY,home:previous.home,id:c.id}
+  }else if(page!=='components'){
+    libraryReturn=null
   }
-  addEventListener('scroll',updateOutline,{passive:true})
-  function pagination(idx,dir) {
-    const page=pages[idx+dir]
-    if(!page)return '<span></span>'
-    return `<a href="#/${page.path}">${dir<0?i('left',16):''}<div><small>${dir<0?'Previous':'Next'}</small><strong>${esc(page.title)}</strong></div>${dir>0?i('right',16):''}</a>`
+  const back=previous?.entry&&page==='components'&&!c&&libraryReturn&&Boolean(home)===Boolean(libraryReturn.home)
+  if(!back&&page==='components'&&!c)Object.assign(filters,{q:'',group:'All'})
+  nav.close();finder.close()
+  release()
+  document.body.classList.toggle('is-home',!!home)
+  const section=data.site.sections.find(s=>s.id===page)
+  document.title=home?data.site.name:(c?.title||section.name)+' · '+data.site.name
+  if(c)main.innerHTML=entry(data,c,active.view)
+  else if(page==='components'){
+    main.innerHTML=dictionary(data,home,filters)
+    applyFilters(main,data.components,filters)
+  }else if(page==='foundations')main.innerHTML=foundations(data)
+  else main.innerHTML=widgetsPage(data)
+  setupSettings(main,data.settings,focus)
+  setupWidgets(main)
+  const stopLab=mountSpecimens(main),stopFigures=mountFigures(main)
+  release=()=>{stopLab();stopFigures()}
+  const target=focus&&document.getElementById(focus)
+  if(target&&main.contains(target))goto(target)
+  else if(back){
+    window.scrollTo(0,libraryReturn.y)
+    main.querySelector('#term-'+libraryReturn.id+' a')?.focus({preventScroll:true})
+    libraryReturn=null
+  }else {
+    window.scrollTo(0,0)
+    if(!first)main.focus({preventScroll:true})
   }
-  async function render() {
-    const run=++seq
-    const [path,anchor]=location.hash.replace(/^#\/?/,'').split(':')
-    const p=pages.find(item=>item.path===(path||'get-started'))
-    if(!p) {
-      dispose();current='';anchors=[];outline.innerHTML=''
-      main.innerHTML='<h1>Page not found</h1><p>This page may have moved. <a href="#/get-started">Return to the guide</a> or use Search.</p>'
+  syncHeader()
+  if(unknown)announce('No matching entry. Showing the dictionary.')
+}
+function interactions(data){
+  main.addEventListener('input',event=>{
+    if(!event.target.closest('.filter-field'))return
+    filters.q=event.target.value
+    applyFilters(main,data.components,filters)
+  })
+  main.addEventListener('click',async event=>{
+    const target=event.target.closest('button,a')
+    if(!target)return
+    if(target.hasAttribute('data-return')&&libraryReturn?.home){
+      event.preventDefault()
+      location.hash='#/design-system'
       return
     }
-    if(current===p.path&&anchor){content.jump(anchor);return}
-    const source=cache.get(p.file)||await read(p.file)
-    cache.set(p.file,source)
-    if(seq!==run)return
-    dispose()
-    current=p.path
-    const idx=pages.findIndex(page=>page.path===p.path)
-    const home=p.path==='get-started'
-    nav.querySelectorAll('[aria-current]').forEach(a=>a.removeAttribute('aria-current'))
-    const selected=nav.querySelector('a[href="#/'+p.path+'"]')
-    selected.setAttribute('aria-current','page')
-    selected.closest('details').open=true
-    if(selected.offsetTop<nav.scrollTop+10||selected.offsetTop+64>nav.scrollTop+nav.clientHeight) nav.scrollTop=selected.offsetTop-nav.clientHeight/3
-    if(compact.matches)openNav(false)
-    document.title=home?p.title:p.title+' · Atop Design System'
-    main.innerHTML=`<article class="${home?'home':''}">
-        <div class="trail"><a href="#/${p.section.id}">${esc(p.section.label)}</a>${i('right',12)}<span>${esc(p.label)}</span>
-          ${home?`<span class="version">v${site.version}</span>`:`<span class="phase ${p.phase}">${phases[p.phase]}</span>`}</div>
-        <h1>${esc(p.title)}</h1>
-        <p class="lead">${esc(p.lead)}</p>
-        ${content.render(source,p)}
-      </article>
-      <div class="prev-next">${pagination(idx,-1)}${pagination(idx,1)}</div>
-      <footer><span>© 2026 Atop · All rights reserved</span>
-        <a href="${site.repo}/blob/main/content/${p.file}">Page source ${i('external',13)}</a>
-        <a href="${site.repo}">GitHub ${i('external',13)}</a></footer>`
-    content.wireContent(main)
-    dispose=mountSpecimens(main,journeys)
-    anchors=[...main.querySelectorAll('article>h2')]
-    outline.innerHTML=`<div>${anchors.length?`<strong>On this page</strong>${anchors.map(h=>`<a data-heading="${h.id}" href="#/${p.path}:${h.id}">${esc(h.textContent.trim())}</a>`).join('')}`:''}
-      <a class="source-link" href="${site.repo}/blob/main/content/${p.file}">${i('code',15)} Page source</a></div>`
-    if(run>1)main.focus({preventScroll:true})
-    scrollTo(0,0)
-    if(anchor) content.jump(anchor)
-    updateOutline()
-  }
-  addEventListener('hashchange',()=>render().catch(errorPage))
-  await render()
+    if(target.hasAttribute('data-filter')||target.hasAttribute('data-clear')){
+      filters.group=target.dataset.filter||'All'
+      if(target.hasAttribute('data-clear')){
+        filters.q=''
+        const field=main.querySelector('.filter-field input')
+        field.value=''
+        field.focus()
+      }
+      applyFilters(main,data.components,filters)
+    }
+    if(target.hasAttribute('data-view')){
+      const view=target.dataset.view
+      main.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))
+      main.querySelectorAll('[data-panel]').forEach(panel=>{panel.hidden=panel.dataset.panel!==view})
+      main.dispatchEvent(new Event('example-resize'))
+      active.view=view
+      history.replaceState(null,'','#/'+(active.entry.group==='Widgets'?'widgets/ai-agents':'components/'+active.entry.id)+(view==='live'?'':'/'+view))
+    }
+    if(target.hasAttribute('data-copy')||target.hasAttribute('data-share')){
+      const link=target.hasAttribute('data-share')
+      const pref=main.querySelector('.settings-lab [data-destination][aria-pressed=true]')?.dataset.destination
+      const sub=active.view==='live'?(pref&&pref!=='general'?':pref-'+pref:''):'/'+active.view
+      const text=link?publicURL+'#/'+(active.entry.group==='Widgets'?'widgets/ai-agents':'components/'+active.entry.id)+sub:target.dataset.copy
+      try{
+        await navigator.clipboard.writeText(text)
+        announce(link?'Link copied':text+' copied')
+      }catch{announce('Copy unavailable. Select the value or address directly.')}
+    }
+  })
+  document.querySelector('.skip').onclick=e=>{e.preventDefault();(main.querySelector('.chapters')||main).scrollIntoView();(main.querySelector('.chapters h1 a')||main).focus({preventScroll:true})}
+  addEventListener('scroll',syncHeader,{passive:true})
+  addEventListener('hashchange',()=>render(data))
+  history.scrollRestoration='manual'
 }
-function errorPage(error) {
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=i(el.dataset.icon,el.closest('footer')?13:16))
+document.addEventListener('appearance',appearance)
+appearance()
+read().then(data=>{
+  menu(data)
+  interactions(data)
+  render(data,true)
+}).catch(error=>{
+  main.innerHTML='<div class="load wrap"><h1>Couldn’t load the dictionary</h1><p>Check the connection and try again.</p><button class="soft-button">Reload</button></div>'
+  main.querySelector('button').onclick=()=>location.reload()
   console.error(error)
-  main.innerHTML='<h1>Unable to open the guide</h1><p>Check your connection and <a href="./">try again</a>. You can also <a href="https://github.com/itsgracefrancia/AtopDesignSystem/tree/main/content">read the documents on GitHub</a>.</p>'
-}
-start().catch(errorPage)
+})

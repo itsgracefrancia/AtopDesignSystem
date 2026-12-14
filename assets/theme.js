@@ -1,25 +1,22 @@
-(() => {
-  let mode = 'system'
-  try { mode = localStorage.getItem('atop-guide-theme') || mode } catch {}
-  if (!['system', 'dark', 'light'].includes(mode)) mode = 'system'
-  const media = matchMedia('(prefers-color-scheme: dark)')
-  const update = () => {
-    const html = document.documentElement
-    html.dataset.mode = mode
-    html.dataset.theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode
-    document.querySelectorAll('[data-theme-mode]').forEach(button =>
-      button.setAttribute('aria-pressed', button.dataset.themeMode === mode))
+// Only the guide appearance is stored. Product examples keep their original material.
+;(() => {
+  const modes=['system','light','dark']
+  let mode='system'
+  try{mode=localStorage.getItem('atop-guide-theme')||mode}catch{}
+  if(!modes.includes(mode))mode='system'
+  const media=matchMedia('(prefers-color-scheme: dark)')
+  function apply(){
+    const html=document.documentElement
+    html.dataset.mode=mode
+    html.dataset.theme=mode==='system'?(media.matches?'dark':'light'):mode
+    document.dispatchEvent(new Event('appearance'))
   }
-  update()
-  media.addEventListener('change', update)
-  document.addEventListener('DOMContentLoaded', () => {
-    update()
-    document.getElementById('theme').addEventListener('click', event => {
-      const next = event.target.closest('[data-theme-mode]')?.dataset.themeMode
-      if (!next) return
-      mode = next
-      try { localStorage.setItem('atop-guide-theme', mode) } catch {}
-      update()
-    })
+  apply()
+  media.addEventListener('change',apply)
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#theme-toggle'))return
+    mode=modes[(modes.indexOf(mode)+1)%modes.length]
+    try{localStorage.setItem('atop-guide-theme',mode)}catch{}
+    apply()
   })
 })()

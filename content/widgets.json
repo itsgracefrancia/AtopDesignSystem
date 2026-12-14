@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ai-agents",
+    "title": "AI Agents",
+    "icon": "users",
+    "states": [
+      "Three agents",
+      "One agent"
+    ],
+    "description": "Open a session for any agent. Quick Reply and review are separate actions.",
+    "size": "316 × 290 pt",
+    "phase": "Ready for review"
+  },
+  {
+    "id": "pinned-agent",
+    "title": "Pinned agent",
+    "icon": "pin",
+    "states": [
+      "Connected",
+      "Offline"
+    ],
+    "description": "Keep a named agent visible. An offline tile points to Connections.",
+    "size": "316 × 290 pt",
+    "phase": "Reference"
+  },
+  {
+    "id": "calendar",
+    "title": "Calendar",
+    "icon": "calendar",
+    "states": [
+      "Access",
+      "Options"
+    ],
+    "description": "Ask for access before displaying events. Available layouts depend on the tile width.",
+    "size": "316 × 139 pt",
+    "phase": "In context"
+  },
+  {
+    "id": "music-media",
+    "title": "Music & Media",
+    "icon": "music",
+    "states": [
+      "Playing",
+      "Not Playing"
+    ],
+    "description": "Keep playback controls next to the source. The idle tile has no track details.",
+    "size": "316 × 139 pt",
+    "phase": "In context"
+  },
+  {
+    "id": "clock",
+    "title": "Clock",
+    "icon": "clock",
+    "states": [
+      "Time",
+      "Timer"
+    ],
+    "description": "Show local time and a quick timer. Leave the timer duration visible before starting it.",
+    "size": "316 × 139 pt",
+    "phase": "Reference"
+  },
+  {
+    "id": "system-monitor",
+    "title": "System Monitor",
+    "icon": "activity",
+    "states": [
+      "Readings",
+      "GPU missing"
+    ],
+    "description": "Label each reading and its units. An unavailable value must stay distinct from zero.",
+    "size": "316 × 139 pt",
+    "phase": "Reference"
+  },
+  {
+    "id": "temporary-widget",
+    "title": "Temporary widget",
+    "icon": "box",
+    "states": [
+      "Text",
+      "List"
+    ],
+    "description": "A temporary widget can be kept. Its placement and access are separate decisions.",
+    "size": "316 × 139 pt",
+    "phase": "Reference"
+  },
+  {
+    "id": "saved-widget",
+    "title": "Saved widget",
+    "icon": "grid",
+    "states": [
+      "Value",
+      "Countdown"
+    ],
+    "description": "A saved widget can have several placements. Keep its source and access identifiable.",
+    "size": "316 × 139 pt",
+    "phase": "Reference"
+  }
+]

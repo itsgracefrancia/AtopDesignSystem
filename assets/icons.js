@@ -1,5 +1,64 @@
 // Original outline drawings for the documentation. The product uses native symbols.
+export const symbols={
+  "external": "arrow.up.right",
+  "left": "chevron.left",
+  "right": "chevron.right",
+  "down": "chevron.down",
+  "up": "chevron.up",
+  "more": "ellipsis",
+  "window": "macwindow.on.rectangle",
+  "pin": "pin",
+  "pinned": "pin.fill",
+  "x": "xmark",
+  "edit": "pencil",
+  "gear": "gearshape",
+  "search": "magnifyingglass",
+  "hand": "hand.raised.fill",
+  "message": "bubble.left",
+  "plus": "plus",
+  "send": "arrow.up",
+  "tasks": "checklist",
+  "moon": "moon",
+  "check": "checkmark",
+  "alert": "exclamationmark.triangle",
+  "calendar": "calendar",
+  "music": "music.note",
+  "clock": "clock",
+  "activity": "gauge.with.dots.needle.50percent",
+  "users": "person.2",
+  "wifi": "wifi",
+  "battery": "battery.100",
+  "switcher": "sidebar.left",
+  "sun": "sun.max",
+  "grid": "square.grid.2x2",
+  "shield": "hand.raised",
+  "monitor": "display",
+  "layout": "rectangle.3.group",
+  "refresh": "arrow.clockwise",
+  "file": "folder",
+  "box": "externaldrive",
+  "path": "point.3.connected.trianglepath.dotted",
+  "play": "play.fill",
+  "pause": "pause.fill",
+  "forward": "forward.fill",
+  "backward": "backward.fill",
+  "lock": "lock",
+  "arrowdown": "arrow.down",
+  "arrowup": "arrow.up",
+  "open": "chevron.up.chevron.down",
+  "busy": "circle.dotted"
+}
 const strokes = {
+  switcher:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM9 4v16M5 8h1m-1 4h1m-1 4h1',
+  play:'M5 4q0-2 2-1l14 8q1.5 1 0 2L7 21q-2 1-2-1Z',
+  pause:'M4 4Q4 2 6 2h2q2 0 2 2v16q0 2-2 2H6q-2 0-2-2ZM14 4q0-2 2-2h2q2 0 2 2v16q0 2-2 2h-2q-2 0-2-2Z',
+  backward:'M11 4q1 0 1 1.5v5L21 4q1-1 1 1v14q0 2-1 1l-9-6.5v5q0 2-1 1.5L1 13q-1-1 0-2Z',
+  forward:'M13 4q-1 0-1 1.5v5L3 4Q2 3 2 5v14q0 2 1 1l9-6.5v5q0 2 1 1.5L23 13q1-1 0-2Z',
+  lock:'M7 10V7a5 5 0 0 1 10 0v3M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2Z',
+  arrowdown:'M12 3v18m-8-8 8 8 8-8',
+  arrowup:'M12 21V3m-8 8 8-8 8 8',
+  open:'M6 9l6-6 6 6M6 15l6 6 6-6',
+  pinned:'M6 2h12l-2 8 4 4v2h-7l-1 7-1-7H4v-2l4-4Z',
   menu: 'M4 6h16M4 12h16M4 18h16',
   monitor: 'M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM12 17v4M7 21h10',
   moon: 'M20.5 15.5A9 9 0 0 1 8.5 3.6a9 9 0 1 0 12 11.9Z',
@@ -20,7 +79,7 @@ const strokes = {
   message:'M6 4h12q4 0 4 4v6q0 4-4 4h-7l-5 4v-4q-4 0-4-4V8q0-4 4-4Z',
   search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15.2 15.2 21 21',
   arrow:'M4 12h16m-6-6 6 6-6 6',
-  right:'M8 4l8 8-8 8',left:'M16 4l-8 8 8 8',down:'M4 8l8 8 8-8',up:'M4 16l8-8 8 8',
+  right:'M8 3l8.5 9L8 21',left:'M16 3l-8.5 9 8.5 9',down:'M4 8l8 8 8-8',up:'M4 16l8-8 8 8',
   send:'M12 21V3M4 11l8-8 8 8',x:'M5 5l14 14M19 5 5 19',plus:'M12 3v18M3 12h18',
   external:'M6 18 18 6M6 6h12v12', check:'M4 12l5 5L20 6',
   pin:'M7 3h10l-2 7 3.5 3v1H5.5v-1L9 10ZM12 14v8',
@@ -45,7 +104,7 @@ const strokes = {
 export function icon(name, size=18) {
   const path = name === 'hand'
     ? '<path fill="currentColor" stroke="none" d="M4 12V6.4c0-2.1 2.7-2.1 2.7 0v5h1V3.9c0-2.1 2.8-2.1 2.8 0v7.5h1V2.8c0-2.1 2.9-2.1 2.9 0v8.6h1V5c0-2.1 2.8-2.1 2.8 0v9.3l2-3c1-1.4 3.2-.1 2.4 1.5l-3.7 6c-1.7 2.7-3.6 3.6-7.2 3.5C6.7 22.3 4 19 4 12Z"/>'
-    : '<path stroke-width="'+(name==='more'?4:1.8)+'" d="'+(strokes[name]||strokes.file)+'"/>'
-  return '<svg class="ico" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>'
+    : '<path stroke-width="'+(name==='more'?4.3:['left','right','open'].includes(name)?2.5:1.9)+'" d="'+(strokes[name]||strokes.file)+'"/>'
+  return '<svg data-glyph="'+name+'" class="ico" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(['play','pause','backward','forward','pinned'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>'
 }
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))

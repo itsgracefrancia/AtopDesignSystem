@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Design foundations, interactive components, review journeys and product coverage for Atop on macOS.">
+  <meta name="description" content="A compact design dictionary for Atop on macOS. Try an interaction, look up a measurement or check a surface.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Atop Design System</title>
@@ -13,49 +13,48 @@
   <script src="./assets/theme.js"></script>
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/specimens.css">
+  <link rel="stylesheet" href="./assets/controls.css">
+  <link rel="stylesheet" href="./assets/guide.css">
   <script type="module" src="./assets/site.js"></script>
 </head>
 <body>
-  <a href="#main" class="skip">Skip to content</a>
-  <header class="bar">
-    <div class="brand-wrap">
-      <button class="plain" id="menu" aria-label="Toggle navigation" title="Toggle navigation" aria-controls="nav" aria-expanded="true" data-icon="menu"></button>
-      <a class="brand" href="#/get-started">
-        <img src="./assets/atop.png" alt="" width="32" height="32">
-        <strong>Atop</strong><span>Design System</span>
-      </a>
+  <a class="skip" href="#main">Skip to the dictionary</a>
+  <header class="mast">
+    <a class="brand" href="#/design-system">
+      <img src="./assets/atop.png" alt="" width="42" height="42">
+      <strong>Atop</strong> <span>Design System</span><span class="sr-only brand-label">Atop Design System home</span>
+    </a>
+    <div class="command join">
+      <button id="menu" aria-label="Open index" aria-haspopup="dialog" aria-controls="nav"><span data-icon="grid"></span><span>Index</span></button>
+      <button id="guide-search" aria-label="Search the dictionary ⌘K" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-controls="finder"><span data-icon="search"></span><kbd aria-hidden="true">⌘K</kbd></button>
     </div>
-    <div class="actions">
-      <button id="search" aria-label="Search the guide" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
-        <span data-icon="search"></span><span class="search-label">Search the guide</span><kbd id="shortcut" aria-hidden="true" data-shortcut="⌘ K"></kbd>
-      </button>
-      <div id="theme" role="group" aria-label="Theme" class="segments">
-        <button data-theme-mode="system" aria-label="System" title="Use system appearance"><span data-icon="monitor"></span><span class="theme-label">System</span></button>
-        <button data-theme-mode="light" aria-label="Light" title="Light"><span data-icon="sun"></span><span class="theme-label">Light</span></button>
-        <button data-theme-mode="dark" aria-label="Dark" title="Dark"><span data-icon="moon"></span><span class="theme-label">Dark</span></button>
-      </div>
-      <a class="plain repo" href="https://github.com/itsgracefrancia/AtopDesignSystem" title="GitHub repository" aria-label="GitHub repository" data-icon="code"></a>
+    <div class="utilities">
+      <button id="theme-toggle" aria-label="Change appearance" title="Change appearance"></button>
+      <a id="source" class="utility" href="https://github.com/itsgracefrancia/AtopDesignSystem" target="_blank" rel="noopener noreferrer" aria-label="Design system repository on GitHub, opens in a new tab"><span data-icon="book"></span><span>GitHub</span></a>
     </div>
   </header>
-  <div id="scrim" hidden></div>
-  <nav id="nav" aria-label="Guide navigation"></nav>
-  <div class="shell">
-    <main id="main" tabindex="-1">
-      <div role="status" class="initial">Opening the Atop Design System…</div>
-      <noscript>Turn on JavaScript to view the interactive guide, or <a href="https://github.com/itsgracefrancia/AtopDesignSystem/tree/main/content">read the source documents</a>.</noscript>
-    </main>
-    <aside id="outline" aria-label="On this page"></aside>
-  </div>
-  <dialog id="finder" aria-labelledby="search-title">
-    <h2 id="search-title" class="sr-only">Search the design system</h2>
-    <div class="query">
-      <span data-icon="search"></span>
-      <input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search components, tokens, settings…" aria-label="Search components, tokens and guidance" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="true">
-      <button id="close-search" aria-label="Esc, close search">Esc</button>
+  <main id="main" tabindex="-1">
+    <div class="load wrap"><h1>Atop Design System</h1><p role="status">Loading the dictionary…</p>
+      <noscript>Enable JavaScript to try the examples or browse the <a href="./content/components.json">component definitions</a>.</noscript>
     </div>
-    <div id="matches" role="listbox" aria-label="Search suggestions"></div>
-    <div class="search-help"><span id="result-count" role="status"></span><span>↑ ↓ Move &nbsp; ↵ Open</span></div>
+  </main>
+  <footer id="foot" class="wrap">
+    <a class="foot-brand" href="#/design-system"><img src="./assets/atop.png" width="28" height="28" alt="">Atop Design System</a>
+    <span>© 2026 Atop</span>
+    <a href="https://github.com/itsgracefrancia/AtopDesignSystem" target="_blank" rel="noopener noreferrer">GitHub <span data-icon="external"></span></a>
+  </footer>
+  <dialog id="nav" class="shelf join" aria-label="Dictionary index">
+    <div class="shelf-top"><b>Index</b><button class="dismiss" aria-label="Close index" data-icon="x"></button></div>
+    <nav id="nav-items" aria-label="Sections"></nav>
   </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="finder" class="shelf join" aria-label="Search the dictionary">
+    <div class="shelf-top"><b>Search</b><button class="dismiss" aria-label="Close search" data-icon="x"></button></div>
+    <label class="search-entry"><span data-icon="search"></span>
+      <input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search components, values and surfaces" aria-label="Find a term" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="results" autofocus>
+    </label>
+    <div id="results" role="listbox" aria-label="Matches"></div>
+    <div class="search-status"><span id="result-count" aria-live="polite"></span><span>↑↓ Move &nbsp; ↵ Open &nbsp; Esc Close</span></div>
+  </dialog>
+  <div id="notice" role="status"></div>
 </body>
 </html>

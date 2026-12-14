@@ -1,0 +1,122 @@
+{
+  "groups": [
+    {
+      "section": "Preferences",
+      "items": [
+        "General",
+        "Appearance",
+        "Displays",
+        "Shortcuts",
+        "Privacy"
+      ]
+    },
+    {
+      "section": "Atop",
+      "items": [
+        "Agents",
+        "Connections",
+        "Dashboard",
+        "Music",
+        "Calendar",
+        "Clock",
+        "Services"
+      ]
+    },
+    {
+      "section": "Management",
+      "items": [
+        "Files",
+        "Storage",
+        "Updates"
+      ]
+    }
+  ],
+  "notes": [
+    [
+      "Startup",
+      "Open at login, including the state where macOS requires approval."
+    ],
+    [
+      "Open the notch",
+      "Progressive, Click and Hover appear in the reference states."
+    ],
+    [
+      "Close the notch",
+      "Contextual, pointer exit and clicking outside are represented. A close delay of 400 ms is one example."
+    ],
+    [
+      "Power",
+      "Prevent idle system sleep on battery or on external power. Automatic follows local agent work. The display may still sleep. Individual agent choices take priority."
+    ],
+    [
+      "Setup and support",
+      "Show Setup or Resume Setup, Licenses and Support Atop. The support link can fail to open."
+    ],
+    [
+      "Window size",
+      "The General pane has minimum-size and collapsed-sidebar examples."
+    ]
+  ],
+  "icons": [
+    [
+      "gear",
+      "#77797d"
+    ],
+    [
+      "sun",
+      "#4055e7"
+    ],
+    [
+      "monitor",
+      "#178ae6"
+    ],
+    [
+      "grid",
+      "#66686b"
+    ],
+    [
+      "shield",
+      "#1984eb"
+    ],
+    [
+      "users",
+      "#29a8b6"
+    ],
+    [
+      "path",
+      "#6852ed"
+    ],
+    [
+      "layout",
+      "#a150d8"
+    ],
+    [
+      "music",
+      "#d93450"
+    ],
+    [
+      "calendar",
+      "#ec693b"
+    ],
+    [
+      "clock",
+      "#d67d14"
+    ],
+    [
+      "activity",
+      "#707076"
+    ],
+    [
+      "file",
+      "#1486dd"
+    ],
+    [
+      "box",
+      "#1489a4"
+    ],
+    [
+      "refresh",
+      "#187ce5"
+    ]
+  ]
+}

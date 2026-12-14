@@ -3,7 +3,7 @@
   border:1px solid var(--border); border-radius:20px; overflow:hidden;
   background:var(--paper); margin:26px 0 30px;
 }
-.lab-head, .lab-options, .journey-bar, .pager, .lab-foot {
+.lab-head, .lab-options, .lab-foot {
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;
 }
 .lab-head {padding:11px 15px; justify-content:space-between; flex-wrap:nowrap; background:var(--quiet)}
@@ -12,17 +12,11 @@
 .lab .segments button {font-size:12px; height:28px; padding:0 12px}
 .lab .reset {flex:none; width:32px; height:32px; margin-left:auto}
 .lab label {display:flex; align-items:center; font-size:12px; font-weight:550; gap:6px; cursor:pointer}
-.lab input[type=checkbox] {width:15px; height:15px; margin:0; accent-color:var(--ink)}
+.lab-options input[type=checkbox] {width:15px; height:15px; margin:0; accent-color:var(--ink)}
 .lab-foot {padding:12px 18px; font-size:12px; line-height:1.55; color:var(--muted); border-top:1px solid var(--border); min-height:47px}
 .lab-note {flex:1; min-width:0; text-wrap:pretty}
 .scale {font:500 11px var(--mono); margin-left:auto}
-.journey-bar {flex:1; justify-content:space-between; min-width:0}
-.journey-bar label {min-width:0; max-width:100%}
-.lab select {background:var(--paper); border:1px solid var(--border); padding:7px 9px; border-radius:9px; color:var(--ink); font:inherit; min-width:0; max-width:100%; text-overflow:ellipsis}
-.pager {font-size:12px; font-weight:580; font-variant-numeric:tabular-nums}
-.pager button {width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--border); border-radius:50%; background:var(--paper)}
-.pager button:disabled {opacity:.4; cursor:default}
-.pager button:enabled:hover {background:var(--track)}
+.lab-options select {background:var(--paper); border:1px solid var(--border); padding:7px 9px; border-radius:9px; color:var(--ink); font:inherit; min-width:0; max-width:100%; text-overflow:ellipsis}
 .viewport {
   position:relative; background:#b8d3de; overflow:hidden;
   isolation:isolate; height:230px;
@@ -49,7 +43,7 @@
 .product .flex { flex:1 }
 .product .work,.product .attention {display:inline-flex; gap:6px; align-items:center; font-size:var(--at-caption); font-weight:500; color:var(--at-working)}
 .product .attention {color:var(--at-attention)}
-.product .busy {display:inline-block; width:12px; height:12px; border:1.7px dotted var(--at-working); border-radius:50%; flex:none}
+.product span.busy {display:inline-block; width:12px; height:12px; border:1.7px dotted var(--at-working); border-radius:50%; flex:none}
 .product .avatar {display:inline-grid; place-items:center; background:#ffffff25; width:var(--diameter); height:var(--diameter); font-size:calc(var(--diameter)*.45); font-weight:550; color:white; flex:none; border-radius:50%}
 .product .count {display:flex; align-items:center; gap:5px; color:var(--at-secondary); font-size:var(--at-caption); white-space:nowrap}
 .count .ico {color:var(--at-working)}
@@ -260,8 +254,6 @@
   .lab-foot {padding:11px 14px}
   .lab-options {gap:8px 12px}
   .lab-options label {font-size:12px}
-  .journey-bar {gap:8px; min-width:0}
-  .journey-bar select {max-width:calc(100% - 42px)}
   .lab .reset {align-self:start}
 }
 @media (forced-colors:active) {
@@ -292,3 +284,23 @@
 @container (width < 812px) {
   .preview .menubar>span:nth-child(4),.directory .menubar>span:nth-child(4) {display:none}
 }
+
+.product .dir-head{display:flex;align-items:center;gap:9px}
+.product .dir-head small{margin-left:auto}
+.product .directory .featured-identity>.ico{margin-left:auto}
+.directory .widget{height:auto;min-height:118px}
+.directory .widget>.featured-identity{height:36px}
+.person .attention,.person .work{font-size:11px}
+.product .person .avatar{font-size:15px}
+.product input.session-search:focus{outline:none}
+.product .session-cell small{font-size:11px}
+.product .session-cell>span:not(.busy){min-width:0}
+.product .session-cell>span:not(.busy) small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab[data-demo=reply] .product.tight{min-width:348px}
+.lab .product button:disabled,.product .send:disabled{cursor:default}
+.product .desktop .menubar{pointer-events:none}
+.lab .product:has(.desktop.chat){min-width:574px;width:max(574px,100%)}
+.lab .product:has(.desktop.directory){min-width:408px;width:max(408px,100%)}
+.lab .product:has(.desktop.preview,.desktop.collapsed){min-width:408px;width:max(408px,100%)}
+.product .history{padding:3px 0 0}
+.product .history :is(.folded,.current-task):focus-visible{outline-offset:-2px}

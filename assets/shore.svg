@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="air" x2="1" y2=".42">
+      <stop stop-color="#a7c9e1"/><stop offset=".44" stop-color="#cde2e7"/><stop offset="1" stop-color="#e3daec"/>
+    </linearGradient>
+    <linearGradient id="mist" x1=".53" y1="0" x2=".49" y2="1">
+      <stop stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#eff9ff" stop-opacity=".84"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1=".12" y1=".1" x2=".32" y2=".92">
+      <stop stop-color="#708bb6" stop-opacity=".48"/><stop offset=".5" stop-color="#9ebad6" stop-opacity=".36"/><stop offset="1" stop-color="#a1d8e2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tide" x1=".1" x2=".96" y1=".55" y2=".22">
+      <stop stop-color="#6cbdbd"/><stop offset=".28" stop-color="#b4dedc"/><stop offset=".53" stop-color="#c5dbe7"/><stop offset="1" stop-color="#778bc5"/>
+    </linearGradient>
+    <linearGradient id="haze" x1=".55" y1=".45" x2=".72" y2="1">
+      <stop stop-color="#779ccf" stop-opacity=".5"/><stop offset=".3" stop-color="#cad9e9" stop-opacity=".17"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/>
+    </linearGradient>
+    <radialGradient id="gulf" cx=".05" cy=".9" r=".93">
+      <stop stop-color="#baf6de"/><stop offset=".42" stop-color="#80d5d0"/><stop offset="1" stop-color="#75a8cb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx=".65" cy=".2" r=".58">
+      <stop stop-color="#ffefe9" stop-opacity=".6"/><stop offset="1" stop-color="#d7ddff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1=".08" y1=".8" x2=".55" y2=".33">
+      <stop stop-color="#457ea5"/><stop offset=".38" stop-color="#69b5cc"/><stop offset="1" stop-color="#c8f1ea" stop-opacity=".27"/>
+    </linearGradient>
+    <linearGradient id="shelf" x1=".77" y1=".7" x2=".13" y2=".38">
+      <stop stop-color="#406fa4"/><stop offset=".44" stop-color="#699dc0"/><stop offset=".93" stop-color="#acd1e5" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#fff" stop-opacity=".02"/><stop offset=".5" stop-color="#f7faff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#air)" d="M0 0h1600v480H0z"/>
+  <path fill="url(#glow)" d="M0 0h1600v480H0z"/>
+  <path fill="url(#mist)" d="M0 0h1600v480H0z"/>
+  <path fill="url(#ridge)" d="M-10 95C257 60 371 228 735 208S1326 32 1610 110V490H-10Z"/>
+  <path fill="url(#haze)" d="M-10 84C254 92 396 276 804 248S1435 67 1610 60V490H-10Z"/>
+  <path fill="url(#tide)" d="M-10 148C260 132 331 298 779 316C1094 328 1393 93 1610 127V490H-10Z"/>
+  <path fill="url(#gulf)" d="M-10 148C260 132 331 298 779 316C1094 328 1393 93 1610 127V490H-10Z"/>
+  <path fill="none" stroke="url(#beam)" stroke-width="2" d="M-10 148C260 132 331 298 779 316C1094 328 1393 93 1610 127"/>
+  <path fill="url(#mist)" d="M-10 164C220 213 332 325 788 338C1164 350 1340 113 1610 152V490H-10Z"/>
+  <path fill="url(#shelf)" d="M515 490C917 445 1045 394 1256 310C1403 252 1493 224 1610 245V490Z"/>
+  <path fill="url(#edge)" d="M-10 254C129 232 234 300 354 356C491 421 662 474 923 490H-10Z"/>
+  <path fill="url(#beam)" opacity=".4" d="M-10 254C129 232 234 300 354 356C491 421 662 474 923 490H716C458 476 256 291-10 254"/>
+  <path fill="url(#shelf)" opacity=".37" d="M956 490C1277 436 1531 268 1610 290V490Z"/>
+</svg>
