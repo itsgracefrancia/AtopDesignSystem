@@ -7,14 +7,9 @@ import {nativeExample} from './controls.js'
 
 export const slug=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 export const point=value=>value.replace(/px$/,' pt')
-export const sections=(site,page)=>`<nav class="chapters" aria-label="Design system">
-  ${site.sections.map(({id,name})=>id===page?`<h1><a href="#/${id}" aria-current="page">${name}</a></h1>`:`<a href="#/${id}">${name}</a>`).join('')}
-</nav>`
 const copy=(text,label,word='')=>`<button class="copy plain at-btn" data-tier="quaternary" data-copy="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${i('copy',15)}${word}</button>`
 const link=(path,title)=>`<a class="more-link" href="#/${path}">${esc(title)} ${i('right',12)}</a>`
 const heading=(text,key)=>`<h2 id="${key}"><a class="jump-title" href="#/foundations:${key}">${text}${i('link',15)}</a></h2>`
-const jumpList=(section,items)=>`<nav class="subnav" aria-label="Jump to">${items.map(([id,name])=>`<a href="#/${section}:${id}">${name}</a>`).join('')}</nav>`
-const groupFilter=(groups,active)=>`<div class="segments library-filter" role="group" aria-label="Component group">${groups.map(name=>`<button data-filter="${name}" aria-pressed="${active===name}">${name==='Conversation'?'<span class="wide-name">Conversation</span><span class="short-name">Chat</span>':name}</button>`).join('')}</div>`
 export const termText=c=>[c.title,c.group,c.measure,c.description,c.keywords,...c.aliases,...c.parts,...c.variants,...symbolNames(c.id)].join(' ').toLowerCase()
 export const matches=(text,query)=>query.toLowerCase().trim().split(/\s+/).every(term=>text.includes(term))
 const examples=(c,settings)=>`<article class="term-card" id="term-${c.id}" data-entry="${c.id}">
@@ -22,12 +17,10 @@ const examples=(c,settings)=>`<article class="term-card" id="term-${c.id}" data-
     <div class="term-body"><h2><a href="#/components/${c.id}">${esc(c.title)}${i('right',16)}</a></h2>
       <p>${esc(c.description)}</p></div>
   </article>`
-export function dictionary({site,components,settings},home,filters) {
-  return (home?`<section class="sky" aria-label="Interactive sample with three agents and nine sessions">
-      <div class="showcase" data-demo="showcase"></div>
-    </section>`:'')+`<div class="wrap collection ${home?'intro':'interior'}">
-    ${sections(site,'components')}
-    <div class="filter-strip">${groupFilter(['All','Controls','Settings','Dashboard','Conversation'],filters.group)}
+export function dictionary({components,settings},filters) {
+  return `<div class="wrap collection interior">
+    <div class="filter-strip">
+      <h1>${filters.group==='All'?'Components':esc(filters.group)} <span id="total" aria-hidden="true"></span></h1>
       <label class="filter-field">${i('search',16)}<input type="search" placeholder="Filter components" autocomplete="off" aria-label="Filter components" value="${esc(filters.q)}"></label>
       <span class="sr-only" id="group-count" role="status"></span>
     </div>
@@ -37,7 +30,6 @@ export function dictionary({site,components,settings},home,filters) {
 }
 export function applyFilters(main,components,filters){
   let count=0
-  main.querySelectorAll('[data-filter]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.filter===filters.group))
   for(const c of components){
     const el=main.querySelector('#term-'+c.id)
     if(!el)continue
@@ -45,6 +37,7 @@ export function applyFilters(main,components,filters){
     el.hidden=!(filters.group==='All'||filters.group===c.group||alsoControl)||!matches(termText(c),filters.q)
     if(!el.hidden)count++
   }
+  main.querySelector('#total').textContent=count
   main.querySelector('#empty').hidden=count!==0
   main.querySelector('#group-count').textContent=count+' matching component'+(count===1?'':'s')
 }
@@ -59,8 +52,9 @@ const anatomy=c=>{
 }
 const chip=t=>`<a class="value-link" href="#/foundations:token-${t.name}">${t.value.startsWith('#')?swatch(t):''}${t.name} <code>${point(t.value)}</code></a>`
 const related={
+  'session-sidebar':'live-transcript','live-transcript':'detached-window','detached-window':'window-tabs','window-tabs':'session-sidebar',
   'collapsed-notch':'status',question:'composer',
-  agents:'sessions',sessions:'agents',glass:'dashboard',dashboard:'agents',shell:'dashboard',status:'approval',approval:'composer',
+  agents:'sessions',sessions:'session-sidebar',glass:'dashboard',dashboard:'agents',shell:'dashboard',status:'approval',approval:'composer',
   'quick-reply':'composer',composer:'approval',tasks:'conversation-header','conversation-header':'composer',
   dropdown:'form-row',switch:'form-row',slider:'form-row',checkbox:'radio',radio:'dropdown',menu:'conversation-header',
   button:'glass','text-field':'text-area','text-area':'text-field','form-row':'settings',settings:'sidebar',sidebar:'settings'
@@ -81,7 +75,7 @@ export function entry({components,values,settings},c,view='live'){
           <div class="segments" role="group" aria-label="Example view">${['Live','Anatomy'].map(v=>`<button data-view="${v.toLowerCase()}" aria-pressed="${view===v.toLowerCase()}">${v}</button>`).join('')}</div>
           <span>${native?'Native control · Sample values':'Sample data'}</span>
         </div>
-        <div data-panel="live" ${view==='live'?'':'hidden'}>${pane?settingsExample(c.id,settings):native?nativeExample(c):c.demo==='pattern'?`<div class="lab pattern" data-pattern="${c.id}"></div>`:`<div class="lab" data-demo="${c.demo}"></div>`}</div>
+        <div data-panel="live" ${view==='live'?'':'hidden'}>${pane?settingsExample(c.id,settings):native?nativeExample(c):c.demo==='workspace'?`<div class="lab workspace" data-workspace="${c.id}"></div>`:c.demo==='pattern'?`<div class="lab pattern" data-pattern="${c.id}"></div>`:`<div class="lab" data-demo="${c.demo}"></div>`}</div>
         <div data-panel="anatomy" ${view==='anatomy'?'':'hidden'}>${pane?settingsDiagram(c,settings):anatomy(c)}</div>
 
         ${native?'<p class="fine">Sample values illustrate the control. Final defaults are still open.</p>':''}
@@ -112,8 +106,7 @@ function valuesList(group) {
 }
 export function foundations({site,tokens,components}) {
   return `<div class="wrap interior">
-    ${sections(site,'foundations')}
-    ${jumpList('foundations',[...site.rules.map(r=>['rule-'+r[0],r[1]]),['symbols','Phosphor icons']])}
+    <h1 class="page-title">Foundations</h1>
     <div class="foundation-stack">${site.rules.map(([key,title,headline,description,term])=>`<section class="rule">
       <div class="rule-title">${heading(title,'rule-'+key)}<h3>${headline}</h3>
         <p>${description}</p>${link('components/'+term,components.find(c=>c.id===term).title)}

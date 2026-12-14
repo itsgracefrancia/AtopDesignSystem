@@ -26,28 +26,28 @@
       "colour",
       "Color & material",
       "Build up from black.",
-      "Use translucent white for depth. Working uses teal. Pair a white hand, question mark, check or X with orange, blue, green or red respectively. Use a distinct glyph and accessible name for every state. Reserve lime for the app icon.",
+      "Use black for both attached sheets and detached windows. Teal shows work in progress. Use a white hand, question mark, check or X on the corresponding colored control. A failed activity uses red text and a red icon. Reserve lime for the app icon.",
       "status"
     ],
     [
       "size",
       "Geometry",
       "Center the sheet. Shape each corner with care.",
-      "Anchor the center of the sheet to its display at y = 0. Keep 185 × 32 pt clear for the camera. The top joins curve outward. Use continuous corners (squircles) on Atop’s rounded rectangles, pills for standalone buttons and circles for icon-only controls. Keep native settings controls in their platform shapes.",
+      "Anchor the sheet at the top center of its display. Keep 185 × 32 pt clear for the camera. Curve the top joins outward. Use continuous corners (squircles) on app-owned rounded rectangles, pills for labels and circles for icon-only actions. Use 34 pt regular or 28 pt compact buttons.",
       "button"
     ],
     [
       "spacing",
       "Spacing & focus",
       "Put spacing inside the sheet.",
-      "The preview meets the 33 pt menu bar, then content starts 8 pt lower. Keep 18 pt at the sides of the sheet, 16 pt within a widget and 12 pt between tiles. Focus adds a neutral inset line without moving the content.",
+      "Start content 8 pt below the menu bar. Keep 18 pt at each side of the sheet, 16 pt inside the agent roster and 12 pt between tiles. Use 34 pt portraits on expanded surfaces. Add a neutral inset line for text focus.",
       "sessions"
     ],
     [
       "type",
       "Typography",
       "Set every label in Allo Variable.",
-      "Use Allo Variable for headings, controls, values and examples. Set the roundness axis (ROND) to 50 with automatic optical sizing. Use regular weight for messages, medium for supporting labels and semibold for names and questions.",
+      "Set Allo Variable to ROND 50 with automatic optical sizing. Use 14 pt for conversation text and 12 pt for activity. Keep the regular message weight, with medium labels and semibold names and questions.",
       "composer"
     ],
     [

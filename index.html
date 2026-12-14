@@ -17,24 +17,37 @@
   <link rel="stylesheet" href="./assets/controls.css">
   <link rel="stylesheet" href="./assets/guide.css">
   <link rel="stylesheet" href="./assets/system.css">
+  <link rel="stylesheet" href="./assets/navigation.css">
+  <link rel="stylesheet" href="./assets/conversation.css">
   <script type="module" src="./assets/site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the dictionary</a>
-  <header class="mast">
-    <a class="brand" href="#/design-system">
-      <img src="./assets/atop.png" alt="" width="42" height="42">
-      <strong>Atop</strong> <span>Design System</span><span class="sr-only brand-label">Atop Design System home</span>
-    </a>
-    <div class="command join">
-      <button id="menu" aria-label="Open index" aria-haspopup="dialog" aria-controls="nav"><span data-icon="grid"></span><span>Index</span></button>
-      <button id="guide-search" aria-label="Search the dictionary, Command K" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-controls="finder"><span data-icon="search"></span><kbd aria-hidden="true"><span data-icon="command"></span>K</kbd></button>
-    </div>
-    <div class="utilities">
-      <button id="theme-toggle" aria-label="Change appearance" title="Change appearance"></button>
-      <a id="source" class="utility" href="https://github.com/itsgracefrancia/AtopDesignSystem" target="_blank" rel="noopener noreferrer" aria-label="Design system repository on GitHub, opens in a new tab"><span data-icon="book"></span><span>GitHub</span></a>
-    </div>
+  <header class="mobile-bar">
+    <button id="menu" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="nav" data-icon="switcher"></button>
+    <a href="#/design-system"><img src="./assets/atop.png" alt="" width="32" height="32">Atop Design System</a>
+    <button id="mobile-search" aria-label="Search the dictionary" aria-haspopup="dialog" aria-controls="finder" data-icon="search"></button>
   </header>
+  <div id="dock">
+    <aside id="rail" aria-label="Dictionary">
+      <div class="rail-head">
+        <a class="brand" href="#/design-system">
+          <img src="./assets/atop.png" alt="" width="46" height="46">
+          <span><strong>Atop</strong>Design System</span>
+        </a>
+        <button id="close-nav" aria-label="Close navigation" data-icon="x"></button>
+      </div>
+      <button id="guide-search" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-controls="finder">
+        <span data-icon="search"></span>Search<kbd aria-hidden="true"><span data-icon="command"></span>K</kbd>
+      </button>
+      <nav id="nav-items" aria-label="Design system"></nav>
+      <div class="utilities">
+        <a id="source" href="https://github.com/itsgracefrancia/AtopDesignSystem" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository, opens in a new tab">GitHub <span data-icon="external"></span></a>
+        <button id="theme-toggle" aria-label="Change appearance" title="Change appearance"></button>
+      </div>
+    </aside>
+  </div>
+  <dialog id="nav" aria-label="Dictionary navigation"></dialog>
   <main id="main" tabindex="-1">
     <div class="load wrap"><h1>Atop Design System</h1><p role="status">Loading the dictionary…</p>
       <noscript>Enable JavaScript to try the examples or browse the <a href="./content/components.json">component definitions</a>.</noscript>
@@ -45,10 +58,6 @@
     <span>© 2026 Atop</span>
     <a href="https://github.com/itsgracefrancia/AtopDesignSystem" target="_blank" rel="noopener noreferrer">GitHub <span data-icon="external"></span></a>
   </footer>
-  <dialog id="nav" class="shelf join" aria-label="Dictionary index">
-    <div class="shelf-top"><b>Index</b><button class="dismiss" aria-label="Close index" data-icon="x"></button></div>
-    <nav id="nav-items" aria-label="Sections"></nav>
-  </dialog>
   <dialog id="finder" class="shelf join" aria-label="Search the dictionary">
     <div class="shelf-top"><b>Search</b><button class="dismiss" aria-label="Close search" data-icon="x"></button></div>
     <label class="search-entry"><span data-icon="search"></span>

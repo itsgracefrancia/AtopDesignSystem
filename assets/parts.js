@@ -4,6 +4,10 @@ const top=(selector,x=.5,shift=0)=>({selector,x,shift,above:true})
 const bottom=(selector,x=.5,shift=0)=>({selector,x,shift,above:false})
 const right=selector=>({selector,side:true})
 export const anatomy={
+  'session-sidebar':[top('.session-count',.3),right('.session-list button:first-of-type'),bottom('.session-list button:last-of-type')],
+  'live-transcript':[top('.activity-list .activity:first-of-type',.16),right('.activity.issue'),bottom('.activity:last-of-type',.36)],
+  'detached-window':[top('[data-act="toggle-sidebar"]'),bottom('[data-act=pin]'),top('[data-act=return]')],
+  'window-tabs':[top('[role=tab]',.38),bottom('[role=tab][aria-selected=true]',.55),top('[data-act=close-tab]')],
   dropdown:[top('.n-title'),bottom('.n-popup .picked'),top('.n-arrows')],
   switch:[top('.n-title'),bottom('.n-toggle',.2),top('.n-toggle',.75)],
   slider:[top('.n-title'),bottom('.n-range'),top('output')],

@@ -159,7 +159,7 @@ export function widgetsPage({site,widgets}) {
       </div>
     </div></article>`
   return `<div class="wrap interior">
-    <nav class="chapters" aria-label="Design system">${site.sections.map(({id,name})=>id==='widgets'?`<h1><a href="#/widgets" aria-current="page">Widgets</a></h1>`:`<a href="#/${id}">${name}</a>`).join('')}</nav>
+    <h1 class="page-title">Widgets</h1>
     <p class="intro-note">Compare tile states at the same size. Reference examples show existing layouts. Calendar access and idle media also appear in the working dashboard.</p>
     <div class="widget-grid">${widgets.map(card).join('')}</div>
   </div>`

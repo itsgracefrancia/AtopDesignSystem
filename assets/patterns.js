@@ -52,15 +52,15 @@ function questionCard() {
       <p>Choose a response or write your own.</p>
       ${choices.map((text,k)=>`<label class="answer-choice"><input type="radio" name="answer" value="${k}"><span>${text}</span>${i('check',15)}</label>`).join('')}
     </fieldset>
-    <div class="message-field answer"><div class="input-row">
-      <input class="draft" aria-label="Your answer" placeholder="Write an answer…" autocomplete="off" maxlength="240">
+    <div class="answer-line"><div class="message-field answer"><div class="input-row">
+      <input class="draft" aria-label="Your answer" placeholder="Write an answer…" autocomplete="off" maxlength="240"></div></div>
       <button type="button" data-submit class="at-btn" data-tier="primary" disabled>Send ${i('send',14)}</button>
-    </div></div>
+    </div>
   </div>`
 }
 function questionScene(){
   return `<div class="q-session">
-    <div class="q-title">${face('I')}<b>Iris</b><span>Writing</span><span class="status-disc" data-tone="question" role="img" aria-label="Question">${i('question',14)}</span></div>
+    <div class="q-title">${face('I',34)}<b>Iris</b><span>Writing</span><span class="status-disc" data-tone="question" role="img" aria-label="Question">${i('question',14)}</span></div>
     <p>I found eight shortcut changes. Two are missing from the draft.</p>
     <div class="q-slot">${questionCard()}</div>
   </div>`

@@ -6,7 +6,7 @@
       {
         "name": "surface",
         "value": "#000000",
-        "use": "Sheet and camera surround"
+        "use": "Sheet, camera surround and detached window"
       },
       {
         "name": "ink",
@@ -16,7 +16,7 @@
       {
         "name": "secondary",
         "value": "#ffffffab",
-        "use": "Secondary text over dark surfaces"
+        "use": "Supporting copy and ordinary activity labels and icons"
       },
       {
         "name": "neutral",
@@ -76,7 +76,7 @@
       {
         "name": "failure",
         "value": "#ff453a",
-        "use": "Failed work with a white X or explicit error text"
+        "use": "Failed activity text and icon, or agent failure status"
       },
       {
         "name": "destructive",
@@ -137,7 +137,7 @@
       {
         "name": "chat",
         "value": "536px",
-        "use": "Conversation body"
+        "use": "Conversation body with the sidebar hidden"
       },
       {
         "name": "tile-width",
@@ -166,23 +166,23 @@
       },
       {
         "name": "action",
-        "value": "27px",
-        "use": "Conversation header button"
+        "value": "34px",
+        "use": "Regular standalone button height and icon button diameter"
       },
       {
         "name": "shortcut",
-        "value": "24px",
-        "use": "Compact header action"
+        "value": "28px",
+        "use": "Compact action, including Pin and Close at the top edge"
       },
       {
         "name": "field",
-        "value": "49px",
-        "use": "Conversation input, including the optional model"
+        "value": "50px",
+        "use": "Regular message field with a 34 pt Send button"
       },
       {
         "name": "compact",
-        "value": "41px",
-        "use": "Quick Reply input, including the optional model"
+        "value": "44px",
+        "use": "Quick Reply field with a 28 pt Send button"
       },
       {
         "name": "field-radius",
@@ -196,8 +196,68 @@
       },
       {
         "name": "decision",
-        "value": "36px",
-        "use": "Permission action height"
+        "value": "34px",
+        "use": "Approve, Deny, Retry and Cancel"
+      },
+      {
+        "name": "portrait",
+        "value": "34px",
+        "use": "Agent portrait in an expanded preview, widget, conversation or window"
+      },
+      {
+        "name": "answer-field",
+        "value": "49px",
+        "use": "Answer field inside a question card"
+      },
+      {
+        "name": "chat-wide",
+        "value": "728px",
+        "use": "Conversation body with the session sidebar visible"
+      },
+      {
+        "name": "chat-column",
+        "value": "500px",
+        "use": "Reading column in a conversation attached to the notch"
+      },
+      {
+        "name": "session-sidebar",
+        "value": "176px",
+        "use": "Session sidebar in the expanded notch"
+      },
+      {
+        "name": "session-cell",
+        "value": "58px",
+        "use": "Two-line session cell inside the conversation sidebar"
+      },
+      {
+        "name": "activity-row",
+        "value": "18px",
+        "use": "One compact transcript activity row, with no gap between rows"
+      },
+      {
+        "name": "window-width",
+        "value": "500px",
+        "use": "Detached window width in the standard example"
+      },
+      {
+        "name": "window-height",
+        "value": "700px",
+        "use": "Detached window height in the standard example"
+      },
+      {
+        "name": "window-radius",
+        "value": "16px",
+        "use": "Continuous corners on a detached window"
+      },
+      {
+        "name": "window-sidebar",
+        "value": "152px",
+        "use": "Session sidebar in a detached window"
+      },
+      {
+        "name": "tab-height",
+        "value": "32px",
+        "use": "Conversation tab inside a grouped window"
       }
     ]
   },
@@ -254,7 +314,7 @@
       {
         "name": "label",
         "value": "12px",
-        "use": "Helper text and read-only model"
+        "use": "Activity row text, helper text and read-only model"
       },
       {
         "name": "body",

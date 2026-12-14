@@ -10,6 +10,10 @@ import { controlSample } from '../assets/controls.js'
 import { anatomy } from '../assets/parts.js'
 import { symbols, roles, icon } from '../assets/icons.js'
 import { artwork } from '../assets/phosphor.js'
+import { workspacePart } from '../assets/workspace.js'
+import { sampleSessions,activityList } from '../assets/transcript.js'
+import { entry } from '../assets/library.js'
+import { groups,category } from '../assets/navigation.js'
 import { patternPart } from '../assets/patterns.js'
 import { symbolNames } from '../assets/symbols.js'
 
@@ -66,6 +70,12 @@ for(const c of components){
   if(!pane)assert.equal(anatomy[c.id]?.length,3,c.id+' needs three anatomy markers')
   if(c.demo==='native'){
     c.variants.forEach((state,n)=>assert.ok(controlSample(c.id,n)?.content.length,c.id+' '+state))
+  }else if(c.demo==='workspace'){
+    assert.ok(workspacePart(c.id)?.content,c.id+' needs an anatomy example')
+    assert.ok(workspacePart(c.id,true)?.content,c.id+' needs a catalog preview')
+    const first=sampleSessions(c.id),second=sampleSessions(c.id)
+    assert.notEqual(first[0],second[0],c.id+' sessions must be local to each example')
+    unique(first.map(t=>t.id),c.id+' sessions')
   }else if(c.demo==='pattern'){
     assert.ok(patternPart(c.id)?.content,c.id+' needs a shared renderer')
   }else if(!pane){
@@ -86,6 +96,26 @@ for(const item of search){
   const result=route('#/'+item.path,content)
   assert.ok(item.title&&item.group&&!result.unknown,item.path)
   if(item.path.startsWith('components/'))assert.ok(result.entry,item.path)
+}
+for(const group of groups){
+  assert.ok(components.some(c=>c.group===group),group)
+  assert.equal(category('group-'+group.toLowerCase()),group)
+}
+assert.doesNotMatch(html+read('assets/library.js'),/data-demo="showcase"|class="chapters"/)
+assert.match(html,/id="nav-items"/)
+assert.match(html,/href="\.\/assets\/navigation\.css"/)
+const dimensions=Object.fromEntries(tokens.flatMap(g=>g.items.map(t=>[t.name,t.value])))
+for(const [key,expected] of Object.entries({action:'34px',decision:'34px',shortcut:'28px',portrait:'34px',field:'50px',compact:'44px',failure:'#ff453a'}))assert.equal(dimensions[key],expected,key)
+assert.match(activityList(),/data-detail="issue"[\s\S]*?data-phosphor="warning"/)
+assert.match(css,/\.activity\.issue>summary>span\{color:var\(--at-failure\)\}/)
+assert.equal(roles.expand,'arrows-out-simple')
+assert.equal(roles.pinned,'push-pin:fill')
+assert.equal(roles.return,'arrow-line-up')
+assert.equal(roles.switcher,'sidebar-simple')
+const model={...content,values:new Map(tokens.flatMap(g=>g.items.map(t=>[t.name,t])))}
+for(const c of components.filter(item=>item.demo==='workspace')){
+  assert.match(entry(model,c),new RegExp('data-workspace="'+c.id+'"'))
+  assert.ok(search.some(item=>item.path==='components/'+c.id))
 }
 assert.match(css,/@font-face\s*\{\s*font-family:"Allo Variable"/)
 assert.match(css,/font-variation-settings:\s*"ROND" 50/)

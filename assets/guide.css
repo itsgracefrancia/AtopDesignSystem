@@ -1,15 +1,10 @@
 /* A single reading surface. Navigation never competes with the component. */
-.chapters{display:flex;gap:clamp(20px,2.5vw,38px);align-items:baseline;line-height:1.2;margin:0 auto 25px;color:var(--faint)}
-.chapters,.chapters h1{font-size:clamp(25px,2.08vw,33px);font-weight:605;letter-spacing:-.04em}
-.chapters h1{color:var(--ink)}
-.chapters a:hover{color:var(--ink)}
-.intro{padding-top:34px}
+
 .filter-strip{display:flex;gap:18px;justify-content:space-between;align-items:center;margin-bottom:23px}
 .filter-field{background:var(--track);border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 11px;max-width:220px;color:var(--muted)}
 .filter-field:focus-within{box-shadow:inset 0 0 0 1.5px var(--faint)}
 .filter-field input{height:37px;font-size:13px;color:var(--ink)}
 .filter-field input::placeholder{color:var(--muted)}
-.library-filter button{font-weight:500}
 .dictionary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .term-card,.widget-guide,.sheet-list,.values,.parts-view,.symbols-reference{
   border-radius:21px;background:var(--paper);box-shadow:0 0 0 1px var(--border),var(--elevation);overflow:hidden
@@ -69,7 +64,7 @@
 .control-figure .static-part{padding:5px}
 .control-figure .native>:is(.n-row,fieldset),.control-figure .native.n-form-row{box-shadow:0 8px 18px #0002,inset 0 1px #ffffff0b}
 .control-figure .native.n-form-row .n-row{box-shadow:none}
-.def-tools,.def-tools a,.def-heading,.example-top,.w-title,.w-states,.measure,.chips,.value-link,.more-link,.jump-title,.phase,.subnav,.parts-view ol,.parts-view li{
+.def-tools,.def-tools a,.def-heading,.example-top,.w-title,.w-states,.measure,.chips,.value-link,.more-link,.jump-title,.phase,.parts-view ol,.parts-view li{
   display:flex;align-items:center;gap:8px
 }
 .def-tools,.example-top,.w-title,.w-states{justify-content:space-between}
@@ -120,9 +115,6 @@
 
 
 /* Foundations */
-.subnav{gap:8px;flex-wrap:wrap;margin-bottom:40px}
-.subnav a{border-radius:30px;padding:8px 14px;color:var(--ink);font-size:13px;font-weight:530;background:var(--paper);box-shadow:0 0 0 1px var(--border),var(--elevation)}
-.subnav a:hover{background:var(--quiet)}
 .foundation-stack{display:grid;gap:48px}
 .rule{display:grid;align-items:start;grid-template-columns:minmax(235px,28%) minmax(0,1fr);gap:clamp(30px,6vw,90px)}
 .rule-title{position:sticky;top:calc(var(--mast) + 25px)}
@@ -156,7 +148,7 @@
 .w-about p{color:var(--muted);font-size:14px;line-height:1.45}
 .w-title,.w-states{flex-wrap:wrap}
 .w-states{margin-top:5px}
-.w-states .segments button{font-size:12px;height:27px;padding:0 12px}
+.w-states .segments button{font-size:12px;height:var(--at-shortcut);padding:0 12px}
 .w-title>span{font-size:11px;font-weight:560}
 .widget.w-small{height:139px;padding:13px;gap:9px}
 .w-head,.w-head b,.network,.metric,.track-name,.music-actions{display:flex;align-items:center;gap:7px}
@@ -165,9 +157,9 @@
 .pinned-tile-row{margin-top:20px;padding:15px 9px;border-radius:13px;background:#202020}
 .pinned-tile-row .person .detail{font-size:11px}
 .pinned-tile-row .person .work{font-size:11px}
-.pinned-tile-row .person .row-act{width:25px;height:25px}
+.pinned-tile-row .person .row-act{width:var(--at-shortcut);height:var(--at-shortcut)}
 .offline{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
-.offline span,.access-prompt{border-radius:8px;padding:6px 11px;background:#ffffff24;font-weight:530;font-size:12px}
+.offline span,.access-prompt{border-radius:999px;display:inline-flex;align-items:center;min-height:var(--at-action);padding:6px 11px;background:#ffffff24;font-weight:530;font-size:12px}
 .w-small.calendar-tile{justify-content:center;align-items:start}
 .w-small.calendar-tile>span{font-size:12px;color:var(--at-secondary)}
 .calendar-layout{border-radius:14px;padding:11px 18px 11px 29px;background:#262627;box-shadow:0 8px 22px #0004,inset 0 0 0 1px #ffffff21}
@@ -201,33 +193,31 @@
   .value{grid-template-columns:minmax(150px,1fr) minmax(115px,auto);gap:1px 12px}
   .value dd:first-of-type{grid-column:1 / -1;grid-row:2;padding-inline-start:40px}
   .value dd:last-child{grid-column:2;grid-row:1}
-  .filter-strip{align-items:flex-start}
-  .filter-strip .segments button{padding:0 11px}
+
+
 }
 @media(max-width:900px){
   .workbench{display:block}
   .guidance{margin-top:26px}
   .guidance>section p{max-width:70ch}
   .measure{padding:4px 0 16px}
-  .filter-field{max-width:180px}
+
   .w-title h2{font-size:18px}
 }
 @media(max-width:760px){
   .rule{display:block}
   .rule-title{position:static;margin-bottom:22px}
-  .chapters,.chapters h1{font-size:clamp(18px,4.7vw,26px);white-space:nowrap}
-  .chapters{margin-bottom:20px;justify-content:space-between;gap:8px}
-  .filter-strip{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;margin-bottom:17px}
-  .filter-field{max-width:none;grid-row:1}
-  .filter-strip .segments{background:none;padding:0;gap:6px;flex-wrap:wrap}
-  .filter-strip .segments button{height:31px;font-size:12px;background:var(--track);border-radius:24px;padding:0 11px}
-  .filter-strip .segments button[aria-pressed=true]{background:var(--solid);color:var(--inverse)}
+
+
+
+
+
   .widget-grid{grid-template-columns:1fr}
   .dictionary{gap:14px}
   .w-about{min-height:0}
   .term-body{padding:15px}
   .term-body h2{font-size:16px}
-  .intro{padding-top:25px}
+
   .interior{padding-top:calc(var(--mast) + 24px)}
 }
 @media(max-width:600px){
@@ -236,7 +226,7 @@
   .def-heading h1{font-size:29px}
   .def-tools{margin-bottom:20px}
   .summary,.intro-note{font-size:14px;margin:9px 0 21px}
-  .filter-strip .segments button{padding:0 9px}
+
   .term-body{padding:16px 18px}
   .term-body p{font-size:14px}
   .art-card{height:170px}
@@ -244,8 +234,6 @@
   .value dt a,.value dd:last-child{gap:5px}
   .value dd:first-of-type{padding-left:35px;font-size:12px}
   .w-about{padding:17px}
-  .subnav{margin-bottom:28px}
-  .subnav a{font-size:12px;padding:6px 12px}
   .example-top>span{max-width:42%;text-align:right;font-size:11px}
   .lab-options .segments button{font-size:11px}
   .parts-view ol{display:grid}
@@ -253,7 +241,6 @@
   .anatomy-figure .art-detail:is(.art-agents,.art-sessions,.art-quick-reply){height:275px}
 }
 @media(max-width:385px){
-  .chapters,.chapters h1{font-size:clamp(15px,4.7vw,18px)}
   .value{grid-template-columns:minmax(0,1fr) auto;padding:9px}
   .value code{font-size:11px;overflow-wrap:anywhere}
   .w-states .segments button{padding-inline:9px}
@@ -265,13 +252,4 @@
 @media(max-width:600px){
   .example-top .segments button{padding-inline:10px;font-size:12px}
   .example-top:has([data-view=macos])>span{display:none}
-}
-
-
-.library-filter .short-name{display:none}
-@media(max-width:480px){
-  .library-filter .wide-name{display:none}
-  .library-filter .short-name{display:inline}
-  .filter-strip .library-filter{gap:4px;display:flex;justify-content:space-between}
-  .filter-strip .library-filter button{font-size:clamp(11px,3.08vw,12px);padding-inline:clamp(6px,1.9vw,10px);flex:auto}
 }

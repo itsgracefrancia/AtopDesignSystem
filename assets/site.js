@@ -4,11 +4,13 @@ import {read,route,terms} from './content.js'
 import {dictionary,entry,applyFilters,foundations,matches} from './library.js'
 import {mountSpecimens,mountFigures} from './specimens.js'
 
+import {setupNavigation,category} from './navigation.js'
+
 const $=id=>document.getElementById(id)
 const main=$('main'),nav=$('nav'),finder=$('finder'),query=$('query')
 const filters={group:'All',q:''}
 const publicURL='https://itsgracefrancia.github.io/AtopDesignSystem/index.html'
-let active,libraryReturn,release=()=>{},timeout
+let syncNavigation,active,libraryReturn,release=()=>{},timeout
 function announce(text){
   clearTimeout(timeout)
   $('notice').textContent=text
@@ -22,21 +24,16 @@ function appearance(event){
   button.title=name+' appearance · Switch to '+next
   button.setAttribute('aria-label',button.title)
   button.innerHTML=i({system:'monitor',light:'sun',dark:'moon'}[mode],17)
-  if(event)announce(name+' appearance')
+  if(event&&document.activeElement===button)announce(name+' appearance')
 }
 function menu(data){
-  $('nav-items').innerHTML=data.site.sections.map(s=>`<a class="index-row" href="#/${s.id}"><span class="index-icon">${i(s.icon,19)}</span><span><b>${s.name}</b><small>${s.description}</small></span>${i('right',13)}</a>`).join('')
-  $('menu').onclick=()=>{$('menu').focus({preventScroll:true});nav.showModal()}
-  for(const box of [nav,finder]){
-    box.querySelector('.dismiss').onclick=()=>box.close()
-    box.addEventListener('click',event=>{
-      if(event.target.closest('a'))box.close()
-      if(event.target===box){
-        const {bottom,left,right}=box.getBoundingClientRect()
-        if(event.clientY>bottom||event.clientX<left||event.clientX>right)box.close()
-      }
-    })
-  }
+  syncNavigation=setupNavigation(data,()=>render(data))
+  finder.querySelector('.dismiss').onclick=()=>finder.close()
+  finder.addEventListener('click',event=>{
+    if(event.target!==finder)return
+    const {bottom,left,right}=finder.getBoundingClientRect()
+    if(event.clientY>bottom||event.clientX<left||event.clientX>right)finder.close()
+  })
   const db=terms(data)
   let list=[],selection=0
   function select(n){
@@ -55,7 +52,7 @@ function menu(data){
       return key===value?100:key.startsWith(value)?80:key.includes(value)?60:item.group.toLowerCase().includes(value)?30:10
     }
     list=value?db.filter(item=>matches(item.haystack,value)).sort((a,b)=>rank(b)-rank(a)):
-      ['widgets/ai-agents','components/dropdown','components/approval','foundations:rule-size','components/settings','components/sessions'].map(path=>db.find(item=>item.path===path))
+      ['components/live-transcript','components/session-sidebar','components/detached-window','components/window-tabs','components/button','foundations:rule-size'].map(path=>db.find(item=>item.path===path))
     $('results').innerHTML=list.length?list.map(({title,group,icon},n)=>`<div id="match-${n}" class="result" role="option" aria-selected="false" data-match="${n}">${i(icon,16)} <b>${esc(title)}</b><small>${esc(group)}</small></div>`).join(''):'<div class="no-result">No matches. Try a component name or value.</div>'
     $('result-count').textContent=value?list.length+(list.length===1?' result':' results'):'Quick links'
     query.removeAttribute('aria-activedescendant')
@@ -73,7 +70,7 @@ function menu(data){
     if(location.hash===target)render(data)
     else location.hash=target
   }
-  $('guide-search').onclick=()=>{$('guide-search').focus({preventScroll:true});open()}
+  for(const id of ['guide-search','mobile-search'])$(id).onclick=()=>{$(id).focus({preventScroll:true});open()}
   query.oninput=update
   query.addEventListener('keydown',event=>{
     if(event.isComposing)return
@@ -94,9 +91,6 @@ function menu(data){
     }
   })
 }
-function syncHeader(){
-  document.body.classList.toggle('moved',window.scrollY>3)
-}
 function goto(item){
   if(item.tagName==='DETAILS')item.open=true
   item.tabIndex=-1
@@ -110,20 +104,20 @@ function render(data,first=false) {
   const {page,home,focus,unknown}=active
   const c=active.entry
   if(previous?.page==='components'&&!previous.entry&&c&&c.group!=='Widgets'){
-    libraryReturn={y:scrollY,home:previous.home,id:c.id}
+    libraryReturn={y:scrollY,home:previous.home,focus:previous.focus||'',id:c.id}
   }else if(page!=='components'){
     libraryReturn=null
   }
-  const back=previous?.entry&&page==='components'&&!c&&libraryReturn&&Boolean(home)===Boolean(libraryReturn.home)
-  if(!back&&page==='components'&&!c)Object.assign(filters,{q:'',group:'All'})
+  const back=previous?.entry&&page==='components'&&!c&&libraryReturn&&Boolean(home)===Boolean(libraryReturn.home)&&(focus||'')===libraryReturn.focus
+  if(!back&&page==='components'&&!c)Object.assign(filters,{q:'',group:category(focus)||'All'})
   nav.close();finder.close()
   release()
-  document.body.classList.toggle('is-home',!!home)
+  syncNavigation(active)
   const section=data.site.sections.find(s=>s.id===page)
-  document.title=home?data.site.name:(c?.title||section.name)+' · '+data.site.name
+  document.title=home?data.site.name:(c?.title||category(focus)||section.name)+' · '+data.site.name
   if(c)main.innerHTML=entry(data,c,active.view)
   else if(page==='components'){
-    main.innerHTML=dictionary(data,home,filters)
+    main.innerHTML=dictionary(data,filters)
     applyFilters(main,data.components,filters)
   }else if(page==='foundations')main.innerHTML=foundations(data)
   else main.innerHTML=widgetsPage(data)
@@ -141,7 +135,6 @@ function render(data,first=false) {
     window.scrollTo(0,0)
     if(!first)main.focus({preventScroll:true})
   }
-  syncHeader()
   if(unknown)announce('No matching entry. Showing the dictionary.')
 }
 function interactions(data){
@@ -153,19 +146,16 @@ function interactions(data){
   main.addEventListener('click',async event=>{
     const target=event.target.closest('button,a')
     if(!target)return
-    if(target.hasAttribute('data-return')&&libraryReturn?.home){
+    if(target.hasAttribute('data-return')&&libraryReturn&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){
       event.preventDefault()
-      location.hash='#/design-system'
+      location.hash=libraryReturn.home?'#/design-system':'#/components'+(libraryReturn.focus?':'+libraryReturn.focus:'')
       return
     }
-    if(target.hasAttribute('data-filter')||target.hasAttribute('data-clear')){
-      filters.group=target.dataset.filter||'All'
-      if(target.hasAttribute('data-clear')){
-        filters.q=''
-        const field=main.querySelector('.filter-field input')
-        field.value=''
-        field.focus()
-      }
+    if(target.hasAttribute('data-clear')){
+      filters.q=''
+      const field=main.querySelector('.filter-field input')
+      field.value=''
+      field.focus()
       applyFilters(main,data.components,filters)
     }
     if(target.hasAttribute('data-view')){
@@ -187,8 +177,13 @@ function interactions(data){
       }catch{announce('Copy unavailable. Select the value or address directly.')}
     }
   })
-  document.querySelector('.skip').onclick=e=>{e.preventDefault();(main.querySelector('.chapters')||main).scrollIntoView();(main.querySelector('.chapters h1 a')||main).focus({preventScroll:true})}
-  addEventListener('scroll',syncHeader,{passive:true})
+  document.querySelector('.skip').onclick=e=>{
+    e.preventDefault()
+    const start=main.querySelector('h1')||main
+    start.tabIndex=-1
+    start.focus({preventScroll:true})
+    start.scrollIntoView({block:'start'})
+  }
   addEventListener('hashchange',()=>render(data))
   history.scrollRestoration='manual'
 }

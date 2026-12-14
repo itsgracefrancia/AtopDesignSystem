@@ -2,7 +2,9 @@
 
 [Open the dictionary](https://itsgracefrancia.github.io/AtopDesignSystem/index.html) · [Foundations](https://itsgracefrancia.github.io/AtopDesignSystem/index.html#/foundations) · [Components](https://itsgracefrancia.github.io/AtopDesignSystem/index.html#/components) · [Widgets](https://itsgracefrancia.github.io/AtopDesignSystem/index.html#/widgets)
 
-An interactive reference for Atop on macOS. Search with Command K, try a live component, or open Anatomy to identify its parts. Settings examples use local sample values. The examples use fictional conversations and have no access to accounts, files or devices.
+A component dictionary for Atop on macOS. Use the left sidebar to browse components, foundations, widgets and settings. On small screens, open the sidebar from the top left. Search with Command-K or Control-K. Choose Anatomy to identify the parts of an example or try it at actual size with **1×**.
+
+Explore the [session sidebar](https://itsgracefrancia.github.io/AtopDesignSystem/index.html#/components/session-sidebar), [live transcript](https://itsgracefrancia.github.io/AtopDesignSystem/index.html#/components/live-transcript), [detached window](https://itsgracefrancia.github.io/AtopDesignSystem/index.html#/components/detached-window) and [window tabs](https://itsgracefrancia.github.io/AtopDesignSystem/index.html#/components/window-tabs). Examples use fictional data. Edits, attachments and session changes stay in the sample.
 
 **Done for now** marks the current working design. It can change. **Reference** marks a contextual example. Neither label indicates approval or a shipping commitment.
 
@@ -11,9 +13,10 @@ An interactive reference for Atop on macOS. Search with Command K, try a live co
 Update the guide alongside the component. Keep one renderer for each live example, its catalog preview and anatomy. Use the same control styles in the guide wherever they apply.
 
 - Edit the short definitions, optional data and state guidance in `content/`. Shared values in `content/tokens/product.json` become CSS properties at runtime.
-- Reuse `assets/system.css` and the shared renderers in `assets/specimens.js` and `assets/patterns.js`. Keep platform settings controls in `assets/controls.js`. Add the matching three anatomy targets in `assets/parts.js`.
-- Set all text in Allo Variable with ROND 50. Use continuous corners on app-owned rounded rectangles. Keep standalone buttons pill-shaped and icon-only buttons circular.
+- Reuse `assets/system.css` and the shared renderers in `assets/specimens.js` and `assets/patterns.js`. Conversation examples share `assets/chat-parts.js`, `assets/transcript.js` and `assets/workspace.js`. Keep platform settings controls in `assets/controls.js`. Add the matching three anatomy targets in `assets/parts.js`.
+- Set all text in Allo Variable with ROND 50. Use continuous corners on app-owned rounded rectangles. Use 34 pt regular and 28 pt compact standalone buttons. Keep labels in pills and icon-only actions in circles.
 - Map actions to official Phosphor SVGs in `assets/icons.js`. Store unmodified SVG interiors at the original 256-unit viewBox in `assets/phosphor.js`. Use Regular for standard controls, Bold for compact navigation and status indicators, and Fill for solid states.
+- The sidebar and catalog read the same component entries. Keep their IDs stable for existing URLs. Add new groups in `assets/navigation.js`.
 - Check both themes, keyboard focus, narrow layouts and reduced motion. Keep sample content fictional and exclude private references from public changes.
 
 Run `node scripts/check.mjs` with Node.js 22.14 or newer. Preview with `python3 -m http.server 8000 --bind 127.0.0.1` from this directory. After a Pages deployment, `node scripts/check-live.mjs` verifies published files and both homepage URLs.

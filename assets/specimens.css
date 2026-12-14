@@ -15,7 +15,7 @@
 .lab-options input[type=checkbox] {width:15px; height:15px; margin:0; accent-color:var(--ink)}
 .lab-foot {padding:12px 18px; font-size:12px; line-height:1.55; color:var(--muted); border-top:1px solid var(--border); min-height:47px}
 .lab-note {flex:1; min-width:0; text-wrap:pretty}
-.scale {font:500 11px var(--mono); margin-left:auto}
+.scale {font:500 11px var(--mono);font-variation-settings:"ROND" 50; margin-left:auto}
 .lab-options select {background:var(--paper); border:1px solid var(--border); padding:7px 9px; border-radius:9px; color:var(--ink); font:inherit; min-width:0; max-width:100%; text-overflow:ellipsis}
 .viewport {
   position:relative; background:#b8d3de; overflow:hidden;
@@ -84,7 +84,7 @@
 .peek-header,.featured-identity,.recent,.widget-title,.person,.picker-title,.quick-head,.input-row,.permission .request-title,.conversation-head,.glass-row {
   display:flex; align-items:center; gap:var(--at-sibling);
 }
-.peek-header {height:32px}
+.peek-header {height:34px}
 .peek-header b, .featured-identity b {font-size:14px}
 .peek-header small {margin:0; font-weight:400}
 .peek-header .work {margin-left:auto; gap:10px}
@@ -96,14 +96,12 @@
 }
 .product .glass:enabled:hover {background:#484849}
 .product .glass:enabled:active {background:#272727;opacity:1}
-.product .glass.selected {background:#dedee2; color:#111}
-.product .glass.selected:hover {background:white; color:black}
 .product .glass.orange {background:var(--at-hand); color:white; border:0; box-shadow:inset 0 1px 1px #ffffff35}
 .product .glass.orange:hover {background:#c75810}
-.product .cap-actions {height:32px; display:flex; justify-content:flex-end; align-items:center; gap:4px; padding-right:14px}
-.cap-actions .glass, .picker .glass {width:var(--at-shortcut); height:var(--at-shortcut)}
-.cap-actions .glass:not(.selected,.orange) {background:#ffffff14}
-.product .glass.view-all {width:auto; height:20px; padding:0 9px 0 10px; font-size:11px; gap:4px; font-weight:500; margin-left:auto; background-color:#191919}
+.product .cap-actions {height:36px; display:flex; justify-content:flex-end; align-items:center; gap:var(--at-sibling); padding-right:var(--at-gutter)}
+.cap-actions .glass {width:var(--at-shortcut); height:var(--at-shortcut)}
+.cap-actions .glass:not(.orange) {background:#ffffff14}
+.product .glass.view-all {width:auto; height:var(--at-shortcut); padding:0 9px 0 10px; font-size:11px; gap:4px; font-weight:500; margin-left:auto; background-color:#191919}
 .glass-row {gap:var(--at-sibling)}
 .glass-row .view-all {margin-left:10px!important}
 .stage {background:var(--at-surface); min-height:190px; display:grid; place-items:center; padding:40px 12px}
@@ -111,8 +109,8 @@
 .opaque .glass {backdrop-filter:none; background:#303034; box-shadow:none; border:1px solid #636367}
 .dashboard .surface {width:var(--at-dashboard)}
 .dash {height:421px}
-.dash-title {height:36px; display:flex; align-items:center; margin:12px var(--at-gutter) 14px; gap:8px}
-.dash-title .glass {width:34px; height:34px}
+.dash-title {height:36px; display:flex; align-items:center; margin:8px var(--at-gutter) 14px; gap:8px}
+.dash-title .glass {width:var(--at-action); height:var(--at-action)}
 .dash-title .profile {font-size:var(--at-profile); margin-right:auto; font-weight:600; letter-spacing:-.035em; gap:6px}
 .dash-title .profile .ico {color:var(--at-secondary)}
 .tiles {display:grid; grid-template-columns:repeat(2,var(--at-tile-width)); grid-template-rows:139px 139px; gap:var(--at-grid); margin:0 var(--at-gutter)}
@@ -124,13 +122,13 @@
 .widget.secondary-tile {height:auto; grid-row:span 1; justify-content:center; align-items:flex-start; gap:7px; padding:13px}
 .secondary-tile strong {display:flex; gap:8px; align-items:center}
 .secondary-tile span {font-size:12px; color:var(--at-secondary)}
-.secondary-tile button, .tracker>div button {height:27px; padding-inline:12px; background:#ffffff25; border-radius:8px; font-size:12px; font-weight:550}
+.secondary-tile button, .tracker>div button {height:var(--at-action); padding-inline:12px; background:#ffffff25; border-radius:8px; font-size:12px; font-weight:550}
 .secondary-tile.media {align-items:center; font-size:12px; color:var(--faint)}
-.widget-title {height:20px; flex:none}
+.widget-title {height:var(--at-shortcut); flex:none}
 .featured-identity {height:38px; margin-top:13px; gap:10px}
 .featured-identity b {font-size:var(--at-name)}
 .featured-identity .row-act,.featured-identity>.busy {margin-left:auto}
-.product .row-act {width:30px; height:30px; background-color:#191919}
+.product .row-act {background-color:#191919}
 .recent {font-size:var(--at-label); margin-top:22px; justify-content:space-between; color:var(--at-secondary)}
 .updates {margin:8px 0 auto}
 .updates>div {display:flex; gap:12px; align-items:center; height:32px; color:var(--at-secondary)}
@@ -150,8 +148,7 @@
 .identity .detail.strong {color:white; font-weight:580}
 .identity .count {margin-top:2px}
 .person .attention,.person .work {font-size:10.5px}
-.person .orange {width:30px; height:30px}
-.picker-title {height:39px; padding-bottom:10px; border-bottom:1px solid #ffffff20; margin-bottom:10px}
+.picker-title {height:44px; padding-bottom:10px; border-bottom:1px solid #ffffff20; margin-bottom:10px}
 .picker-title b {font-size:var(--at-picker-title)}
 .picker-title span {font-size:12px; color:var(--at-secondary)}
 .picker-title button:last-child,.quick-head button:last-child {margin-left:auto}
@@ -165,13 +162,12 @@
 .session-cell.hand>svg:first-child,.session-cell.hand small {color:var(--at-attention)}
 .session-cell.moon>svg:first-child {color:var(--at-secondary)}
 .session-cell .busy {margin-inline:1px}
-.session-search {border:0; border-radius:8px; height:29px; font:inherit; margin-bottom:8px; padding:4px 9px; color:white; background:#ffffff15; caret-color:white}
+.session-search {border:0; border-radius:8px; height:32px; flex:none; font:inherit; margin-bottom:7px; padding:4px 9px; color:white; background:#ffffff15; caret-color:white}
 .no-session {padding-top:22px; text-align:center; color:var(--at-secondary)}
-.product .quick {padding:13px;display:flex;flex-direction:column;gap:10px}
+.product .quick {padding:13px;display:flex;flex-direction:column;gap:8px}
 .quick-head {gap:7px;flex:none}
 .quick-head small {font-size:11px;margin:0}
 .quick-head b {font-size:13px}
-.quick-head .glass {width:24px;height:24px}
 .quick .entries {margin-top:auto;gap:8px}
 .quick .sample-bubble {padding:7px 10px;border-radius:14px}
 .quick :is(.entry,.sample-bubble) {font-size:13px;line-height:1.33}
@@ -186,12 +182,12 @@
 .directory .widget {width:100%; height:138px; background:var(--at-widget); margin-top:14px; align-items:start; text-align:left; gap:8px; padding:15px; border-radius:17px}
 .directory .featured-identity {margin:0; width:100%}
 .directory .featured-identity b {font-size:14px}
-.conversation {height:654px}
-.reading {height:600px; margin:3px var(--at-gutter) 19px; display:flex; flex-direction:column; gap:var(--at-request-gap)}
+.conversation {height:659px}
+.reading {height:600px; margin:4px var(--at-gutter) 19px; display:flex; flex-direction:column; gap:var(--at-request-gap)}
 .conversation-head {height:36px; flex:none; gap:var(--at-sibling)}
 .conversation-head .identity>div {gap:7px}
 .conversation-head .identity b {font-size:16px}
-.conversation-head .identity .ico {color:var(--at-attention)}
+.conversation-head .identity .ico[data-glyph=hand] {color:var(--at-attention)}
 .conversation-head .identity small {margin:1px 0 0; color:#fff}
 .conversation-head .identity>div span {font-size:11px}
 .tracker {background:var(--at-widget); border-radius:13px; flex:none}
@@ -212,15 +208,15 @@
 .message-field:focus-within,.message-field.sim-focus,.product .session-search:focus {
   box-shadow:inset 0 0 0 var(--at-rim) var(--at-neutral);
 }
-.input-row {height:var(--field-height); padding:0 11px; gap:6px}
-.compact .input-row {padding:0 7px}
-.input-row>button {width:24px; height:24px; color:var(--at-secondary)}
+.input-row {height:var(--field-height); padding:0 8px; gap:var(--at-sibling)}
+.input-row>button {width:var(--at-action);height:var(--at-action);flex:none;color:var(--at-secondary)}
+.compact .input-row>button {width:var(--at-shortcut);height:var(--at-shortcut)}
 .product input.draft {
   appearance:none; flex:1; min-width:0; line-height:21px; color:white; background:transparent; outline:none;
   border:0; caret-color:white; font-size:14px; font-family:inherit; padding:0;
 }
 .message-field input::placeholder,.product .session-search::placeholder {color:#ffffffa8}
-.input-row .send {border-radius:50%; width:28px; height:28px; background:white; color:black}
+.input-row .send {border-radius:50%; background:white; color:black}
 .product .send:enabled:hover {background:#eee; color:#111}
 .input-row .send:disabled {color:#ffffff40; background:#ffffff13}
 .model {flex:none; font-size:var(--at-label); color:var(--at-secondary); font-weight:500; max-width:30%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -246,7 +242,7 @@
 .confirmation small {font-weight:400}
 @keyframes reply-in {from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-transparency:reduce) {
-  .product .glass:not(.orange,.selected) {background:#303034; backdrop-filter:none; box-shadow:none; border-color:#737373}
+  .product .glass:not(.orange) {background:#303034; backdrop-filter:none; box-shadow:none; border-color:#737373}
 }
 @media (prefers-reduced-motion:reduce) {.confirmation {animation:none}}
 @media (max-width:640px) {
@@ -277,8 +273,8 @@
 @container (width < 956px) {
   .chat .menubar>span:nth-child(4) {display:none}
 }
-.scale:enabled {padding:5px 9px; border-radius:6px; background:var(--track); color:var(--ink); font:550 11px var(--sans)}
-.scale:enabled:hover {background:var(--active)}
+.scale:enabled {min-height:28px; padding:5px 10px; border-radius:999px; background:var(--track); color:var(--ink); font-weight:550;font-size:11px}
+.scale:enabled:hover {background:var(--border)}
 .viewport.actual {overflow-x:auto; overscroll-behavior:contain; scrollbar-width:thin}
 .viewport.actual>.product {left:0; transform:none}
 @media(max-width:400px){.scale:enabled {font-size:10.5px; padding-inline:6px}}
@@ -305,3 +301,15 @@
 .lab .product:has(.desktop.preview,.desktop.collapsed){min-width:408px;width:max(408px,100%)}
 .product .history{padding:3px 0 0}
 .product .history :is(.folded,.current-task):focus-visible{outline-offset:-2px}
+
+.viewport:focus:not(:focus-visible){outline:none}
+.viewport .enlarge{position:absolute;inset:0;cursor:zoom-in}
+.viewport .enlarge:focus-visible{outline:2px solid white;outline-offset:-4px}
+.viewport:has(.enlarge) + .lab-foot .scale{background:var(--solid);color:var(--inverse);padding-inline:14px;height:34px;font-size:13px}
+.viewport.actual{overflow-y:hidden}
+.viewport.actual:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.viewport .cap-actions .glass,.product .input-row>button{position:relative}
+.viewport .cap-actions .glass:after,.viewport .tab-group [data-act=close-tab]:after,.viewport .input-row>button:after{
+  content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+  min-width:calc(24px / var(--zoom,1));min-height:calc(24px / var(--zoom,1))
+}

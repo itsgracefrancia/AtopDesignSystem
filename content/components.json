@@ -1,73 +1,282 @@
 [
   {
-    "id": "agents",
-    "title": "AI Agents",
-    "group": "Widgets",
-    "description": "Compare activity across agents and open the right session.",
-    "measure": "316 × 290 pt tile · 17 pt corners · 16 pt inset",
-    "use": "Use the compact roster for several agents. Give each row its own right chevron and a separate Quick Reply or review button. Keep View All in the header.",
-    "states": "For one agent, use the same space for recent activity and a labeled Open Session button. Hide the task count if the total is missing.",
-    "check": "Name each action for its agent. Open sessions with the chevron. The orange hand opens a pending request and never grants access.",
-    "icon": "users",
+    "id": "session-sidebar",
+    "title": "Session sidebar",
+    "group": "Conversation",
+    "description": "Switch sessions without losing a draft or leaving the conversation.",
+    "measure": "176 pt sidebar · 16 pt gap · 500 pt reading column",
+    "use": "Place the sidebar button next to Back. List the agent’s sessions with their activity and draft state. Mark the current row with a check and the others with a right chevron.",
+    "states": "Collapse the sidebar to keep just the conversation. The reading column stays the same width and the sheet stays centered. Keep the current session in the header.",
+    "check": "Edit the draft in Dashboard redesign, switch to Accounts, then switch back. The draft and the selected row should return together.",
+    "icon": "switcher",
     "tokens": [
-      "tile-width",
-      "tile-height",
-      "tile-radius",
-      "widget",
-      "pad"
+      "session-sidebar",
+      "session-cell",
+      "chat-wide",
+      "chat",
+      "chat-column",
+      "portrait"
     ],
-    "demo": "agents",
+    "demo": "workspace",
     "parts": [
-      "Widget header",
-      "Agent and activity",
-      "Session action"
+      "session count",
+      "selected session and draft",
+      "another session"
     ],
     "variants": [
-      "One agent",
-      "Three agents",
-      "Session picker"
+      "Shown",
+      "Hidden",
+      "Other session",
+      "Restored draft"
     ],
     "aliases": [
-      "avatar",
-      "view-all",
-      "session-link",
-      "agent-card",
-      "activity"
+      "session-switcher"
     ],
-    "keywords": "roster person initials recent activity open session view all multi agent list featured"
+    "keywords": "toggle switch agent picker show hide collapse draft restore multiple sessions"
   },
   {
-    "id": "sessions",
-    "title": "Session picker",
-    "group": "Dashboard",
-    "description": "Choose a session without losing the agent or the dashboard.",
-    "measure": "284 × 47 pt cells · 8 pt gap · 12 pt chevron",
-    "use": "Replace the roster in place. Keep Back, the agent name, the session count and Search in the header. Leave open space between cells.",
-    "states": "Place a right chevron inside every cell. Pair a hand, activity mark or moon with the title and detail. Expose the state in the accessible label.",
-    "check": "Use one keyboard stop per row. Back restores the selected row and filter. In this example, Escape leaves search and a blank query restores all sessions.",
-    "icon": "list",
+    "id": "live-transcript",
+    "title": "Live transcript",
+    "group": "Conversation",
+    "description": "Read earlier messages and jump to new ones when ready.",
+    "measure": "14 pt messages · 12 pt activity · 18 pt activity rows",
+    "use": "Keep the reading position while new messages arrive. Center the count and down arrow just above the composer. Select it to resume following the conversation.",
+    "states": "Keep position marks visible and show the scrollbar only while scrolling. Use gray activity labels and icons with no gap between rows. A failure turns just the label and its icon red. Leave the chevron and details gray.",
+    "check": "Jump to the latest messages, expand an activity and copy the code using the icon. A failure leaves the reading position, task count and composer alone.",
+    "icon": "message",
+    "tokens": [
+      "label",
+      "activity-row",
+      "secondary",
+      "failure",
+      "chat-column"
+    ],
+    "demo": "workspace",
+    "parts": [
+      "completed activity",
+      "failed label and icon",
+      "running search"
+    ],
+    "variants": [
+      "Earlier",
+      "New messages",
+      "Following",
+      "Activity detail",
+      "Code copied"
+    ],
+    "aliases": [
+      "transcript",
+      "activity-row",
+      "scroll-indicators",
+      "code-block"
+    ],
+    "keywords": "index preview unavailable new messages follow live scroll markers scrollbar overlay thumb jump to bottom error failed warning activity red gray code copy search disclosure"
+  },
+  {
+    "id": "detached-window",
+    "title": "Detached window",
+    "group": "Windows",
+    "description": "Move a conversation out of the notch and bring it back with its draft.",
+    "measure": "500 × 700 pt window · 370 × 430 pt compact example",
+    "use": "Keep the window solid black with continuous corners. Put the traffic lights, sidebar control, agent and window actions in the title bar.",
+    "states": "Keep the session sidebar available at either size. Fill the pin icon when active. Retain the transcript markers, composer and attachments. Use a plain X to remove a file.",
+    "check": "Pin the window, try the compact size, then return to the notch. Confirm the session, draft and remaining attachment follow you.",
+    "icon": "window",
+    "tokens": [
+      "surface",
+      "window-width",
+      "window-height",
+      "window-radius",
+      "window-sidebar",
+      "action"
+    ],
+    "demo": "workspace",
+    "parts": [
+      "sidebar control",
+      "filled pin",
+      "return to notch"
+    ],
+    "variants": [
+      "Detached",
+      "Pinned",
+      "Compact",
+      "In notch"
+    ],
+    "aliases": [
+      "window",
+      "detach",
+      "attachment"
+    ],
+    "keywords": "open in new window float pop out attach pin traffic lights collapsed sidebar compact file chip close remove x return notch"
+  },
+  {
+    "id": "window-tabs",
+    "title": "Window tabs",
+    "group": "Windows",
+    "description": "Drag conversations together into tabs or pull a tab out to separate them.",
+    "measure": "32 pt tabs · 4 pt gap · 28 pt close target",
+    "use": "Drag one window title bar onto the other to preview the tab position. Release to merge. Drag a tab away from the group to give it its own window.",
+    "states": "Show the active session in the selected tab. Pin applies to the group. Each conversation keeps its own messages, draft and attachments. Keep grouping and separation out of the menus.",
+    "check": "Switch to Frontend, then return to Index refresh. Try the preview controls to compare separate and grouped windows without dragging. Use the arrow keys to switch tabs.",
+    "icon": "layout",
+    "tokens": [
+      "tab-height",
+      "shortcut",
+      "window-width",
+      "window-height",
+      "window-radius"
+    ],
+    "demo": "workspace",
+    "parts": [
+      "session title",
+      "active tab",
+      "close tab"
+    ],
+    "variants": [
+      "Separate",
+      "Drop preview",
+      "Grouped",
+      "Pinned",
+      "Split"
+    ],
+    "aliases": [
+      "tabs",
+      "window-group"
+    ],
+    "keywords": "merge tab grouping ungroup split tear off separate drag drop detached windows pin"
+  },
+  {
+    "id": "conversation-header",
+    "title": "Conversation header",
+    "group": "Conversation",
+    "description": "Keep the session identity visible while reading or replying.",
+    "measure": "536 pt body · 500 pt reading column · 18 pt gutters",
+    "use": "Place Back and the optional sidebar toggle before the agent portrait, status and session title. Give More and Open in New Window independent glass buttons.",
+    "states": "Show identity once in the header. Leave names, portraits and timestamps out of the messages. Keep the optional task count above the composer and any pending request.",
+    "check": "Turn off model and task information. Check that the header stays put and the composer remains reachable.",
+    "icon": "window",
+    "tokens": [
+      "action",
+      "portrait",
+      "chat",
+      "chat-column",
+      "gutter"
+    ],
+    "demo": "missing",
+    "parts": [
+      "Back",
+      "agent and session",
+      "More and New Window"
+    ],
+    "variants": [
+      "Working",
+      "Waiting for approval",
+      "No task data"
+    ],
+    "aliases": [
+      "history"
+    ],
+    "keywords": "chat header back history transcript message speaker new window optional data"
+  },
+  {
+    "id": "composer",
+    "title": "Message field",
+    "group": "Conversation",
+    "description": "Let people reply even when task or model data is missing.",
+    "measure": "50 pt regular · 44 pt compact · 19 pt regular corners",
+    "use": "Place the read-only model name just left of Send. Use a neutral inset focus rim at 48% white. Put attachments above the text, with a plain X to remove each file.",
+    "states": "Use the reported name, such as Swift. Omit the model and its gap when unavailable. Keep each draft and its attachments with their session.",
+    "check": "Try Return with text and with an empty field. Escape clears this sample draft. A reply leaves any pending permission unanswered.",
+    "icon": "message",
+    "tokens": [
+      "field",
+      "compact",
+      "label",
+      "field-radius",
+      "rim",
+      "neutral"
+    ],
+    "demo": "composer",
+    "parts": [
+      "attachment action",
+      "message input",
+      "send action"
+    ],
+    "variants": [
+      "Conversation",
+      "Quick Reply",
+      "No model"
+    ],
+    "aliases": [
+      "focus",
+      "model"
+    ],
+    "keywords": "composer input neutral focus model Swift metadata send draft caret attachments Allo Variable"
+  },
+  {
+    "id": "quick-reply",
+    "title": "Quick Reply",
+    "group": "Conversation",
+    "description": "Read the latest exchange and reply without leaving the widget.",
+    "measure": "316 × 290 pt tile · 44 pt field · 34 pt portrait",
+    "use": "Keep Back, the agent, status and session above the latest exchange. Show the expand icon only in Quick Reply. Keep the right chevron in the roster.",
+    "states": "Keep the message field anchored. Omit missing tasks or the inline model independently. Preserve the draft when switching between Quick Reply and the session.",
+    "check": "Try a draft, return to the roster and reopen Quick Reply. The sample keeps each draft with its own session and clears it on reset.",
+    "icon": "message",
     "tokens": [
       "tile-width",
       "tile-height",
-      "row",
-      "chevron",
-      "sibling"
+      "portrait",
+      "action",
+      "compact",
+      "shortcut",
+      "rim"
     ],
-    "demo": "sessions",
+    "demo": "reply",
     "parts": [
-      "agent and count",
-      "Search",
-      "session rows"
+      "return action",
+      "latest exchange",
+      "compact composer"
     ],
     "variants": [
-      "Sessions",
-      "Search",
-      "No matches"
+      "Tasks and model",
+      "No model",
+      "No task data"
+    ],
+    "aliases": [],
+    "keywords": "compact message send reply"
+  },
+  {
+    "id": "tasks",
+    "title": "Task count",
+    "group": "Conversation",
+    "description": "Show completed work only when the agent reports it.",
+    "measure": "11 pt count · secondary label · teal task symbol",
+    "use": "Use “5 of 8 tasks complete” when both quantities are known. In chat, put the task disclosure at the bottom of the conversation, just above the composer or pending request.",
+    "states": "Omit the whole count for an unknown total. Keep the activity and session available. Never infer a percentage, a zero count or a progress bar.",
+    "check": "Toggle Tasks reported and check that no empty gap remains. A disclosure in chat can expand the task without moving the conversation header.",
+    "icon": "tasks",
+    "tokens": [
+      "caption",
+      "secondary",
+      "working",
+      "widget"
+    ],
+    "demo": "tasks",
+    "parts": [
+      "task glyph",
+      "completed quantity",
+      "reported total"
+    ],
+    "variants": [
+      "Completion count",
+      "In a task disclosure",
+      "Unknown total"
     ],
     "aliases": [
-      "session-row"
+      "tracker"
     ],
-    "keywords": "search find filter no matches empty disclosure chevron"
+    "keywords": "progress summary completion counts disclosure total tasks missing optional metadata"
   },
   {
     "id": "approval",
@@ -119,7 +328,8 @@
     "tokens": [
       "question-fill",
       "question",
-      "field",
+      "answer-field",
+      "action",
       "permission-radius",
       "pad"
     ],
@@ -215,7 +425,7 @@
     "description": "Identify the profile and keep layout actions separate.",
     "measure": "680 pt sheet · 18 pt gutters · 12 pt tile gap",
     "use": "Lead with the current profile and a disclosure. Use a pencil for Edit Dashboard and a gear for Settings. Keep both commands away from the title.",
-    "states": "Place Pin and Close in separate glass circles at the top edge. A selected Pin retains its position and communicates its state.",
+    "states": "Place Pin and Close in separate glass circles at the top edge. Pin fills in when selected. Keep the material and position unchanged.",
     "check": "Use Tab to visit each available action. Check both Pin states and confirm that the profile, widget order and grid stay put.",
     "icon": "layout",
     "tokens": [
@@ -246,12 +456,14 @@
     "title": "Agent status",
     "group": "Dashboard",
     "description": "Show who is working and who needs a response.",
-    "measure": "32 pt roster avatar · 11 pt status · 30 pt review button",
+    "measure": "34 pt portrait · 11 pt status · 34 pt review button",
     "use": "Pair a status with its agent. Teal marks working and a moon marks idle. Use a hand for approval, a question mark for a question, a check for completed work and an X for failure.",
     "states": "The roster gives a pending approval its own orange control. In the collapsed notch, group agents by status with a shared white symbol and tinted background.",
     "check": "Verify every state without color. Give each agent and status a spoken label. Reopening a pending request keeps the conversation intact.",
     "icon": "activity",
     "tokens": [
+      "portrait",
+      "action",
       "working",
       "attention",
       "hand",
@@ -275,13 +487,85 @@
     "keywords": "busy idle waiting hand approval question working failed error done complete avatar initials badge"
   },
   {
+    "id": "sessions",
+    "title": "Session picker",
+    "group": "Dashboard",
+    "description": "Choose a session without losing the agent or the dashboard.",
+    "measure": "284 × 47 pt cells · 8 pt gap · 12 pt chevron",
+    "use": "Replace the roster in place. Keep Back, the agent name, the session count and Search in the header. Leave open space between cells.",
+    "states": "Place a right chevron inside every cell. Pair a hand, activity mark or moon with the title and detail. Expose the state in the accessible label.",
+    "check": "Use one keyboard stop per row. Back restores the selected row and filter. In a conversation, use the sidebar to switch sessions and restore each draft.",
+    "icon": "list",
+    "tokens": [
+      "tile-width",
+      "tile-height",
+      "row",
+      "chevron",
+      "sibling"
+    ],
+    "demo": "sessions",
+    "parts": [
+      "agent and count",
+      "Search",
+      "session rows"
+    ],
+    "variants": [
+      "Sessions",
+      "Search",
+      "No matches"
+    ],
+    "aliases": [
+      "session-row"
+    ],
+    "keywords": "search find filter no matches empty disclosure chevron"
+  },
+  {
+    "id": "button",
+    "title": "Buttons",
+    "group": "Controls",
+    "description": "Choose emphasis first, then pair the action with a label or icon.",
+    "measure": "34 pt regular · 28 pt compact",
+    "use": "Give the main action primary emphasis. Use secondary for its alternative, tertiary or quaternary for supporting actions, destructive for removal and link for navigation. Standalone labels sit in pills. Icon-only buttons are circular.",
+    "states": "Use the same two heights for labels, leading or trailing icons, and icon-only actions. Keep the orange, blue, green and red status controls with their white symbols.",
+    "check": "Give each icon-only action a name. Test keyboard focus, Space and Return. Keep disabled controls inactive. Restrict a destructive action to its own explicit control.",
+    "icon": "check",
+    "tokens": [
+      "action",
+      "shortcut",
+      "hand",
+      "question-fill",
+      "complete",
+      "failure",
+      "link",
+      "destructive"
+    ],
+    "demo": "pattern",
+    "parts": [
+      "leading icon and label",
+      "primary action",
+      "colored icon only"
+    ],
+    "variants": [
+      "Normal",
+      "Hover",
+      "Pressed",
+      "Focused",
+      "Disabled",
+      "Selected"
+    ],
+    "aliases": [
+      "buttons"
+    ],
+    "keywords": "button hierarchy primary secondary tertiary quaternary destructive link color colored icon only standalone leading trailing compact regular state focus pill circle selected disabled"
+  },
+  {
     "id": "glass",
     "title": "Liquid Glass buttons",
     "group": "Controls",
     "description": "Give each independent header command a visible target.",
-    "measure": "27 pt action · 24 pt compact action · 8 pt sibling gap",
+    "measure": "34 pt regular · 28 pt compact · 8 pt gap",
     "use": "Use circles for standalone symbols. Back, More, Open in New Window, Edit, Settings, Pin, Close and Search each get their own button.",
-    "states": "Use one capsule for View All with its chevron. Keep titles and status plain. A session cell owns its chevron and the entire hit area.",
+    "states": "Use a compact pill for View All. Pin changes from outline to a filled glyph on the same glass surface. Keep the small Close symbol centered inside its full target.",
     "check": "Give each command one accessible name. Check focus and selection with Reduce Transparency. The pending request button keeps its solid orange fill.",
     "icon": "spark",
     "tokens": [
@@ -306,78 +590,28 @@
     "keywords": "icon button pill capsule transparent material window macOS command glass"
   },
   {
-    "id": "dropdown",
-    "title": "Dropdown",
-    "group": "Settings",
-    "description": "Choose one persistent setting from a short list.",
-    "measure": "Pop-up button",
-    "use": "Use a pop-up button in General for “Open the notch”. Keep the current value visible beside a pair of vertical chevrons.",
-    "states": "Show one checkmark beside the selected option. The sample offers Progressive, Click and Hover. A disabled control keeps its value visible.",
-    "check": "Open with Space or Return, move with arrow keys, select with Return and dismiss with Escape. Dismissal preserves the previous value.",
-    "icon": "down",
+    "id": "menu",
+    "title": "Command menu",
+    "group": "Controls",
+    "description": "Offer commands for the current session.",
+    "measure": "Session actions",
+    "use": "Open a command menu for the named agent and session. Lead with ways to open the conversation, then group placement and connection actions.",
+    "states": "Use short verb labels. Separate Disconnect from routine actions. Only the currently highlighted command gets a selection fill.",
+    "check": "Move with the arrow keys. Escape closes the menu and restores focus. Choosing a command here reports its name without performing it.",
+    "icon": "list",
     "tokens": [],
     "demo": "native",
     "parts": [
-      "Open the notch",
-      "Current choice",
-      "Menu indicator"
+      "Session",
+      "Command",
+      "Separated action"
     ],
     "variants": [
-      "Closed",
       "Open",
-      "Unavailable"
+      "Closed"
     ],
     "aliases": [],
-    "keywords": "select options picker drop down popup pop-up progressive click hover"
-  },
-  {
-    "id": "switch",
-    "title": "Switch",
-    "group": "Settings",
-    "description": "Change one independent preference immediately.",
-    "measure": "On or off",
-    "use": "Pair the “Open Atop at login” label with a trailing switch. Keep the label stable as the thumb moves.",
-    "states": "Indicate the value with thumb position and an accessible on or off state. If macOS requires approval, explain the next step near the setting.",
-    "check": "Use Space to toggle. A disabled switch stays readable. Changing this sample has no effect on login items.",
-    "icon": "gear",
-    "tokens": [],
-    "demo": "native",
-    "parts": [
-      "Preference",
-      "Track",
-      "Thumb"
-    ],
-    "variants": [
-      "On",
-      "Off",
-      "Unavailable"
-    ],
-    "aliases": [],
-    "keywords": "toggle startup login boolean enabled disabled"
-  },
-  {
-    "id": "slider",
-    "title": "Slider",
-    "group": "Settings",
-    "description": "Adjust how long the notch waits before closing.",
-    "measure": "Bounded value",
-    "use": "Show the setting, slider and a value with units together. Keep the value aligned as its number of digits changes.",
-    "states": "The example starts at 400 ms. The range and step here are illustrative. Native limits still need confirmation.",
-    "check": "Use arrow keys for fine adjustment. Announce the current value in milliseconds. Changing the delay keeps the dismissal mode intact.",
-    "icon": "clock",
-    "tokens": [],
-    "demo": "native",
-    "parts": [
-      "Delay label",
-      "Range",
-      "Milliseconds"
-    ],
-    "variants": [
-      "Adjustable",
-      "Unavailable"
-    ],
-    "aliases": [],
-    "keywords": "range drag delay number ms time"
+    "keywords": "context menu more command disconnect pin source"
   },
   {
     "id": "checkbox",
@@ -427,45 +661,6 @@
     ],
     "aliases": [],
     "keywords": "radio group appearance setup single choice"
-  },
-  {
-    "id": "button",
-    "title": "Buttons",
-    "group": "Controls",
-    "description": "Choose emphasis first, then pair the action with a label or icon.",
-    "measure": "27–28 pt regular · 24 pt compact · 30 pt colored icon",
-    "use": "Give the main action primary emphasis. Use secondary for its alternative, tertiary or quaternary for supporting actions, destructive for removal and link for navigation. Standalone labels sit in pills. Icon-only buttons are circular.",
-    "states": "Try the two sizes and six states. Use color for approval, questions, completion and failure. Keep their white Phosphor icons visible.",
-    "check": "Give each icon-only action a name. Test keyboard focus, Space and Return. Keep disabled controls inactive. Restrict a destructive action to its own explicit control.",
-    "icon": "check",
-    "tokens": [
-      "action",
-      "shortcut",
-      "hand",
-      "question-fill",
-      "complete",
-      "failure",
-      "link",
-      "destructive"
-    ],
-    "demo": "pattern",
-    "parts": [
-      "leading icon and label",
-      "primary action",
-      "colored icon only"
-    ],
-    "variants": [
-      "Normal",
-      "Hover",
-      "Pressed",
-      "Focused",
-      "Disabled",
-      "Selected"
-    ],
-    "aliases": [
-      "buttons"
-    ],
-    "keywords": "button hierarchy primary secondary tertiary quaternary destructive link color colored icon only standalone leading trailing compact regular state focus pill circle selected disabled"
   },
   {
     "id": "text-field",
@@ -523,185 +718,6 @@
     "keywords": "textarea multi-line response long answer form keyboard"
   },
   {
-    "id": "menu",
-    "title": "Command menu",
-    "group": "Controls",
-    "description": "Offer commands for the current session.",
-    "measure": "Session actions",
-    "use": "Open a command menu for the named agent and session. Lead with ways to open the conversation, then group placement and connection actions.",
-    "states": "Use short verb labels. Separate Disconnect from routine actions. Only the currently highlighted command gets a selection fill.",
-    "check": "Move with the arrow keys. Escape closes the menu and restores focus. Choosing a command here reports its name without performing it.",
-    "icon": "list",
-    "tokens": [],
-    "demo": "native",
-    "parts": [
-      "Session",
-      "Command",
-      "Separated action"
-    ],
-    "variants": [
-      "Open",
-      "Closed"
-    ],
-    "aliases": [],
-    "keywords": "context menu more command disconnect pin source"
-  },
-  {
-    "id": "form-row",
-    "title": "Settings group",
-    "group": "Settings",
-    "description": "Keep related preferences together in a native pane.",
-    "measure": "Grouped rows",
-    "use": "Group related rows on one inset surface. Place stable labels on the leading side and align controls along the trailing edge.",
-    "states": "Use native separators between related preferences. Keep the picker, switch and delay value legible at small window widths.",
-    "check": "Tab through the group in visual order. Check that changing one choice leaves the other values intact.",
-    "icon": "layout",
-    "tokens": [],
-    "demo": "native",
-    "parts": [
-      "Setting label",
-      "Trailing control",
-      "Delay value"
-    ],
-    "variants": [
-      "General",
-      "Unavailable"
-    ],
-    "aliases": [],
-    "keywords": "form row grouped settings general section separator list"
-  },
-  {
-    "id": "conversation-header",
-    "title": "Conversation",
-    "group": "Conversation",
-    "description": "Keep the session identity visible while reading or replying.",
-    "measure": "536 pt sheet · 500 pt reading width · 18 pt gutters",
-    "use": "Place Back before the avatar, agent name, state and session. More and Open in New Window are independent glass buttons.",
-    "states": "Show identity once in the header. Keep the transcript free of repeated avatars, names and timestamps. Align the user’s messages to the right. Place the task disclosure near the bottom, above any pending request and the composer.",
-    "check": "Try a session with neither a model nor tasks. Check that Back preserves the session list and that the message field remains reachable.",
-    "icon": "window",
-    "tokens": [
-      "action",
-      "sibling",
-      "name",
-      "label"
-    ],
-    "demo": "missing",
-    "parts": [
-      "Back",
-      "agent and session",
-      "More and New Window"
-    ],
-    "variants": [
-      "Working",
-      "Waiting for approval",
-      "No task data"
-    ],
-    "aliases": [
-      "history"
-    ],
-    "keywords": "chat header back history transcript message speaker new window optional data"
-  },
-  {
-    "id": "tasks",
-    "title": "Task count",
-    "group": "Conversation",
-    "description": "Show completed work only when the agent reports it.",
-    "measure": "11 pt count · secondary label · teal task symbol",
-    "use": "Use “5 of 8 tasks complete” when both quantities are known. In chat, put the task disclosure at the bottom of the conversation, just above the composer or pending request.",
-    "states": "Omit the whole count for an unknown total. Keep the activity and session available. Never infer a percentage, a zero count or a progress bar.",
-    "check": "Toggle Tasks reported and check that no empty gap remains. A disclosure in chat can expand the task without moving the conversation header.",
-    "icon": "tasks",
-    "tokens": [
-      "caption",
-      "secondary",
-      "working",
-      "widget"
-    ],
-    "demo": "tasks",
-    "parts": [
-      "task glyph",
-      "completed quantity",
-      "reported total"
-    ],
-    "variants": [
-      "Completion count",
-      "In a task disclosure",
-      "Unknown total"
-    ],
-    "aliases": [
-      "tracker"
-    ],
-    "keywords": "progress summary completion counts disclosure total tasks missing optional metadata"
-  },
-  {
-    "id": "composer",
-    "title": "Message field",
-    "group": "Conversation",
-    "description": "Let people reply even when task or model data is missing.",
-    "measure": "49 pt regular · 41 pt compact · 19 pt regular corners",
-    "use": "Keep attachments, text and Send on one line. Place the model name immediately left of Send. Use a neutral 1.5 pt inset focus rim at 48% white.",
-    "states": "Show only the reported name, such as Swift. Leave it read-only and outside the tab order. Omit the entire value and gap when unavailable.",
-    "check": "Try Return with text and with an empty field. Escape clears this sample draft. A reply leaves any pending permission unanswered.",
-    "icon": "message",
-    "tokens": [
-      "field",
-      "compact",
-      "label",
-      "field-radius",
-      "rim",
-      "neutral"
-    ],
-    "demo": "composer",
-    "parts": [
-      "attachment action",
-      "message input",
-      "send action"
-    ],
-    "variants": [
-      "Conversation",
-      "Quick Reply",
-      "No model"
-    ],
-    "aliases": [
-      "focus",
-      "model"
-    ],
-    "keywords": "composer input neutral focus model Swift metadata send draft caret attachments Allo Variable"
-  },
-  {
-    "id": "quick-reply",
-    "title": "Quick Reply",
-    "group": "Conversation",
-    "description": "Read the latest exchange and reply without leaving the widget.",
-    "measure": "316 × 290 pt tile · 41 pt compact message field",
-    "use": "Keep Back, agent, session and Open Session together. Show the recent conversation, an optional task count and a compact composer below it.",
-    "states": "Keep the message field anchored. Omit missing tasks or the inline model independently. Preserve the draft when switching between Quick Reply and the session.",
-    "check": "Try a draft, return to the roster and reopen Quick Reply. The sample keeps each draft with its own session and clears it on reset.",
-    "icon": "message",
-    "tokens": [
-      "tile-width",
-      "tile-height",
-      "compact",
-      "label",
-      "rim",
-      "neutral"
-    ],
-    "demo": "reply",
-    "parts": [
-      "return action",
-      "latest exchange",
-      "compact composer"
-    ],
-    "variants": [
-      "Tasks and model",
-      "No model",
-      "No task data"
-    ],
-    "aliases": [],
-    "keywords": "compact message send reply"
-  },
-  {
     "id": "settings",
     "title": "Settings window",
     "group": "Settings",
@@ -748,5 +764,142 @@
     ],
     "aliases": [],
     "keywords": "settings menu preferences navigation item group sidebar title icon selected collapsed"
+  },
+  {
+    "id": "form-row",
+    "title": "Settings group",
+    "group": "Settings",
+    "description": "Keep related preferences together in a native pane.",
+    "measure": "Grouped rows",
+    "use": "Group related rows on one inset surface. Place stable labels on the leading side and align controls along the trailing edge.",
+    "states": "Use native separators between related preferences. Keep the picker, switch and delay value legible at small window widths.",
+    "check": "Tab through the group in visual order. Check that changing one choice leaves the other values intact.",
+    "icon": "layout",
+    "tokens": [],
+    "demo": "native",
+    "parts": [
+      "Setting label",
+      "Trailing control",
+      "Delay value"
+    ],
+    "variants": [
+      "General",
+      "Unavailable"
+    ],
+    "aliases": [],
+    "keywords": "form row grouped settings general section separator list"
+  },
+  {
+    "id": "dropdown",
+    "title": "Dropdown",
+    "group": "Settings",
+    "description": "Choose one persistent setting from a short list.",
+    "measure": "Pop-up button",
+    "use": "Use a pop-up button in General for “Open the notch”. Keep the current value visible beside a pair of vertical chevrons.",
+    "states": "Show one checkmark beside the selected option. The sample offers Progressive, Click and Hover. A disabled control keeps its value visible.",
+    "check": "Open with Space or Return, move with arrow keys, select with Return and dismiss with Escape. Dismissal preserves the previous value.",
+    "icon": "down",
+    "tokens": [],
+    "demo": "native",
+    "parts": [
+      "Open the notch",
+      "Current choice",
+      "Menu indicator"
+    ],
+    "variants": [
+      "Closed",
+      "Open",
+      "Unavailable"
+    ],
+    "aliases": [],
+    "keywords": "select options picker drop down popup pop-up progressive click hover"
+  },
+  {
+    "id": "slider",
+    "title": "Slider",
+    "group": "Settings",
+    "description": "Adjust how long the notch waits before closing.",
+    "measure": "Bounded value",
+    "use": "Show the setting, slider and a value with units together. Keep the value aligned as its number of digits changes.",
+    "states": "The example starts at 400 ms. The range and step here are illustrative. Native limits still need confirmation.",
+    "check": "Use arrow keys for fine adjustment. Announce the current value in milliseconds. Changing the delay keeps the dismissal mode intact.",
+    "icon": "clock",
+    "tokens": [],
+    "demo": "native",
+    "parts": [
+      "Delay label",
+      "Range",
+      "Milliseconds"
+    ],
+    "variants": [
+      "Adjustable",
+      "Unavailable"
+    ],
+    "aliases": [],
+    "keywords": "range drag delay number ms time"
+  },
+  {
+    "id": "switch",
+    "title": "Switch",
+    "group": "Settings",
+    "description": "Change one independent preference immediately.",
+    "measure": "On or off",
+    "use": "Pair the “Open Atop at login” label with a trailing switch. Keep the label stable as the thumb moves.",
+    "states": "Indicate the value with thumb position and an accessible on or off state. If macOS requires approval, explain the next step near the setting.",
+    "check": "Use Space to toggle. A disabled switch stays readable. Changing this sample has no effect on login items.",
+    "icon": "gear",
+    "tokens": [],
+    "demo": "native",
+    "parts": [
+      "Preference",
+      "Track",
+      "Thumb"
+    ],
+    "variants": [
+      "On",
+      "Off",
+      "Unavailable"
+    ],
+    "aliases": [],
+    "keywords": "toggle startup login boolean enabled disabled"
+  },
+  {
+    "id": "agents",
+    "title": "AI Agents",
+    "group": "Widgets",
+    "description": "Compare activity across agents and open the right session.",
+    "measure": "316 × 290 pt tile · 17 pt corners · 16 pt inset",
+    "use": "Use the compact roster for several agents. Give each row its own right chevron and a separate Quick Reply or review button. Keep View All in the header.",
+    "states": "For one agent, use the same space for recent activity and a labeled Open Session button. Hide the task count if the total is missing.",
+    "check": "Name each action for its agent. Open sessions with the chevron. The orange hand opens a pending request and never grants access.",
+    "icon": "users",
+    "tokens": [
+      "tile-width",
+      "tile-height",
+      "tile-radius",
+      "widget",
+      "pad",
+      "portrait",
+      "action"
+    ],
+    "demo": "agents",
+    "parts": [
+      "Widget header",
+      "Agent and activity",
+      "Session action"
+    ],
+    "variants": [
+      "One agent",
+      "Three agents",
+      "Session picker"
+    ],
+    "aliases": [
+      "avatar",
+      "view-all",
+      "session-link",
+      "agent-card",
+      "activity"
+    ],
+    "keywords": "roster person initials recent activity open session view all multi agent list featured"
   }
 ]

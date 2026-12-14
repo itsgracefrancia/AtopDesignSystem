@@ -2,6 +2,9 @@ import {artwork} from './phosphor.js'
 
 // Product roles, shared by the guide, examples and name lookup.
 export const roles = {
+  "expand": "arrows-out-simple",
+  "return": "arrow-line-up",
+  "checked": "check-circle",
   "external": "arrow-up-right",
   "left": "caret-left:bold",
   "right": "caret-right:bold",
