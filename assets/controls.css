@@ -2,7 +2,7 @@
 .n-stage {display:grid;place-items:center;min-height:310px;padding:28px;background:linear-gradient(155deg,#292a2d,#171719);color-scheme:dark}
 .native {
   position:relative;width:100%;margin:0;color:white;padding:0;border:0;min-width:0;
-  color-scheme:dark;accent-color:#0a84ff;font:400 13px/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  color-scheme:dark;accent-color:#0a84ff;font:400 13px/1.3 var(--ui);
   letter-spacing:-.01em;--blue:#0070df;--input:#353537;--n-stroke:inset 0 0 0 1px #ffffff11;
 }
 .native :is(button,input,textarea){color:inherit;letter-spacing:inherit;font:inherit}
@@ -25,7 +25,7 @@
 .native .n-range{margin:0;min-width:60px;width:41%;flex-shrink:1}
 .native output{font-variant-numeric:tabular-nums;text-align:right;min-width:54px;color:#e2e2e5}
 .n-choice{position:relative;flex:none}
-.native button.n-popup,.native .n-actions button {
+.native button.n-popup {
   padding:3px 9px;min-height:24px;font-size:13px;background:linear-gradient(#ffffff09,#ffffff02),#5b5b5e;
   border-radius:7px;box-shadow:inset 0 1px #ffffff14,0 1px 3px #0004;display:flex;gap:6px;align-items:center
 }
@@ -33,7 +33,7 @@
 .native .n-arrows{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:5px;width:17px;height:17px;background:var(--blue)}
 .native .n-arrows svg{margin:-1.5px}
 .native .n-arrows path{stroke-width:2.8}
-.native :is(button.n-popup,.n-actions button):enabled:hover{filter:brightness(1.15);background-color:#606063}
+.native button.n-popup:enabled:hover{filter:brightness(1.15);background-color:#606063}
 .native .n-popover{
   display:grid;min-width:100%;padding:4px;font-size:13px;
   background:linear-gradient(135deg,#464649fa,#343437fa);border:1px solid #ffffff30;border-radius:11px;
@@ -61,9 +61,6 @@
 .native fieldset label{clear:both;display:flex;align-items:center;gap:7px;font-weight:400;font-size:13px;line-height:26px}
 .native fieldset input{margin:0;width:15px;height:15px;accent-color:#0a84ff}
 .native .n-radios label{display:inline-flex;margin-right:10px}
-.native .n-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px}
-.native .n-actions button{min-height:30px;padding-inline:13px;justify-content:center}
-.native .n-actions button.n-primary,.native .n-actions button.n-primary:enabled:hover{background:linear-gradient(#ffffff0c,#ffffff02),#006cd9}
 .native .n-field{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;background:#202022;font-size:13px;padding:15px}
 .native .n-field .n-title{font-weight:550}
 .native .n-field :is(input,textarea){border:none;outline:none;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff17;padding:9px 10px;background:var(--input);width:100%;line-height:1.45;min-width:0;resize:none}
@@ -76,7 +73,6 @@
   .n-stage .n-delay{flex-wrap:wrap}
   .n-stage .n-delay .n-title{width:100%}
   .n-stage .n-delay input{flex:1}
-  .n-stage .n-actions button{padding-inline:8px}
 }
 @media(forced-colors:active){
   .native .n-toggle{appearance:auto}

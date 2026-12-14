@@ -26,15 +26,15 @@
       "colour",
       "Color & material",
       "Build up from black.",
-      "Use translucent white for depth, teal for work and amber for attention. Keep the approval disc solid orange with a white hand. Pair color with a label or symbol. Reserve green from the app icon for the brand.",
-      "glass"
+      "Use translucent white for depth. Working uses teal. Pair a white hand, question mark, check or X with orange, blue, green or red respectively. Use a distinct glyph and accessible name for every state. Reserve lime for the app icon.",
+      "status"
     ],
     [
       "size",
       "Geometry",
-      "Start on the display centerline.",
-      "For every menu and preview, keep y = 0, straight sides and outward curves at the top. Leave the 185 × 32 pt camera area clear. Grow the sheet equally on both sides and keep the bottom corners round.",
-      "shell"
+      "Center the sheet. Shape each corner with care.",
+      "Anchor the center of the sheet to its display at y = 0. Keep 185 × 32 pt clear for the camera. The top joins curve outward. Use continuous corners (squircles) on Atop’s rounded rectangles, pills for standalone buttons and circles for icon-only controls. Keep native settings controls in their platform shapes.",
+      "button"
     ],
     [
       "spacing",
@@ -46,16 +46,16 @@
     [
       "type",
       "Typography",
-      "Use SF Pro on Apple devices.",
-      "Use the system font with automatic optical sizing. Set profiles, names and permission questions in semibold. Keep supporting text regular or medium. Omit unknown values and their labels together.",
+      "Set every label in Allo Variable.",
+      "Use Allo Variable for headings, controls, values and examples. Set the roundness axis (ROND) to 50 with automatic optical sizing. Use regular weight for messages, medium for supporting labels and semibold for names and questions.",
       "composer"
     ],
     [
       "motion",
       "Motion & return",
       "Keep the anchor still.",
-      "Open down from the top center. Back returns to the initiating control. Use a short fade for permission feedback only. With Reduce Motion, change state in place. Full expansion timing is still open.",
-      "approval"
+      "Expand down from the top center. Use a short fade for feedback. Defer rearranging agents while a pointer or keyboard focus is on a target. With Reduce Motion, update in place and restore focus after returning.",
+      "collapsed-notch"
     ]
   ]
 }

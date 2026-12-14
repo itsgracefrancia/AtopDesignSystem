@@ -7,7 +7,7 @@
     "measure": "316 × 290 pt tile · 17 pt corners · 16 pt inset",
     "use": "Use the compact roster for several agents. Give each row its own right chevron and a separate Quick Reply or review button. Keep View All in the header.",
     "states": "For one agent, use the same space for recent activity and a labeled Open Session button. Hide the task count if the total is missing.",
-    "check": "Name each action for its agent. When an agent has several sessions, the chevron opens that list. The orange hand opens the pending question.",
+    "check": "Name each action for its agent. Open sessions with the chevron. The orange hand opens a pending request and never grants access.",
     "icon": "users",
     "tokens": [
       "tile-width",
@@ -73,10 +73,10 @@
     "id": "approval",
     "title": "Permission panel",
     "group": "Conversation",
-    "description": "Ask for a decision next to the relevant message.",
+    "description": "Keep the request pending until the user approves or denies it.",
     "measure": "500 pt panel · 16 pt corners · 10 pt to the field",
-    "use": "Name the agent, action and file. Show the location and scope below. Keep Approve and Deny equal in width, 36 pt high and 8 pt apart.",
-    "states": "The hand folds the request. Review reopens it. Sending a message leaves the question pending. Only a confirmed response resolves the request.",
+    "use": "Place the permission panel immediately above the composer. Name the agent, action, file and scope. Give Approve and Deny equal space with 8 pt between the pills.",
+    "states": "Fold the request or choose Review to reopen it. A chat message stays in the conversation and leaves permission pending. Only a confirmed decision resolves the request.",
     "check": "Try Fail next response. Retry repeats the chosen action and Cancel returns to the pending question. Announce the outcome and preserve the draft.",
     "icon": "hand",
     "tokens": [
@@ -96,13 +96,48 @@
     "variants": [
       "Pending",
       "Folded",
-      "After a message"
+      "Failed",
+      "Approved",
+      "Denied"
     ],
     "aliases": [
       "hand",
       "response"
     ],
     "keywords": "approval request pending orange permission accept approve deny retry failure cancel recovery privacy access confirmation"
+  },
+  {
+    "id": "question",
+    "title": "Question card",
+    "group": "Conversation",
+    "description": "Choose an answer or write one, then send it when ready.",
+    "measure": "500 pt card · 49 pt answer field · 16 pt inset",
+    "use": "Show the question and suggested answers in the conversation. Reuse the composer inside the card. Keep a separate chat draft safe while answering.",
+    "states": "A selection fills the editable field. Return or Send confirms the answer. Disable Send for empty input. Show the exact reply on the receipt and restore the chat draft.",
+    "check": "Navigate suggestions with arrow keys. Edit a choice, try a custom answer and press Escape to clear it. Keep the question pending until the answer is sent.",
+    "icon": "question",
+    "tokens": [
+      "question-fill",
+      "question",
+      "field",
+      "permission-radius",
+      "pad"
+    ],
+    "demo": "pattern",
+    "parts": [
+      "question",
+      "selectable response",
+      "explicit Send"
+    ],
+    "variants": [
+      "Unanswered",
+      "First option",
+      "Second option",
+      "Custom",
+      "Sent"
+    ],
+    "aliases": [],
+    "keywords": "question mark answer suggested responses option radio custom composer draft return submit receipt agent"
   },
   {
     "id": "shell",
@@ -135,6 +170,43 @@
     ],
     "aliases": [],
     "keywords": "camera top edge position menu bar centered display external hardware sheet cap"
+  },
+  {
+    "id": "collapsed-notch",
+    "title": "Collapsed notch",
+    "group": "Dashboard",
+    "description": "See which agents need attention as their number and status change.",
+    "measure": "185 × 32 pt camera clearance · 22 pt working avatar",
+    "use": "Split the avatar and activity mark for one agent. For two or more, keep each activity badge within the bottom edge of its avatar. Move urgent states closest to the camera.",
+    "states": "Group matching approvals, questions, completions and failures in a single soft fill with one shared icon. A count inside the group belongs to that status. A separate count covers the remaining agents.",
+    "check": "Compare all eight examples. Keep the camera clear and the shell centered. Announce the state and the number of hidden agents. Preserve pointer and keyboard targets when priorities change.",
+    "icon": "notch",
+    "tokens": [
+      "edge",
+      "working",
+      "hand",
+      "question-fill",
+      "complete",
+      "failure"
+    ],
+    "demo": "pattern",
+    "parts": [
+      "approval group",
+      "camera clearance",
+      "more failures"
+    ],
+    "variants": [
+      "One agent",
+      "Two agents",
+      "Three agents",
+      "Four agents",
+      "Mixed states",
+      "Grouped states",
+      "More agents",
+      "More per status"
+    ],
+    "aliases": [],
+    "keywords": "notch camera capsule grouped overflow soft fill avatar badge question mark status working priority done approval completion error failure"
   },
   {
     "id": "dashboard",
@@ -175,15 +247,18 @@
     "group": "Dashboard",
     "description": "Show who is working and who needs a response.",
     "measure": "32 pt roster avatar · 11 pt status · 30 pt review button",
-    "use": "Keep the name and initial together. Use teal for working, amber for attention and a moon for an idle session. Always include a readable state.",
-    "states": "Replace Quick Reply with a white hand on solid orange for a pending request. Keep the independent session chevron in its usual place.",
-    "check": "Check the state with color removed. The hand opens the question without granting permission. Confirm that a pending request remains visible after Back.",
+    "use": "Pair a status with its agent. Teal marks working and a moon marks idle. Use a hand for approval, a question mark for a question, a check for completed work and an X for failure.",
+    "states": "The roster gives a pending approval its own orange control. In the collapsed notch, group agents by status with a shared white symbol and tinted background.",
+    "check": "Verify every state without color. Give each agent and status a spoken label. Reopening a pending request keeps the conversation intact.",
     "icon": "activity",
     "tokens": [
       "working",
       "attention",
-      "caption",
-      "secondary"
+      "hand",
+      "question-fill",
+      "complete",
+      "failure",
+      "caption"
     ],
     "demo": "agents",
     "parts": [
@@ -197,7 +272,7 @@
       "Idle"
     ],
     "aliases": [],
-    "keywords": "busy idle waiting hand working avatar initials orange badge"
+    "keywords": "busy idle waiting hand approval question working failed error done complete avatar initials badge"
   },
   {
     "id": "glass",
@@ -355,27 +430,42 @@
   },
   {
     "id": "button",
-    "title": "Action buttons",
+    "title": "Buttons",
     "group": "Controls",
-    "description": "Finish or discard an answer in a request.",
-    "measure": "Form action",
-    "use": "Use an explicit verb and object. Submit Answer sends the response. Discard Answer removes the draft. Keep the actions distinct.",
-    "states": "Show a clear default action and a quiet alternative. Disable Submit until an answer is available. Use equal-weight actions for access decisions.",
-    "check": "Use Return or Space on a focused action. Confirm that a disabled button cannot submit. These controls only update the sample.",
+    "description": "Choose emphasis first, then pair the action with a label or icon.",
+    "measure": "27–28 pt regular · 24 pt compact · 30 pt colored icon",
+    "use": "Give the main action primary emphasis. Use secondary for its alternative, tertiary or quaternary for supporting actions, destructive for removal and link for navigation. Standalone labels sit in pills. Icon-only buttons are circular.",
+    "states": "Try the two sizes and six states. Use color for approval, questions, completion and failure. Keep their white Phosphor icons visible.",
+    "check": "Give each icon-only action a name. Test keyboard focus, Space and Return. Keep disabled controls inactive. Restrict a destructive action to its own explicit control.",
     "icon": "check",
-    "tokens": [],
-    "demo": "native",
+    "tokens": [
+      "action",
+      "shortcut",
+      "hand",
+      "question-fill",
+      "complete",
+      "failure",
+      "link",
+      "destructive"
+    ],
+    "demo": "pattern",
     "parts": [
-      "Action pair",
-      "Discard",
-      "Submit"
+      "leading icon and label",
+      "primary action",
+      "colored icon only"
     ],
     "variants": [
-      "Ready",
-      "Incomplete"
+      "Normal",
+      "Hover",
+      "Pressed",
+      "Focused",
+      "Disabled",
+      "Selected"
     ],
-    "aliases": [],
-    "keywords": "submit default secondary primary cancel discard answer disabled form"
+    "aliases": [
+      "buttons"
+    ],
+    "keywords": "button hierarchy primary secondary tertiary quaternary destructive link color colored icon only standalone leading trailing compact regular state focus pill circle selected disabled"
   },
   {
     "id": "text-field",
@@ -487,7 +577,7 @@
     "description": "Keep the session identity visible while reading or replying.",
     "measure": "536 pt sheet · 500 pt reading width · 18 pt gutters",
     "use": "Place Back before the avatar, agent name, state and session. More and Open in New Window are independent glass buttons.",
-    "states": "Keep messages in reading order with a clear speaker and time. A pending decision belongs at the end of the scroll, directly above the field.",
+    "states": "Show identity once in the header. Keep the transcript free of repeated avatars, names and timestamps. Align the user’s messages to the right. Place the task disclosure near the bottom, above any pending request and the composer.",
     "check": "Try a session with neither a model nor tasks. Check that Back preserves the session list and that the message field remains reachable.",
     "icon": "window",
     "tokens": [
@@ -510,7 +600,7 @@
     "aliases": [
       "history"
     ],
-    "keywords": "chat header back history transcript message speaker timestamp new window"
+    "keywords": "chat header back history transcript message speaker new window optional data"
   },
   {
     "id": "tasks",
@@ -518,7 +608,7 @@
     "group": "Conversation",
     "description": "Show completed work only when the agent reports it.",
     "measure": "11 pt count · secondary label · teal task symbol",
-    "use": "Use “5 of 8 tasks complete” when both quantities are known. Put it beside the relevant task in the preview, widget or conversation.",
+    "use": "Use “5 of 8 tasks complete” when both quantities are known. In chat, put the task disclosure at the bottom of the conversation, just above the composer or pending request.",
     "states": "Omit the whole count for an unknown total. Keep the activity and session available. Never infer a percentage, a zero count or a progress bar.",
     "check": "Toggle Tasks reported and check that no empty gap remains. A disclosure in chat can expand the task without moving the conversation header.",
     "icon": "tasks",
@@ -549,16 +639,15 @@
     "title": "Message field",
     "group": "Conversation",
     "description": "Let people reply even when task or model data is missing.",
-    "measure": "49 pt field · 19 pt corners · 25 pt optional model line",
-    "use": "Keep attachments, text and Send in one field. Use a neutral 1.5 pt inset rim at 48% white for focus and keep the background unchanged.",
-    "states": "Display the reported model as read-only text. Omit its entire line if unknown. The model never has a chevron or keyboard focus.",
+    "measure": "49 pt regular · 41 pt compact · 19 pt regular corners",
+    "use": "Keep attachments, text and Send on one line. Place the model name immediately left of Send. Use a neutral 1.5 pt inset focus rim at 48% white.",
+    "states": "Show only the reported name, such as Swift. Leave it read-only and outside the tab order. Omit the entire value and gap when unavailable.",
     "check": "Try Return with text and with an empty field. Escape clears this sample draft. A reply leaves any pending permission unanswered.",
     "icon": "message",
     "tokens": [
       "field",
       "compact",
-      "model",
-      "model-small",
+      "label",
       "field-radius",
       "rim",
       "neutral"
@@ -578,33 +667,36 @@
       "focus",
       "model"
     ],
-    "keywords": "composer input neutral focus model metadata send draft caret attachments"
+    "keywords": "composer input neutral focus model Swift metadata send draft caret attachments Allo Variable"
   },
   {
     "id": "quick-reply",
     "title": "Quick Reply",
     "group": "Conversation",
-    "description": "Respond to one agent while keeping the widget in place.",
-    "measure": "41 pt compact field · 23 pt optional model line",
-    "use": "Show the agent and session above the compact field. Keep Back and Open Session at opposite ends of the header.",
-    "states": "Use the same neutral focus and read-only model rules as the full message field. Keep the compact input usable when a model is unavailable.",
+    "description": "Read the latest exchange and reply without leaving the widget.",
+    "measure": "316 × 290 pt tile · 41 pt compact message field",
+    "use": "Keep Back, agent, session and Open Session together. Show the recent conversation, an optional task count and a compact composer below it.",
+    "states": "Keep the message field anchored. Omit missing tasks or the inline model independently. Preserve the draft when switching between Quick Reply and the session.",
     "check": "Try a draft, return to the roster and reopen Quick Reply. The sample keeps each draft with its own session and clears it on reset.",
     "icon": "message",
     "tokens": [
+      "tile-width",
+      "tile-height",
       "compact",
-      "model-small",
+      "label",
       "rim",
       "neutral"
     ],
     "demo": "reply",
     "parts": [
       "return action",
-      "compact field",
-      "optional model"
+      "latest exchange",
+      "compact composer"
     ],
     "variants": [
-      "With model",
-      "No model"
+      "Tasks and model",
+      "No model",
+      "No task data"
     ],
     "aliases": [],
     "keywords": "compact message send reply"

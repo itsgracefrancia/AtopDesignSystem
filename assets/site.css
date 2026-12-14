@@ -1,3 +1,11 @@
+@font-face {
+  font-family:"Allo Variable";
+  src:url("./AlloVariable.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+:root {font-variation-settings:"ROND" 50; font-synthesis:none}
 /* The frame uses the same centerline, top joins and independent controls as Atop. */
 :root {
   color-scheme:light;
@@ -6,9 +14,9 @@
   --elevation:0 1px 2px #11111a0b,0 6px 20px #1e1e3406;
   --float:0 2px 4px #0000000a,0 16px 34px -16px #0b0c162b;
   --thin:#ffffff95;--chrome:#f6f6f8da;--solid:#1c1c1f;--inverse:white;
-  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --mono:var(--ui);
   --canvas:min(1136px,100% - clamp(36px,9vw,148px));--mast:60px;--notch:352px;
-  font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-family:var(--ui);
   font-synthesis:none;-webkit-font-smoothing:antialiased;text-size-adjust:100%;-webkit-text-size-adjust:100%;
   background:var(--bg);color:var(--ink)
 }
@@ -204,7 +212,7 @@ body:has(.shelf[open]){overflow:hidden}
   .shelf::backdrop{backdrop-filter:none;background:#17171ad9}
 }
 
-:root{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;font-family:var(--ui);font-optical-sizing:auto}
+:root{--ui:"Allo Variable",sans-serif;font-family:var(--ui);font-optical-sizing:auto}
 .product,.native{font-family:var(--ui)}
 body :is(input,textarea,button,select){font-optical-sizing:auto}
 .sky:before{background-image:radial-gradient(ellipse 32% 32% at 50% 94%,#e0f1f6e6 4%,#d3e9f377 48%,transparent 90%),url(./shore.svg)}

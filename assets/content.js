@@ -31,14 +31,14 @@ export function route(hash,data) {
   if(!name||name==='design-system')return {page:'components',home:true,focus}
   if(name==='components'&&id){
     const c=data.components.find(c=>c.id===id||c.aliases.includes(id))
-    if(c)return {page:c.group==='Widgets'?'widgets':name,entry:c,view:view==='macos'?'macos':view==='anatomy'||focus==='anatomy'?'anatomy':'live',focus}
+    if(c)return {page:c.group==='Widgets'?'widgets':name,entry:c,view:view==='anatomy'||focus==='anatomy'?'anatomy':'live',focus}
     return {page:name}
   }
   if(name==='inventory'||name==='surfaces'){
     if(id==='settings'||focus.startsWith('pref-'))return {page:'components',entry:data.components.find(c=>c.id==='settings'),view:'live',focus}
     return {page:'widgets',focus}
   }
-  if(name==='widgets'&&id==='ai-agents')return {page:name,entry:data.components.find(c=>c.id==='agents'),view:view==='macos'?'macos':view==='anatomy'?'anatomy':'live',focus}
+  if(name==='widgets'&&id==='ai-agents')return {page:name,entry:data.components.find(c=>c.id==='agents'),view:view==='anatomy'?'anatomy':'live',focus}
   if(name==='foundations'&&id){
     const rule=Object.hasOwn(ruleFor,id)?ruleFor[id]:id
     return {page:name,focus:focus||'rule-'+rule}
@@ -54,7 +54,7 @@ export function terms({site,components,tokens,settings,widgets}){
   for(const c of components)if(c.group!=='Widgets')add(c.title,c.group,'components/'+c.id,c.icon,termText(c))
   for(const [id,title,heading,text] of site.rules)add(title,'Foundations','foundations:rule-'+id,'layers',heading+' '+text)
   for(const group of tokens)for(const t of group.items)add(t.name,point(t.value),'foundations:token-'+t.name,'layers','token --at-'+t.name+' '+t.value+' '+t.use+' '+group.label)
-  add('SF Symbols','Foundations','foundations:symbols','grid','macOS symbols glyph icon SF Pro')
+  add('Phosphor icons','Foundations','foundations:symbols','grid','Phosphor SVG icons Regular Bold Fill hand question mark check status Allo Variable')
   for(const group of settings.groups)for(const title of group.items)add(title,'Settings · '+group.section,'components/settings:pref-'+slug(title),'gear',title==='General'?settings.notes.flat().join(' '):'')
   for(const w of widgets)add(w.title,'Widget',w.id==='ai-agents'?'widgets/ai-agents':'widgets:widget-'+w.id,w.icon,w.description+' '+w.states.join(' ')+(w.id==='ai-agents'?' '+termText(components.find(c=>c.id==='agents')):''))
   return result

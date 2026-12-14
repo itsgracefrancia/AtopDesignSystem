@@ -7,7 +7,6 @@ const labels={
   slider:'Use the left and right arrows to adjust the sample delay.',
   checkbox:'Choose any combination of answers.',
   radio:'Move between choices with the arrow keys.',
-  button:'Select either action to see its local result.',
   'text-field':'Enter a sample project title and press Return to check it.',
   'text-area':'Return inserts a new line. Tab moves out of the field.',
   menu:'Move with the arrow keys. Escape closes the menu.',
@@ -40,7 +39,6 @@ function control(id,k=0) {
     case 'switch':return toggle(k!==1,k===2)
     case 'slider':return slider(k===1)
     case 'form-row':return toggle(true,k===1)+popup(false,k===1)+slider(k===1)
-    case 'button':return `<div class="n-actions"><button type="button" data-choice="discard">Discard Answer</button><button type="button" class="n-primary" data-choice="submit" ${k===1?'disabled':''}>Submit Answer</button></div>`
     case 'checkbox':return `<fieldset><legend>Include in the report</legend>${['Summary','Sources','Follow-up tasks'].map((name,n)=>`<label><input type="checkbox" ${k===2||k===0&&n<2?'checked':''}><span>${name}</span></label>`).join('')}</fieldset>`
     case 'radio':return `<fieldset class="n-radios"><legend>Appearance</legend>${['Seamless Black','Liquid Glass'].map((name,n)=>`<label><input type="radio" name="appearance" ${n===k?'checked':''}><span>${name}</span></label>`).join('')}</fieldset>`
     case 'text-field':return `<label class="n-field"><span class="n-title">Project title</span><input type="text" value="${k?'':'Release notes'}" placeholder="Enter a title" maxlength="120" aria-invalid="${k===2}" autocomplete="off" required></label>
@@ -59,7 +57,7 @@ export function controlSample(id,k=0) {
 export function nativeExample(c) {
   return `<div class="lab control-lab" data-control="${c.id}">
     <div class="lab-head"><div class="segments" role="group" aria-label="Example state">${c.variants.map((name,k)=>`<button data-choice-state="${k}" aria-pressed="${!k}">${esc(name)}</button>`).join('')}</div>
-      <button class="plain reset" data-reset aria-label="Reset example" title="Reset example">${i('refresh',16)}</button>
+      <button class="plain reset at-btn" data-tier="quaternary" data-reset aria-label="Reset example" title="Reset example">${i('refresh',16)}</button>
     </div>
     <div class="n-stage"></div>
     <div class="lab-foot"><span class="lab-note" role="status">${labels[c.id]}</span></div>
@@ -119,10 +117,6 @@ function setup(root) {
         note('Open the notch · '+value)
       }
       setOpen(false)
-    }else if(b.dataset.choice){
-      note(b.dataset.choice==='submit'?'Sample answer submitted locally.':'Sample answer discarded.')
-      root.querySelector('.n-primary').disabled=true
-      mark(1)
     }
   })
   root.addEventListener('keydown',e=>{

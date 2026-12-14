@@ -2,12 +2,12 @@ import { agents, byAgent, activePair, totalSessions } from './sessions.js'
 import { controlSample, mountControls } from './controls.js'
 import { drawParts } from './parts.js'
 import { icon as i, escapeHTML as esc } from './icons.js'
-
+import {patternPart,mountPatterns} from './patterns.js'
 // All examples are local illustrations. No authentication, service or device access.
 const avatar = (name, size = 32) => `<span class="avatar" aria-hidden="true" style="--diameter:${size}px">${name[0]}</span>`
-const busy = '<span class="busy" aria-hidden="true"></span>'
+const busy = `<span class="busy" aria-hidden="true">${i('busy',14)}</span>`
 const action = (name, label, key, extra='', size=15) =>
-  `<button class="glass ${extra}" aria-label="${label}" title="${label}" data-act="${key}">${i(name,size)}</button>`
+  `<button class="glass ${extra}" aria-label="${label}" title="${label}" data-act="${key}">${i(name,name==='x'?12:size)}</button>`
 const hand = (label='Review permission', key='hand') => action('hand', label, key, 'orange')
 const count = () => `<span class="count">${i('tasks',13)}5 of 8 tasks complete</span>`
 const widgetTitle = () => `<div class="widget-title"><strong>AI Agents</strong><button class="glass view-all" data-act="all">View All ${i('right',11)}</button></div>`
@@ -63,23 +63,28 @@ function sessionPicker(s) {
     </div></div>`
 }
 function composer(s, name='Robin', compact=false) {
-  const show=s.showModel ?? (name==='Robin')
+  const model=s.showModel===false?'':s.model||((s.showModel??(name==='Robin'))?'Swift':'')
   return `<div class="message-field ${compact?'compact':''} ${s.focus?'sim-focus':''}">
     <div class="input-row">
       <button data-act="plus" aria-label="Attachments" title="Attachments">${i('plus',17)}</button>
       <input class="draft" type="text" maxlength="120" aria-label="Message ${name}" autocomplete="off" placeholder="Message ${name}…" value="${esc(s.text)}">
+      ${model?`<span class="model" role="note" aria-label="Model ${esc(model)}">${esc(model)}</span>`:''}
       <button aria-label="Send sample message" class="send" data-act="send" ${!s.text.trim()?'disabled':''}>${i('send',17)}</button>
     </div>
-    ${show?'<div class="model"><span>Model</span> Swift</div>':''}
+
   </div>`
 }
 function quick(s) {
   const [agent,session]=activePair(s)
   const {name}=agent
+  const recent=session.messages.slice(-2)
   return `<div class="widget quick">
-    <div class="quick-head">${action('left','Back to widget','back','',12)}${avatar(name,21)}<b>${name}</b><small>${session.title}</small>${action('right','Open Session','session-'+session.id,'',12)}</div>
-    ${composer({...s,focus:true,showModel:s.showModel??!!session.model},name,true)}
-    ${s.sent?`<div class="sample-bubble">${esc(s.sent)}</div>`:''}
+    <div class="quick-head">${action('left','Back to widget','back','',12)}${avatar(name,24)}<b>${name}</b><small>${session.title}</small>${action('right','Open Session','session-'+session.id,'',12)}</div>
+    <div class="history" tabindex="0" aria-label="Recent messages"><div class="entries">
+      ${recent.map((line,j)=>bubble(line,(session.messages.length-recent.length+j)%2)).join('')}
+      ${s.sent?bubble(s.sent,true):''}</div></div>
+    ${s.tasks&&session.progress?`<span class="count">${i('tasks',13)}${session.progress.join(' of ')} tasks complete</span>`:''}
+    ${composer({...s,model:session.model,showModel:s.showModel??!!session.model},name,true)}
   </div>`
 }
 function agentWidget(s) {
@@ -110,7 +115,7 @@ function directory(s) {
 }
 function requestBox(s, name) {
   const which = s.scene
-  if(which==='folded'||which==='irisfold') return `<button class="folded" data-act="fold">${i('hand',16)}${s.sent?'Read Draft.md · Still pending':'1 pending request'}<strong>Review ${i('right',12)}</strong></button>`
+  if(which==='folded'||which==='irisfold') return `<button class="folded" data-act="fold">${i('hand',16)}Read Draft.md · Pending<strong>Review ${i('right',12)}</strong></button>`
   if(which==='queued') return `<div class="confirmation" role="status">${busy} Response queued</div>`
   if(which==='approved'||which==='denied') return `<div class="confirmation" role="status">${i(which==='approved'?'check':'x',19)}<div>Read access ${which}<small>Draft.md · Notes</small></div></div>`
   if(!['iris','request','failed'].includes(which)) return ''
@@ -120,9 +125,12 @@ function requestBox(s, name) {
         <div><strong>${failed?'Couldn’t send your '+(s.choice==='denied'?'denial':'approval'):'Allow '+name+' to read Draft.md?'}</strong>
         <small>${failed?name+' still needs permission to read Draft.md.':'Notes &nbsp;·&nbsp; Read only'}</small></div></div>
       <div class="decisions">${failed?
-        '<button data-act="retry">Retry</button><button data-act="cancel">Cancel</button>':
-        '<button data-act="approve">Approve</button><button data-act="deny">Deny</button>'}</div>
+        '<button class="at-btn" data-tier="primary" data-act="retry">Retry</button><button class="at-btn" data-tier="secondary" data-act="cancel">Cancel</button>':
+        '<button class="at-btn" data-tier="primary" data-act="approve">Approve</button><button class="at-btn" data-tier="secondary" data-act="deny">Deny</button>'}</div>
     </div>`
+}
+function bubble(line,mine) {
+  return `<div class="${mine?'sample-bubble':'entry'}"><span class="sr-only">${mine?'You':'Agent'} · </span>${esc(line)}</div>`
 }
 function chat(s) {
   const robin=s.person==='Robin'||(['robin','request','folded','details','queued'].includes(s.scene) && s.person!=='Iris')
@@ -140,18 +148,16 @@ function chat(s) {
     <div class="identity"><div><b>${owner}</b>${idle?i('moon',13):waiting?i('hand',12):s.scene==='denied'?'':busy}${idle?'<span>Idle</span>':s.scene==='denied'?'<span>Waiting for your message</span>':status(waiting)}</div>
       <small>${item.title}</small></div>
     ${action('more','More','more')}${action('window','Open in New Window','window')}</div>`
-  const history=!s.session&&(robin||maya)?item.messages.slice(0,1):item.messages
-  const transcript=history.map((line,n)=>n%2?`<div class="sample-bubble">${line}</div>`:`<div class="entry"><div>${avatar(owner,20)}<b>${owner}</b><time>9:${36+n} AM</time></div>${line}</div>`).join('')
+  const transcript=item.messages.map((line,n)=>bubble(line,n%2)).join('')
   return `<div class="conversation">${topBar(s,waiting)}
     <div class="reading">${header}
+      <div class="history at-end" tabindex="0" aria-label="Conversation with ${owner}">
+        <div class="entries">${transcript}${s.sent?bubble(s.sent,true):''}</div>
+      </div>
       ${task?`<div class="tracker"><button data-act="details" aria-expanded="${open}">${busy} ${item.action} <span>${taskLabel}</span>${i(open?'up':'down',12)}</button>
       ${open?'<div><button data-act="pause">Pause</button><button data-act="stop">Cancel</button></div>':''}</div>`:''}
-      <div class="history ${waiting||!robin&&!maya?'at-end':''}">
-        <div class="entries">${transcript}${task?`<button class="current-task" data-act="details">${busy} ${item.action} ${i('right',12)}</button>`:''}
-        ${s.sent?`<div class="sample-bubble">${esc(s.sent)}</div>`:''}</div>
-        ${requestBox(s,owner)}
-      </div>
-      ${composer({...s,showModel:s.showModel??!!item.model},owner)}
+      ${requestBox(s,owner)}
+      ${composer({...s,model:item.model,showModel:s.showModel??!!item.model},owner)}
     </div>
   </div>`
 }
@@ -196,7 +202,7 @@ const presets = {
   missing: ['Optional information','robin',[]],
 }
 function sceneState(kind) {
-  return { kind, scene:presets[kind][1], tasks:true, showModel:kind==='missing'||kind==='composer'||kind==='reply'?true:null,
+  return { kind, scene:presets[kind][1], tasks:true, showModel:kind==='missing'||kind==='composer'?true:null,
     who:kind==='sessions'?'iris':kind==='reply'?'robin':'', session:kind==='reply'?'design':'', messages:{}, drafts:{}, decision:'', single:false,
     pinned:false, compact:false, text:'', sent:'', focus:false, find:false, query:'', failure:false, choice:'approved', person:'', stack:[] }
 }
@@ -219,12 +225,12 @@ function options(s) {
   const toggle=(name,label,on)=>`<label><input type="checkbox" data-flag="${name}" ${on?'checked':''}>${label}</label>`
   return `<div class="lab-options">
     ${kinds.length?`<div class="segments" role="group" aria-label="Example state">${kinds.map(([key,label])=>`<button data-scene="${key}" aria-pressed="${selected===key}">${label}</button>`).join('')}</div>`:''}
-    ${['tasks','missing','agents'].includes(s.kind)?toggle('tasks','Tasks reported',s.tasks):''}
-    ${['composer','missing','approval','reply'].includes(s.kind)?toggle('showModel','Model reported',s.showModel):''}
+    ${['tasks','missing','agents','reply'].includes(s.kind)?toggle('tasks','Tasks reported',s.tasks):''}
+    ${['composer','missing','approval'].includes(s.kind)?toggle('showModel','Model reported',s.showModel):''}
     ${s.kind==='composer'?toggle('focus','Show focus',s.focus):''}
     ${s.kind==='approval'?toggle('failure','Fail next response',s.failure):''}
     ${s.kind==='glass'?toggle('opaque','Reduce transparency',s.opaque):''}
-    ${s.kind==='shell'?`<label>Display <select data-width aria-label="Display width">${[1280,1512,1920,2560].map(w=>`<option ${(s.width||1512)===w?'selected':''}>${w}</option>`).join('')}</select></label>`:''}
+    ${s.kind==='shell'?`<label>Display <span class="select-box"><select data-width aria-label="Display width">${[1280,1512,1920,2560].map(w=>`<option ${(s.width||1512)===w?'selected':''}>${w}</option>`).join('')}</select>${i('open',13)}</span></label>`:''}
     </div>`
 }
 function hint(s) {
@@ -233,7 +239,7 @@ function hint(s) {
     const screen=s.width||1512, body=width[s.scene]
     return `${screen} pt display · ${(screen-body)/2} pt each side · ${body} pt ${s.scene==='collapsed'?'activity region':'body'} · center x = ${screen/2}`
   }
-  if(s.kind==='composer') return `${s.compact?290:500} × ${s.compact?(s.showModel?64:41):(s.showModel?74:49)} pt · ${s.showModel?'Read-only model':'No model line'} · Return to try a sample reply`
+  if(s.kind==='composer') return `${s.compact?'290 × 41':'500 × 49'} pt · ${s.showModel?'Read-only model':'Model omitted'} · Return to try a sample reply`
   if(s.kind==='glass') return 'Try each action or toggle Reduce transparency.'
   if(s.session)return activePair(s).map(item=>item.title||item.name).join(' · ')+' · Replies stay in this example.'
   if(s.scene==='picker') return 'Open a session or search by title and activity. Back returns to the agent list.'
@@ -287,13 +293,13 @@ function attachLab(root) {
         <span class="lab-note" role="status">${esc(message||showcaseNote(s))}</span>`
     }else{
       root.innerHTML=`<div class="lab-head">${options(s)}
-        <button class="plain reset" data-reset aria-label="Reset example" title="Reset example">${i('refresh',16)}</button></div>
+        <button class="plain reset at-btn" data-tier="quaternary" data-reset aria-label="Reset example" title="Reset example">${i('refresh',16)}</button></div>
         <div class="viewport"><div class="product ${s.opaque?'opaque':''} ${small?'tight':''}">${standalone(s)}</div></div>
         <div class="lab-foot"><span class="lab-note" role="status">${esc(message||hint(s))}</span><button class="scale" data-scale></button></div>`
     }
     fit()
     const history=root.querySelector('.history')
-    if(history&&(s.sent||s.session)) history.scrollTop=history.scrollHeight
+    if(history)history.scrollTop=history.scrollHeight
     const pinned=root.querySelector('[data-act="pin"]')
     if(pinned) pinned.setAttribute('aria-pressed',s.pinned)
     if(s.find) filterSessions()
@@ -496,7 +502,7 @@ function attachLab(root) {
 }
 export function mountSpecimens(main) {
   const clean=[...main.querySelectorAll('[data-demo]')].map(root=>attachLab(root))
-  clean.push(mountControls(main))
+  clean.push(mountControls(main),mountPatterns(main))
   return ()=>clean.forEach(dispose=>dispose())
 }
 
@@ -510,7 +516,7 @@ function fragment(html, query, n=0) {
   return match.outerHTML
 }
 export function examplePart(id,k=0) {
-  const basic=controlSample(id,k)
+  const basic=patternPart(id,k)||controlSample(id,k)
   if(basic)return basic
   const s=sceneState('agents')
   s.who='iris'
@@ -531,7 +537,7 @@ export function examplePart(id,k=0) {
       item(`<div class="glass-row">${action('left','Back','back')}${action('more','More','more')}${action('window','Open in New Window','window')}${action('pin','Pin','pin',k===2?'selected':'')}${action('x','Close','close')}</div>`,167,1.22)
     case 'pin':return item(action('pin',k?'Unpin':'Pin','pin',k?'selected':'',15),27,1.55)
     case 'view-all':return item(tile(widgetTitle()+(k?fragment(people(),'.person',0):''),'mini-view'),316)
-    case 'avatar':return item(k===2?`<div class="entry">${fragment(conversation('iris'),'.entry>div')}</div>`:`<div class="sample-people">${(k?['Robin','Iris','Maya']:['Robin']).map(name=>avatar(name,k?32:34)).join('')}<b>${k?'': 'Robin'}</b></div>`,k?142:92,k?1:1.25)
+    case 'avatar':return item(`<div class="sample-people">${(k?['Robin','Iris','Maya']:['Robin']).map(name=>avatar(name,k?32:34)).join('')}<b>${k?'': 'Robin'}</b></div>`,k?142:92,k?1:1.25)
     case 'agents':return item(k===0?single():k===1?people():sessionPicker(s),316)
     case 'agent-card':return item(`<div class="directory">${fragment(directory({...s,tasks:!k}),'.widget')}</div>`,332)
     case 'sessions':{
@@ -550,12 +556,12 @@ export function examplePart(id,k=0) {
     case 'activity':return item(tile(k?`<div class="updates">${fragment(single(),'.updates>div',k-1)}</div>`:fragment(single(),'.updates')),316)
     case 'history':return item(`<div class="entries">${k!==2?fragment(conversation('iris'),'.entry'):''}${k!==1?fragment(conversation('iris'),'.sample-bubble'):''}</div>`,462)
     case 'tracker':return item(k===2?fragment(conversation('maya'),'.conversation-head'):fragment(conversation(k===1?'details':'robin'),'.tracker'),500)
-    case 'quick-reply':return item(quick({...s,who:'robin',scene:'quick',showModel:k===0}),316,1,'quick-sample')
+    case 'quick-reply':return item(quick({...s,who:'robin',scene:'quick',showModel:k===0,tasks:k!==2}),316,1,'quick-sample')
     case 'composer':return item(composer({...s,showModel:k!==2},'Robin',k===1),k===1?290:500)
     case 'focus':return item(composer({...s,showModel:false,focus:k!==1,text:k!==1?'Check the title':''},'Robin',k===2),k===2?290:500)
     case 'model':return item(composer({...s,showModel:k!==1},'Robin',k===2),k===2?290:500)
     case 'hand':return k===0?item(tile(fragment(people(),'.person',1)),316):k===1?item(topBar(s,true),100,1.25):item(requestBox({...s,scene:'iris'},'Iris'),500)
-    case 'approval':return item(requestBox({...s,scene:k?'irisfold':'iris',sent:k===2?'A sample question':''},'Iris'),500)
+    case 'approval':return item(requestBox({...s,scene:['iris','irisfold','failed','approved','denied'][k]},'Iris'),500)
     case 'response':return item(requestBox({...s,scene:['irisfold','queued','approved','denied','failed'][k],sent:k===0?'A sample question':''},'Iris'),500)
     default:throw Error('Missing example '+id)
   }

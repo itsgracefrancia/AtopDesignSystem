@@ -9,7 +9,7 @@ function list(dir) {
     return entry.isDirectory()?list(name+'/'):[name]
   })
 }
-const publicFiles=['','index.html',...list('assets/'),...list('content/')]
+const publicFiles=['','index.html',...list('assets/'),...list('content/'),...list('licenses/')]
 const checks=publicFiles.flatMap(path=>['gzip, deflate, br','identity'].map(encoding=>({path,encoding})))
 let count=0
 async function check({path,encoding}) {

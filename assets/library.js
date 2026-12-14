@@ -1,6 +1,6 @@
 import {icon as i,escapeHTML as esc} from './icons.js'
 import {settingsCard,settingsExample,settingsDiagram} from './panes.js'
-import {symbolsFor,symbolGuidance,macFigure,symbolNames} from './symbols.js'
+import {symbolsFor,symbolGuidance,symbolNames} from './symbols.js'
 import {figure} from './specimens.js'
 import {partExamples} from './parts.js'
 import {nativeExample} from './controls.js'
@@ -10,7 +10,7 @@ export const point=value=>value.replace(/px$/,' pt')
 export const sections=(site,page)=>`<nav class="chapters" aria-label="Design system">
   ${site.sections.map(({id,name})=>id===page?`<h1><a href="#/${id}" aria-current="page">${name}</a></h1>`:`<a href="#/${id}">${name}</a>`).join('')}
 </nav>`
-const copy=(text,label,word='')=>`<button class="copy plain" data-copy="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${i('copy',15)}${word}</button>`
+const copy=(text,label,word='')=>`<button class="copy plain at-btn" data-tier="quaternary" data-copy="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${i('copy',15)}${word}</button>`
 const link=(path,title)=>`<a class="more-link" href="#/${path}">${esc(title)} ${i('right',12)}</a>`
 const heading=(text,key)=>`<h2 id="${key}"><a class="jump-title" href="#/foundations:${key}">${text}${i('link',15)}</a></h2>`
 const jumpList=(section,items)=>`<nav class="subnav" aria-label="Jump to">${items.map(([id,name])=>`<a href="#/${section}:${id}">${name}</a>`).join('')}</nav>`
@@ -32,7 +32,7 @@ export function dictionary({site,components,settings},home,filters) {
       <span class="sr-only" id="group-count" role="status"></span>
     </div>
     <div class="dictionary">${components.filter(c=>c.group!=='Widgets').map(c=>examples(c,settings)).join('')}</div>
-    <div id="empty" class="empty" hidden><h2>No matching components</h2><button data-clear class="soft-button">Clear filters</button></div>
+    <div id="empty" class="empty" hidden><h2>No matching components</h2><button data-clear class="soft-button at-btn" data-tier="secondary">Clear filters</button></div>
   </div>`
 }
 export function applyFilters(main,components,filters){
@@ -59,19 +59,18 @@ const anatomy=c=>{
 }
 const chip=t=>`<a class="value-link" href="#/foundations:token-${t.name}">${t.value.startsWith('#')?swatch(t):''}${t.name} <code>${point(t.value)}</code></a>`
 const related={
+  'collapsed-notch':'status',question:'composer',
   agents:'sessions',sessions:'agents',glass:'dashboard',dashboard:'agents',shell:'dashboard',status:'approval',approval:'composer',
   'quick-reply':'composer',composer:'approval',tasks:'conversation-header','conversation-header':'composer',
   dropdown:'form-row',switch:'form-row',slider:'form-row',checkbox:'radio',radio:'dropdown',menu:'conversation-header',
-  button:'approval','text-field':'text-area','text-area':'text-field','form-row':'settings',settings:'sidebar',sidebar:'settings'
+  button:'glass','text-field':'text-area','text-area':'text-field','form-row':'settings',settings:'sidebar',sidebar:'settings'
 }
-export const badge=reference=>`<span class="phase ${reference?'reference':''}">${reference?'Reference':'Ready for review'}</span>`
+export const badge=reference=>`<span class="phase ${reference?'reference':''}">${reference?'Reference':'Done for now'}</span>`
 export function entry({components,values,settings},c,view='live'){
-  const reference=macFigure(c.id)
-  if(view==='macos'&&!reference)view='live'
   const pane=['settings','sidebar'].includes(c.id)
   const native=pane||c.demo==='native'
   const next=components.find(item=>item.id===related[c.id])
-  const linkCopy=`<button class="soft-button share" data-share aria-label="Copy link to ${esc(c.title)}">${i('link',15)}<span>Copy link</span></button>`
+  const linkCopy=`<button class="soft-button share at-btn" data-tier="secondary" data-share aria-label="Copy link to ${esc(c.title)}">${i('link',15)}<span>Copy link</span></button>`
   return `<article class="wrap interior definition">
     <div class="def-tools"><a href="#/${c.group==='Widgets'?'widgets':'components'}" data-return>${i('left',15)} ${c.group==='Widgets'?'Widgets':'Components'}</a>${linkCopy}</div>
     <div class="def-heading"><h1>${esc(c.title)}</h1>${badge(native)}</div>
@@ -79,12 +78,12 @@ export function entry({components,values,settings},c,view='live'){
     <div class="workbench">
       <div class="demonstration">
         <div class="example-top">
-          <div class="segments" role="group" aria-label="Example view">${(reference?['Live','Anatomy','macOS']:['Live','Anatomy']).map(v=>`<button data-view="${v.toLowerCase()}" aria-pressed="${view===v.toLowerCase()}">${v}</button>`).join('')}</div>
+          <div class="segments" role="group" aria-label="Example view">${['Live','Anatomy'].map(v=>`<button data-view="${v.toLowerCase()}" aria-pressed="${view===v.toLowerCase()}">${v}</button>`).join('')}</div>
           <span>${native?'Native control · Sample values':'Sample data'}</span>
         </div>
-        <div data-panel="live" ${view==='live'?'':'hidden'}>${pane?settingsExample(c.id,settings):native?nativeExample(c):`<div class="lab" data-demo="${c.demo}"></div>`}</div>
+        <div data-panel="live" ${view==='live'?'':'hidden'}>${pane?settingsExample(c.id,settings):native?nativeExample(c):c.demo==='pattern'?`<div class="lab pattern" data-pattern="${c.id}"></div>`:`<div class="lab" data-demo="${c.demo}"></div>`}</div>
         <div data-panel="anatomy" ${view==='anatomy'?'':'hidden'}>${pane?settingsDiagram(c,settings):anatomy(c)}</div>
-        ${reference?`<div data-panel="macos" ${view==='macos'?'':'hidden'}>${reference}</div>`:''}
+
         ${native?'<p class="fine">Sample values illustrate the control. Final defaults are still open.</p>':''}
       </div>
       <aside class="guidance" aria-label="Design guidance">
@@ -114,7 +113,7 @@ function valuesList(group) {
 export function foundations({site,tokens,components}) {
   return `<div class="wrap interior">
     ${sections(site,'foundations')}
-    ${jumpList('foundations',[...site.rules.map(r=>['rule-'+r[0],r[1]]),['symbols','SF Symbols']])}
+    ${jumpList('foundations',[...site.rules.map(r=>['rule-'+r[0],r[1]]),['symbols','Phosphor icons']])}
     <div class="foundation-stack">${site.rules.map(([key,title,headline,description,term])=>`<section class="rule">
       <div class="rule-title">${heading(title,'rule-'+key)}<h3>${headline}</h3>
         <p>${description}</p>${link('components/'+term,components.find(c=>c.id===term).title)}

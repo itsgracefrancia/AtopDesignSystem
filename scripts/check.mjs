@@ -8,8 +8,10 @@ import { agents, totalSessions } from '../assets/sessions.js'
 import { route, terms } from '../assets/content.js'
 import { controlSample } from '../assets/controls.js'
 import { anatomy } from '../assets/parts.js'
-import { symbols } from '../assets/icons.js'
-import { macFigure } from '../assets/symbols.js'
+import { symbols, roles, icon } from '../assets/icons.js'
+import { artwork } from '../assets/phosphor.js'
+import { patternPart } from '../assets/patterns.js'
+import { symbolNames } from '../assets/symbols.js'
 
 const dir=fileURLToPath(new URL('../',import.meta.url))
 const read=(path,encoding='utf8')=>readFileSync(dir+path,encoding)
@@ -64,14 +66,15 @@ for(const c of components){
   if(!pane)assert.equal(anatomy[c.id]?.length,3,c.id+' needs three anatomy markers')
   if(c.demo==='native'){
     c.variants.forEach((state,n)=>assert.ok(controlSample(c.id,n)?.content.length,c.id+' '+state))
+  }else if(c.demo==='pattern'){
+    assert.ok(patternPart(c.id)?.content,c.id+' needs a shared renderer')
   }else if(!pane){
     assert.ok(specimens.includes("case '"+c.id+"'"),'No preview for '+c.id)
     assert.ok(specimens.includes(c.demo+': ['),'No sample for '+c.id)
   }
   for(const v of c.tokens)assert.ok(values.has(v),c.id+' '+v)
   for(const name of [c.id,...c.aliases])assert.equal(route('#/components/'+name,content).entry?.id,c.id)
-  const image=macFigure(c.id).match(/src="\.\/([^"]+)"/)
-  if(image)assert.ok(assets.includes(image[1]),image[1])
+  assert.ok(symbolNames(c.id).every(Boolean),c.id)
 }
 for(const w of widgets){
   assert.ok(w.states.length===2&&w.description&&w.size&&w.phase)
@@ -79,26 +82,41 @@ for(const w of widgets){
 }
 const search=terms(content)
 for(const item of search){
+  assert.ok(roles[item.icon],item.title+' icon '+item.icon)
   const result=route('#/'+item.path,content)
   assert.ok(item.title&&item.group&&!result.unknown,item.path)
   if(item.path.startsWith('components/'))assert.ok(result.entry,item.path)
 }
+assert.match(css,/@font-face\s*\{\s*font-family:"Allo Variable"/)
+assert.match(css,/font-variation-settings:\s*"ROND" 50/)
+assert.match(css,/--ui:\s*"Allo Variable"/)
+assert.match(html,/href="\.\/assets\/AlloVariable\.woff2" as="font"/)
+assert.equal(createHash('sha256').update(read('assets/AlloVariable.woff2',null)).digest('hex'),'d7179b8324fe9bf458bf50a6d212c58d6e0dfbb49334899526f0852eed3b76f5')
+assert.match(read('licenses/Allo-OFL.txt'),/SIL OPEN FONT LICENSE/i)
+assert.match(read('licenses/Phosphor-MIT.txt'),/Phosphor Icons/)
+for(const [name,key] of Object.entries(roles)){
+  assert.ok(artwork[key],name)
+  assert.doesNotMatch(artwork[key],/script|href=|<image|<foreign|\bon\w+=/i,key)
+  assert.ok(icon(name).includes('viewBox="0 0 256 256"'),key)
+}
+for(const match of (html+sources.map(f=>read(f)).join('\n')).matchAll(/(?:data-icon=|\bi\(|\baction\()['"]([\w-]+)['"]/g)){
+  if(!['primary','secondary','tertiary','quaternary','destructive','link'].includes(match[1]))assert.ok(roles[match[1]],match[1])
+}
+for(const [name] of settings.icons)assert.ok(roles[name],name)
 for(const name of ['left','right','message','hand','gear','send','search','switcher'])assert.ok(symbols[name],name)
 for(const f of [...assets,...entries,'index.html','README.md']){
+  if(f==='assets/AlloVariable.woff2')continue
   if(f.endsWith('.png')){
-    assert.ok(f==='assets/atop.png'||/^assets\/mac\/[a-z]+-mac\.png$/.test(f))
-    if(f!=='assets/atop.png'){
-      const b=read(f,null)
-      assert.equal(b.readUInt32BE(16),1760,f)
-      assert.ok(b.readUInt32BE(20)>400,f)
-    }
+    assert.equal(f,'assets/atop.png')
     continue
   }
   assert.ok(/\.(js|css|svg|json|html|md)$/.test(f),f)
   const txt=read(f)
+  assert.doesNotMatch(txt,/figma\.com|SF Symbols|SF Pro|system-ui|apple-system|Ready for review/i,f)
+  if(f.endsWith('.js')&&!f.endsWith('/icons.js'))assert.doesNotMatch(txt,/<svg(?! class="leaders")|<i class="ph-/i,f)
   assert.doesNotMatch(txt,/(?:\/Users\/|\/private\/tmp\/|(?:node|file)-id=|gh[pousr]_[a-z0-9]{25,}|BEGIN [A-Z ]+PRIVATE KEY)/i,f)
   for(const link of txt.matchAll(/https?:\/\/([^/\s"'<>]+)/g))assert.ok(['github.com','itsgracefrancia.github.io','www.w3.org','developer.apple.com','webkit.org'].includes(link[1]),'Unexpected host in '+f)
 }
 console.log(components.filter(c=>c.group!=='Widgets').length+' components · '+widgets.length+' widgets · '+settings.groups.flatMap(g=>g.items).length+' Settings destinations · '+values.size+' design values')
-console.log(agents.length+' agents · '+totalSessions+' sessions · '+search.length+' search results · '+assets.filter(f=>f.includes('/mac/')).length+' macOS references')
+console.log(agents.length+' agents · '+totalSessions+' sessions · '+search.length+' search results · '+Object.keys(artwork).length+' Phosphor SVGs')
 console.log('All offline checks passed.')

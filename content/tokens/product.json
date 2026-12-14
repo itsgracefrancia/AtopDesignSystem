@@ -59,14 +59,29 @@
         "use": "Solid approval disc with white icon"
       },
       {
+        "name": "question-fill",
+        "value": "#1457cb",
+        "use": "Question control with a white question mark"
+      },
+      {
+        "name": "link",
+        "value": "#409cff",
+        "use": "Link action on a dark surface"
+      },
+      {
         "name": "complete",
         "value": "#30d158",
-        "use": "Confirmed success with supporting text"
+        "use": "Finished work with a white check"
       },
       {
         "name": "failure",
         "value": "#ff453a",
-        "use": "Failure icon with an explicit error"
+        "use": "Failed work with a white X or explicit error text"
+      },
+      {
+        "name": "destructive",
+        "value": "#cc372e",
+        "use": "Red action fill with enough contrast for small white labels on the web"
       },
       {
         "name": "warning",
@@ -162,22 +177,12 @@
       {
         "name": "field",
         "value": "49px",
-        "use": "Conversation input without model"
+        "use": "Conversation input, including the optional model"
       },
       {
         "name": "compact",
         "value": "41px",
-        "use": "Quick Reply input without model"
-      },
-      {
-        "name": "model",
-        "value": "25px",
-        "use": "Regular model line"
-      },
-      {
-        "name": "model-small",
-        "value": "23px",
-        "use": "Compact model line"
+        "use": "Quick Reply input, including the optional model"
       },
       {
         "name": "field-radius",
@@ -249,7 +254,7 @@
       {
         "name": "label",
         "value": "12px",
-        "use": "Helper labels, model and timestamps"
+        "use": "Helper text and read-only model"
       },
       {
         "name": "body",

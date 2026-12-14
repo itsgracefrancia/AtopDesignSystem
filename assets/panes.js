@@ -49,7 +49,7 @@ export function settingsExample(id,settings){
   return `<div class="lab settings-lab"><div class="lab-head">${solo?
     `<div class="segments" role="group" aria-label="Sidebar width"><button data-side="177" aria-pressed="true">177 pt</button><button data-side="231" aria-pressed="false">231 pt</button></div>`:
     '<span class="pane-label">General</span>'}
-    <button data-pane-reset class="plain reset" aria-label="Reset Settings example">${i('refresh',16)}</button></div>
+    <button data-pane-reset class="plain reset at-btn" data-tier="quaternary" aria-label="Reset Settings example">${i('refresh',16)}</button></div>
     <div class="window-floor">${windowBody(settings,solo)}</div>
     <div class="lab-foot"><span class="lab-note" role="status">${solo?'Choose a row to inspect the selected state.':'Try a control or toggle the sidebar. Changes stay in the example.'}</span></div>
   </div>`
@@ -144,7 +144,7 @@ function widgetContent(id,k){
       ${['CPU','RAM','GPU'].map((label,n)=>`<div class="metric"><span>${label}</span>${k&&n===2?'<small>Unavailable</small>':
       `<span><span style="width:${[24,73,57][n]}%"></span></span><span>${[24,73,57][n]}%</span>`}</div>`).join('')}
       <div class="network"><span>${i('arrowdown',12)} 11 KB/s</span><span>${i('arrowup',12)} 27 KB/s</span></div>`,'metrics')
-    case 'temporary-widget':return tile(k?custom('Checklist')+'<p>Check introduction<br>Review type scale<br>Polish examples<br>Export for review</p>':custom('Status')+'<p>The outline is ready for review.</p>','published')
+    case 'temporary-widget':return tile(k?custom('Checklist')+'<p>Check introduction<br>Review type scale<br>Polish examples<br>Export for review</p>':custom('Status')+'<p>I finished the outline.</p>','published')
     case 'saved-widget':return tile(`${custom(k?'Review window':'Files')}<div class="dial">${k?'03:27':'24 <small>files</small>'}</div>`,'published')
   }
 }

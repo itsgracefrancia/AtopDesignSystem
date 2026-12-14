@@ -25,7 +25,7 @@
   width:max(100%,740px); position:absolute; top:0; left:50%;
   transform-origin:center top; transform:translateX(-50%) scale(var(--zoom,1));
   color-scheme:dark; color:var(--at-ink); line-height:1.25; letter-spacing:-.01em;
-  font:400 var(--at-body)/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font:400 var(--at-body)/1.25 var(--ui);
   --faint:#ffffff99;
   --glass-fill:linear-gradient(175deg,#ffffff19,#ffffff08),var(--at-glass);
   --tile:rgb(19 19 19);
@@ -43,7 +43,8 @@
 .product .flex { flex:1 }
 .product .work,.product .attention {display:inline-flex; gap:6px; align-items:center; font-size:var(--at-caption); font-weight:500; color:var(--at-working)}
 .product .attention {color:var(--at-attention)}
-.product span.busy {display:inline-block; width:12px; height:12px; border:1.7px dotted var(--at-working); border-radius:50%; flex:none}
+.product span.busy {display:inline-grid; place-items:center; width:12px; height:12px; color:var(--at-working); flex:none}
+.product span.busy svg {width:100%;height:100%;color:inherit}
 .product .avatar {display:inline-grid; place-items:center; background:#ffffff25; width:var(--diameter); height:var(--diameter); font-size:calc(var(--diameter)*.45); font-weight:550; color:white; flex:none; border-radius:50%}
 .product .count {display:flex; align-items:center; gap:5px; color:var(--at-secondary); font-size:var(--at-caption); white-space:nowrap}
 .count .ico {color:var(--at-working)}
@@ -166,12 +167,16 @@
 .session-cell .busy {margin-inline:1px}
 .session-search {border:0; border-radius:8px; height:29px; font:inherit; margin-bottom:8px; padding:4px 9px; color:white; background:#ffffff15; caret-color:white}
 .no-session {padding-top:22px; text-align:center; color:var(--at-secondary)}
-.quick {padding:13px}
-.quick-head {height:23px; gap:6px; margin-bottom:7px}
-.quick-head small {font-size:10px; margin:0}
-.quick-head b {font-size:11px}
-.quick-head .glass {width:22px; height:22px}
-.quick .sample-bubble {margin-top:16px; overflow:auto; max-height:145px}
+.product .quick {padding:13px;display:flex;flex-direction:column;gap:10px}
+.quick-head {gap:7px;flex:none}
+.quick-head small {font-size:11px;margin:0}
+.quick-head b {font-size:13px}
+.quick-head .glass {width:24px;height:24px}
+.quick .entries {margin-top:auto;gap:8px}
+.quick .sample-bubble {padding:7px 10px;border-radius:14px}
+.quick :is(.entry,.sample-bubble) {font-size:13px;line-height:1.33}
+.quick .count {flex:none}
+.quick .message-field.compact {width:100%}
 
 /* Conversation and decision states. */
 .directory .surface {width:368px; border-radius:0 0 var(--at-preview-radius) var(--at-preview-radius)}
@@ -197,22 +202,19 @@
 .entries {display:flex; flex-direction:column; align-items:flex-start; gap:15px}
 .at-end .entries {margin-top:auto}
 .entry {font-size:14px; line-height:1.35}
-.entry>div {display:flex; gap:7px; align-items:center; font-size:12px; margin-bottom:8px}
-.entry time {color:var(--faint); font-size:11px}
-.product .current-task {display:flex; gap:8px; font-size:12px; padding:5px 2px}
 .sample-bubble {align-self:end; background:var(--at-raised); padding:10px 14px; border-radius:19px; max-width:86%; font-size:14px; overflow-wrap:anywhere}
 .message-field {
   flex:none; width:500px; background-color:var(--at-raised);
   border-radius:var(--at-field-radius); --field-height:var(--at-field);
-  --meta-height:var(--at-model); --indent:38px;
+  min-width:0;
 }
-.message-field.compact {width:290px; --field-height:var(--at-compact); --meta-height:var(--at-model-small); --indent:34px; border-radius:13px}
+.message-field.compact {width:290px; --field-height:var(--at-compact); border-radius:13px}
 .message-field:focus-within,.message-field.sim-focus,.product .session-search:focus {
   box-shadow:inset 0 0 0 var(--at-rim) var(--at-neutral);
 }
 .input-row {height:var(--field-height); padding:0 11px; gap:6px}
 .compact .input-row {padding:0 7px}
-.input-row>button {width:21px; height:24px; color:var(--at-secondary)}
+.input-row>button {width:24px; height:24px; color:var(--at-secondary)}
 .product input.draft {
   appearance:none; flex:1; min-width:0; line-height:21px; color:white; background:transparent; outline:none;
   border:0; caret-color:white; font-size:14px; font-family:inherit; padding:0;
@@ -221,8 +223,7 @@
 .input-row .send {border-radius:50%; width:28px; height:28px; background:white; color:black}
 .product .send:enabled:hover {background:#eee; color:#111}
 .input-row .send:disabled {color:#ffffff40; background:#ffffff13}
-.model {padding-left:var(--indent); height:var(--meta-height); font-size:12px; font-weight:500}
-.model span {color:var(--at-secondary); margin-right:5px; font-weight:400}
+.model {flex:none; font-size:var(--at-label); color:var(--at-secondary); font-weight:500; max-width:30%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .permission,.confirmation,.product .folded {
   display:flex; flex:none; padding:16px; border-radius:var(--at-permission-radius);
   background:var(--at-widget); border:1px solid #ffffff15; text-align:left;
@@ -235,9 +236,9 @@
 .request-title .orange svg {width:20px; height:20px}
 .failed .request-title>.ico {color:var(--at-failure)}
 .decisions {display:grid; grid-template-columns:1fr 1fr; gap:8px}
-.decisions button {height:var(--at-decision); background:#ffffff25; color:white; font-weight:600; border-radius:100px; font-size:12px}
-.decisions button:first-child {background:#fff; color:#000}
-.decisions button:first-child:hover {background:#e3e3e3; color:#000}
+
+
+
 .product .folded {gap:10px; justify-content:start; height:44px; font-weight:500}
 .folded>svg {color:var(--at-attention)}
 .folded strong {margin-left:auto; display:flex; align-items:center; gap:5px; font-size:12px}

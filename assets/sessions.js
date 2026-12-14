@@ -10,7 +10,7 @@ export const agents=[
   ]},
   {id:'iris',name:'Iris',sessions:[
     {id:'writing',title:'Writing',action:'Read the release notes',state:'hand',
-      messages:['The shortcuts and settings updates are ready for review.','Check the release notes for missing changes.','I can compare the draft with our list of changes. Where should I start?','Start with keyboard shortcuts.','I found the draft in Notes.']},
+      messages:['I finished the shortcuts and settings updates.','Check the release notes for missing changes.','I can compare the draft with our list of changes. Where should I start?','Start with keyboard shortcuts.','I found the draft in Notes.']},
     {id:'accounts',title:'Accounts',action:'Update the account list',state:'busy',model:'Swift',progress:[3,7],
       messages:['I’m checking the sample accounts.','Keep the list in alphabetical order.','I’ll use the display names and keep the groupings.']},
     {id:'redesign',title:'Dashboard redesign',action:'Check search behavior',state:'moon',
