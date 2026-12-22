@@ -6,7 +6,7 @@ export function fitPreview(root,state){
   if(!art||!viewport.clientWidth)return
   const width=viewport.clientWidth
   const ratio=Math.min(1,width/art.offsetWidth)
-  const full=state.actual&&ratio<1
+  const full=Boolean(state.actual)&&ratio<1
   const zoom=full?1:ratio
   const magnify=zoom<.72
   const scale=root.querySelector('.scale')

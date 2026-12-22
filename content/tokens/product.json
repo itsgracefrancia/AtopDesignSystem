@@ -258,6 +258,36 @@
         "name": "tab-height",
         "value": "32px",
         "use": "Conversation tab inside a grouped window"
+      },
+      {
+        "name": "scroll-rail",
+        "value": "28px",
+        "use": "One position control with a persistent index and a temporary scroll thumb."
+      },
+      {
+        "name": "mark-step",
+        "value": "9px",
+        "use": "Vertical spacing between the centers of conversation marks."
+      },
+      {
+        "name": "widget-unit",
+        "value": "152px",
+        "use": "Width of a single tile in a dashboard collection."
+      },
+      {
+        "name": "widget-row",
+        "value": "139px",
+        "use": "Height of a single row of widgets."
+      },
+      {
+        "name": "widget-wide",
+        "value": "644px",
+        "use": "Width of a four-column widget."
+      },
+      {
+        "name": "setup-preview",
+        "value": "486px",
+        "use": "Width of the regular Setup preview and controls."
       }
     ]
   },

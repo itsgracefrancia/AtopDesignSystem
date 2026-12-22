@@ -1,0 +1,42 @@
+/* Leave the illustrated surface black in both dictionary themes. */
+.lab.examples .viewport{background:linear-gradient(145deg,#202125,#121316)}
+.lab.examples .product{width:max(100%,var(--sample-width));position:relative;left:0;transform:scale(var(--zoom,1));transform-origin:top left}
+.lab.examples .viewport.actual .product{position:relative}
+.lab.examples .sample-stage{width:var(--sample-width);max-width:100%;margin:auto;display:grid;align-content:center;min-height:260px;padding:32px 18px}
+.lab.examples .attached-preview .sample-stage{padding:0 0 25px;align-content:start;justify-items:center}
+.lab.examples .product.attached-preview{background:linear-gradient(#ffffff40 0 33px,transparent 33px),url(./shore.svg) center/cover}
+.lab.examples .product.framed .sample-stage{background:var(--at-surface);border-radius:var(--at-field-radius);min-height:0;padding:18px}
+.lab.examples .product.framed{padding-block:32px}
+.working-example.static-part{background:var(--at-surface)}
+.working-example.static-part.bare{padding:0;background:transparent}
+.working-example .sample-stage>*{min-width:0}
+.working-example :is(button,select,[tabindex]):focus-visible{outline:2px solid white;outline-offset:2px;z-index:1}
+.working-example .glass{width:28px;height:28px;padding:0;flex:none}
+.working-example .sample-picker{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:450;height:54px}
+.sample-picker:has(:disabled){color:var(--at-secondary)}
+.sample-option{display:flex;align-items:center;position:relative}
+.sample-option select{appearance:none;background:#ffffff10;color:inherit;border:0;font:inherit;line-height:18px;padding:0 31px 0 12px;border-radius:6px;width:146px;height:34px;cursor:pointer}
+.sample-option option{background:#252525;color:white}
+.sample-option select:disabled{cursor:default}
+.sample-option .ico{position:absolute;right:10px;pointer-events:none}
+.request-receipt{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;border-radius:var(--at-permission-radius);background:var(--at-widget)}
+.request-receipt>span{display:grid;place-items:center;background:var(--at-raised);color:var(--at-working);width:32px;height:32px;flex:none;border-radius:50%}
+.request-receipt>div{min-width:0;overflow-wrap:anywhere;font-size:15px}
+.request-receipt small{font-size:13px;margin-top:5px;line-height:17px}
+@supports(corner-shape:squircle){
+  :where(.working-example,.static-widget) :is(.card-panel,.receipt,.request-receipt,.sample-option select,.sample-input,.at-tile,.setup-preview,.setup-screen,.media-art,.attachment-tray,.upload-card,.received-file,.document-shell,.config-review,.toolbar-list,.meeting-banner,.time-row,.event-card,.setup-group,.file-chip,.sample-item){corner-shape:squircle}
+}
+@media(prefers-reduced-motion:reduce){
+  .working-example *,.working-example *::before,.working-example *::after,.reader-thumb{animation:none!important;transition:none!important}
+}
+
+.anatomy-figure .art-detail:is(.art-questionnaire,.art-event-details,.art-permission-review,.art-message-history,.art-meeting-timer,.art-display-placement,.art-calendar-access,.art-file-transfer){height:290px}
+.anatomy-figure .art-detail.art-dashboard-setup{height:368px}
+.anatomy-figure .art-detail.art-app-configuration{height:230px}
+
+@container (max-width:540px){
+  .lab.examples .segments:has(:nth-child(4)),.w-states .segments:has(:nth-child(4)){border-radius:16px;justify-content:center}
+  .lab.examples .segments button,.w-states .segments button{flex:1 1 auto;white-space:nowrap}
+}
+.product .widget-filters input:focus-visible,.product .setup-gallery input:focus-visible{outline:0}
+.product .setup-gallery label:focus-within{box-shadow:0 0 0 var(--at-rim) var(--at-neutral) inset}

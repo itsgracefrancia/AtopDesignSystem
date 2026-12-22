@@ -41,15 +41,15 @@
     "description": "Read earlier messages and jump to new ones when ready.",
     "measure": "14 pt messages · 12 pt activity · 18 pt activity rows",
     "use": "Keep the reading position while new messages arrive. Center the count and down arrow just above the composer. Select it to resume following the conversation.",
-    "states": "Keep position marks visible and show the scrollbar only while scrolling. Use gray activity labels and icons with no gap between rows. A failure turns just the label and its icon red. Leave the chevron and details gray.",
+    "states": "Draw a horizontal mark every 9 pt along the trailing edge. Make the current mark wider and brighter. Show the separate thumb only during scrolling. Keep activity rows flush and gray. Only a failed label and its icon turn red.",
     "check": "Jump to the latest messages, expand an activity and copy the code using the icon. A failure leaves the reading position, task count and composer alone.",
     "icon": "message",
     "tokens": [
-      "label",
       "activity-row",
       "secondary",
       "failure",
-      "chat-column"
+      "scroll-rail",
+      "mark-step"
     ],
     "demo": "workspace",
     "parts": [
@@ -70,7 +70,7 @@
       "scroll-indicators",
       "code-block"
     ],
-    "keywords": "index preview unavailable new messages follow live scroll markers scrollbar overlay thumb jump to bottom error failed warning activity red gray code copy search disclosure"
+    "keywords": "index preview unavailable new messages follow live scroll markers scrollbar overlay thumb jump to bottom error failed warning activity red gray code copy search disclosure horizontal tick marks rail position"
   },
   {
     "id": "detached-window",
@@ -185,7 +185,7 @@
     "description": "Let people reply even when task or model data is missing.",
     "measure": "50 pt regular · 44 pt compact · 19 pt regular corners",
     "use": "Place the read-only model name just left of Send. Use a neutral inset focus rim at 48% white. Put attachments above the text, with a plain X to remove each file.",
-    "states": "Use the reported name, such as Swift. Omit the model and its gap when unavailable. Keep each draft and its attachments with their session.",
+    "states": "Use the reported name, such as Swift. Omit the model and gap when unavailable. Restore unsent text and attachments in the same field when a session reconnects.",
     "check": "Try Return with text and with an empty field. Escape clears this sample draft. A reply leaves any pending permission unanswered.",
     "icon": "message",
     "tokens": [
@@ -350,6 +350,187 @@
     "keywords": "question mark answer suggested responses option radio custom composer draft return submit receipt agent"
   },
   {
+    "id": "questionnaire",
+    "title": "Questionnaire",
+    "group": "Conversation",
+    "description": "Answer related questions together, then review the next request.",
+    "measure": "500 pt conversation column · 34 pt Send button",
+    "use": "Keep related fields in one card above the composer. Show the count of waiting requests alongside the first question.",
+    "states": "Choosing a response only selects it. Enable Send answers when all required fields are complete. Keep the answers available after a failed send.",
+    "check": "Send both answers, then decide on read access. The two receipts should show the choices and the original chat draft should remain intact.",
+    "icon": "question",
+    "tokens": [
+      "question",
+      "answer-field",
+      "action",
+      "request-gap"
+    ],
+    "demo": "example",
+    "parts": [
+      "editable answer",
+      "single choice",
+      "explicit submission"
+    ],
+    "variants": [
+      "Questions",
+      "Next request",
+      "Sent",
+      "Retry"
+    ],
+    "aliases": [],
+    "keywords": "multiple questions stacked questionnaire survey sequential agent next approval retry receipt draft"
+  },
+  {
+    "id": "permission-review",
+    "title": "Review together",
+    "group": "Conversation",
+    "description": "Review matching reads together and keep edits separate.",
+    "measure": "500 pt column · 34 pt decisions",
+    "use": "Group reads only when the account, host, agent, session, category, permission, scope and available decisions match. List each file before asking for a decision.",
+    "states": "Changing the review mode leaves both requests pending. Recheck the exact files and permissions on submit. If anything changed, stop and show separate decisions.",
+    "check": "Press Escape during joint review. Then try Changed scope and check that each file needs its own decision.",
+    "icon": "hand",
+    "tokens": [
+      "hand",
+      "permission-radius",
+      "decision"
+    ],
+    "demo": "example",
+    "parts": [
+      "requested access",
+      "files in scope",
+      "joint decision"
+    ],
+    "variants": [
+      "One file",
+      "Together",
+      "Changed scope"
+    ],
+    "aliases": [],
+    "keywords": "bulk approval group matching permissions security scope read access files deny grant"
+  },
+  {
+    "id": "message-history",
+    "title": "Earlier messages",
+    "group": "Conversation",
+    "description": "Load earlier messages without losing the line being read.",
+    "measure": "28 pt scroll area · 9 pt mark spacing",
+    "use": "Insert older messages above the current position. Keep action details in the transcript so readers can check what an agent used.",
+    "states": "Show loading, retry and offline information at the top of the conversation. Keep saved messages readable while offline.",
+    "check": "Retry loading earlier messages. The visible message should stay put. Scroll up, expand Read 2 files, then jump to the latest message.",
+    "icon": "history",
+    "tokens": [
+      "scroll-rail",
+      "mark-step",
+      "activity-row",
+      "secondary"
+    ],
+    "demo": "example",
+    "parts": [
+      "action summary",
+      "file result",
+      "verification"
+    ],
+    "variants": [
+      "Earlier",
+      "Loading",
+      "Retry",
+      "Offline"
+    ],
+    "aliases": [],
+    "keywords": "pagination infinite scroll offline error retry scrollback history jump latest transcript"
+  },
+  {
+    "id": "file-transfer",
+    "title": "File delivery",
+    "group": "Files",
+    "description": "Keep a message in sequence behind an interrupted upload.",
+    "measure": "300 pt example · 34 pt actions",
+    "use": "Show the filename and transfer status in the conversation. A waiting message stays visible just below it.",
+    "states": "Keep Cancel upload in the same place during retries. Cancelling releases the waiting message. On success, wait for the file receipt before sending the message once.",
+    "check": "Try both paths. Neither should duplicate the message or discard the text when the upload stops.",
+    "icon": "file",
+    "tokens": [
+      "action",
+      "failure",
+      "secondary"
+    ],
+    "demo": "example",
+    "parts": [
+      "transfer status",
+      "retry",
+      "waiting message"
+    ],
+    "variants": [
+      "Interrupted",
+      "Retrying",
+      "Delivered",
+      "Cancelled"
+    ],
+    "aliases": [],
+    "keywords": "queue pending interrupted upload held transfer retry cancel send"
+  },
+  {
+    "id": "file-preview",
+    "title": "File preview",
+    "group": "Files",
+    "description": "Inspect a returned file in a separate window while the notch stays open.",
+    "measure": "2 pt document margins · 34 pt Save As",
+    "use": "Make the filename open the preview. Keep secondary file actions in the adjacent menu. Let the document fill its window.",
+    "states": "Page controls change the document only. If the preview is unavailable, keep the file in the conversation with a retry action.",
+    "check": "Open the sample PDF, turn a page with the arrow keys and press Escape. Focus should return to the file in the still-open conversation.",
+    "icon": "file",
+    "tokens": [
+      "window-radius",
+      "action",
+      "shortcut"
+    ],
+    "demo": "example",
+    "parts": [
+      "file target",
+      "page count and size",
+      "file menu"
+    ],
+    "variants": [
+      "Conversation",
+      "Preview",
+      "Unavailable"
+    ],
+    "aliases": [],
+    "keywords": "report document PDF page save as file download quick look preview arrow keys"
+  },
+  {
+    "id": "attachments",
+    "title": "Prompt attachments",
+    "group": "Files",
+    "description": "Review or remove files without losing the message in progress.",
+    "measure": "352 pt review panel · 28 pt compact controls",
+    "use": "Show as many names as fit above the message. The remaining count opens the complete list. A bare X removes only its own file.",
+    "states": "Keep filenames available for preview. If a session stops accepting files, keep the draft and identify what must be removed to send.",
+    "check": "Remove a file from the list and close it with Escape. Check the count, focus and draft at the compact width.",
+    "icon": "plus",
+    "tokens": [
+      "field",
+      "field-radius",
+      "shortcut",
+      "chat-column"
+    ],
+    "demo": "example",
+    "parts": [
+      "file preview",
+      "remove one",
+      "remaining files"
+    ],
+    "variants": [
+      "Seven files",
+      "Review",
+      "Compact",
+      "Unavailable"
+    ],
+    "aliases": [],
+    "keywords": "prompt attachment upload composer chip file tray overflow compact message unavailable"
+  },
+  {
     "id": "shell",
     "title": "Notch & preview",
     "group": "Dashboard",
@@ -452,6 +633,72 @@
     "keywords": "profile pin close edit settings pencil essentials"
   },
   {
+    "id": "widget-editing",
+    "title": "Edit widgets",
+    "group": "Dashboard",
+    "description": "Add, move and remove widgets in place at full brightness.",
+    "measure": "12 pt grid gap · 20 pt minus · 28 pt target",
+    "use": "Place the remove control over each widget’s top left corner. Right-click the widget for options. Offer the same menu from the keyboard.",
+    "states": "If a widget cannot fit, slide to the next collection with space and adjust the layout. Keep the newly added widget selected.",
+    "check": "On Full page, add AI Agents. Confirm the first collection is intact. In Editing, press Shift + F10 on Clock to toggle seconds.",
+    "icon": "edit",
+    "tokens": [
+      "grid",
+      "widget-unit",
+      "widget-row",
+      "tile-width",
+      "tile-radius"
+    ],
+    "demo": "example",
+    "parts": [
+      "remove control",
+      "widget content",
+      "selected widget"
+    ],
+    "variants": [
+      "Editing",
+      "Options",
+      "Full page",
+      "Next page"
+    ],
+    "aliases": [],
+    "keywords": "edit dashboard collection overflow next page placement add remove right click minus context options"
+  },
+  {
+    "id": "compact-utilities",
+    "title": "Compact utilities",
+    "group": "Dashboard",
+    "description": "Keep timers, playback and agent requests legible around the camera.",
+    "measure": "32 pt content · 185 pt camera clearance",
+    "use": "With music and a timer active, place playback on the left and time on the right. When approvals arrive, group utilities on the left and agents on the right.",
+    "states": "Show the count of active timers, excluding alarms. Pause and completion each have their own mark. Announce changes of state and read the time on focus.",
+    "check": "Compare Music and Approval. The camera stays centered and each utility remains reachable without covering it.",
+    "icon": "notch",
+    "tokens": [
+      "edge",
+      "bar",
+      "attention",
+      "hand"
+    ],
+    "demo": "example",
+    "parts": [
+      "music and timer",
+      "camera clearance",
+      "approval group"
+    ],
+    "variants": [
+      "Running",
+      "Paused",
+      "Two",
+      "Focus",
+      "Music",
+      "Approval",
+      "Finished"
+    ],
+    "aliases": [],
+    "keywords": "collapsed compact notch countdown focus timer clock music media approval paused multiple status"
+  },
+  {
     "id": "status",
     "title": "Agent status",
     "group": "Dashboard",
@@ -518,6 +765,254 @@
       "session-row"
     ],
     "keywords": "search find filter no matches empty disclosure chevron"
+  },
+  {
+    "id": "event-details",
+    "title": "Event details",
+    "group": "Meetings",
+    "description": "Inspect an event and join a call with the provider’s own button.",
+    "measure": "408 pt event card · 34 pt Join button",
+    "use": "Show the event title, time and source together. Put one full-width Join button under the heading when the event has a call link.",
+    "states": "Label the provider and use its mark. Identify a cached event by its last update. A failed handoff keeps the saved event visible and offers a retry.",
+    "check": "Compare Zoom and Teams. Try joining from Cached, then retry. The event details should stay available throughout.",
+    "icon": "calendar",
+    "tokens": [
+      "action",
+      "tile-radius",
+      "secondary"
+    ],
+    "demo": "example",
+    "parts": [
+      "event and time",
+      "provider action",
+      "event information"
+    ],
+    "variants": [
+      "Zoom",
+      "Teams",
+      "Summary",
+      "Cached",
+      "Retry"
+    ],
+    "aliases": [],
+    "keywords": "zoom microsoft teams conference link meeting join calendar event offline cached retry call"
+  },
+  {
+    "id": "meeting-timer",
+    "title": "Meeting timer",
+    "group": "Meetings",
+    "description": "Choose which overlapping meeting sets the remaining time.",
+    "measure": "185 pt camera clearance · 17 pt hourglass",
+    "use": "Use a calendar for the next start and an hourglass for the active meeting. Pair the remaining time with the event’s source color.",
+    "states": "Show each event’s title, calendar and remaining time. Check the selected meeting and keep that choice until it ends or the user switches. With one meeting, open details directly.",
+    "check": "Open the hourglass and switch meetings. Reopen it and press Escape to keep the selection.",
+    "icon": "clock",
+    "tokens": [
+      "edge",
+      "bar",
+      "shortcut"
+    ],
+    "demo": "example",
+    "parts": [
+      "next start",
+      "current meeting",
+      "other meeting"
+    ],
+    "variants": [
+      "Active timer",
+      "Choose",
+      "Switched"
+    ],
+    "aliases": [],
+    "keywords": "countdown overlapping meetings choose active timer hourglass medium upcoming event calendar time"
+  },
+  {
+    "id": "meeting-alert",
+    "title": "Starting now",
+    "group": "Meetings",
+    "description": "Check a meeting alert and return to the interrupted task.",
+    "measure": "500 pt banner · 28 pt dismiss target",
+    "use": "Group simultaneous starts into one banner. Keep the agent’s question or pending approval in place behind the alert.",
+    "states": "View opens the details. A back chevron returns to the previous surface. The X dismisses the banner without changing the request.",
+    "check": "Select part of the answer, open a meeting and go back. The selection should return. Check that the dashboard still shows the pending approval.",
+    "icon": "calendar",
+    "tokens": [
+      "chat-column",
+      "shortcut",
+      "hand"
+    ],
+    "demo": "example",
+    "parts": [
+      "calendar mark",
+      "meeting summary",
+      "dismiss action"
+    ],
+    "variants": [
+      "Answer",
+      "Dashboard",
+      "Details"
+    ],
+    "aliases": [],
+    "keywords": "starting now meetings notification alert draft selection return back calendar interruption"
+  },
+  {
+    "id": "setup-window",
+    "title": "Setup window",
+    "group": "Setup",
+    "description": "Preview a layout while choosing how Atop appears and which apps can connect.",
+    "measure": "932 × 640 pt · 730 × 510 pt compact",
+    "use": "Keep the step count in the title bar and navigation in the footer. Pin the preview beside the choices. Only the choices scroll when space is limited.",
+    "states": "Start with no apps selected. Enable Configure Selected after a choice and keep Set Up Later available. Show the chosen dashboard when Setup closes.",
+    "check": "Select an app and go back to Appearance. Move forward again to check that the selection stayed put. Open the dashboard from Preferences.",
+    "icon": "window",
+    "tokens": [
+      "setup-preview",
+      "action",
+      "widget-unit",
+      "widget-row"
+    ],
+    "demo": "example",
+    "parts": [
+      "selected app",
+      "app name",
+      "unselected app"
+    ],
+    "variants": [
+      "Welcome",
+      "Appearance",
+      "Agent apps",
+      "Dashboard",
+      "Preferences",
+      "First reveal"
+    ],
+    "aliases": [
+      "setup",
+      "onboarding"
+    ],
+    "keywords": "getting started welcome onboarding setup first run preferences configure selected dashboard agent apps connections skip"
+  },
+  {
+    "id": "dashboard-setup",
+    "title": "Dashboard layout",
+    "group": "Setup",
+    "description": "Choose a starting layout or build a dashboard from an empty page.",
+    "measure": "346 pt options column · 486 pt preview",
+    "use": "Show the widgets each preset includes. Update the preview as soon as a layout changes and keep a custom selection when another preset is previewed.",
+    "states": "Build Your Own can start empty. In the widget picker, Done keeps the selection and Cancel restores the previous layout.",
+    "check": "Add two widgets, choose Done, then reopen the picker and change the selection. Cancel should restore the saved pair.",
+    "icon": "layout",
+    "tokens": [
+      "setup-preview",
+      "widget-unit",
+      "widget-row",
+      "grid"
+    ],
+    "demo": "example",
+    "parts": [
+      "selected layout",
+      "included widgets",
+      "custom starting point"
+    ],
+    "variants": [
+      "Essentials",
+      "Build Your Own",
+      "Add widgets",
+      "Saved"
+    ],
+    "aliases": [],
+    "keywords": "onboarding essentials dashboard preset productivity minimal build your own custom add widgets setup preferences"
+  },
+  {
+    "id": "app-configuration",
+    "title": "App configuration",
+    "group": "Setup",
+    "description": "Resolve an existing app entry without overwriting it.",
+    "measure": "34 pt actions · 540 pt review window",
+    "use": "Show a result for each app. When an existing entry needs review, preserve it and offer a focused comparison for that app.",
+    "states": "Copy only the command. Try Again checks the saved entry. Choosing to continue without the app keeps the rest of Setup available.",
+    "check": "Check the Retry example. Cancel or skip the conflicting app, then confirm the other app is still configured.",
+    "icon": "code",
+    "tokens": [
+      "action",
+      "secondary",
+      "glass"
+    ],
+    "demo": "example",
+    "parts": [
+      "agent app",
+      "configuration status",
+      "review action"
+    ],
+    "variants": [
+      "Needs review",
+      "Review",
+      "Retry",
+      "Configured"
+    ],
+    "aliases": [],
+    "keywords": "agent host integration configuration conflict MCP Codex Claude Desktop retry skip copy command"
+  },
+  {
+    "id": "display-placement",
+    "title": "Display placement",
+    "group": "Setup",
+    "description": "Preview the notch or a floating island on each display.",
+    "measure": "34 pt selectors · centered per display",
+    "use": "Name the destinations Built-in Display and External Display. Choose Independent to adjust them separately.",
+    "states": "An attached notch meets the top edge. A floating island has continuous corners on every side. Turning a display off removes the surface from its preview.",
+    "check": "Choose Independent and switch the external display to Floating Island. Collapse and expand it, then check that the built-in selection hasn’t changed.",
+    "icon": "monitor",
+    "tokens": [
+      "edge",
+      "sheet-radius",
+      "setup-preview"
+    ],
+    "demo": "example",
+    "parts": [
+      "display behavior",
+      "built-in placement",
+      "external placement"
+    ],
+    "variants": [
+      "Main display",
+      "Independent",
+      "Floating Island",
+      "Compact"
+    ],
+    "aliases": [],
+    "keywords": "setup appearance external display multi monitor independent floating island main screen built in notch seamless black liquid glass"
+  },
+  {
+    "id": "calendar-access",
+    "title": "Calendar access",
+    "group": "Setup",
+    "description": "Keep Setup usable when Calendar access is off.",
+    "measure": "486 pt preview · 292 pt compact preview",
+    "use": "Show the access state in the Calendar tile. Place Open System Settings below the preview. Leave Continue and Open Dashboard available.",
+    "states": "Carry the status into Preferences. When access returns, replace the placeholder with the agenda in place. In a compact window, stack the status and recovery action.",
+    "check": "Continue with access off, then try Open System Settings. Press Escape while checking to leave access off. Try again to see the restored agenda.",
+    "icon": "shield",
+    "tokens": [
+      "setup-preview",
+      "action",
+      "tile-width",
+      "widget-row"
+    ],
+    "demo": "example",
+    "parts": [
+      "calendar tile",
+      "recovery message",
+      "settings action"
+    ],
+    "variants": [
+      "Dashboard",
+      "Preferences",
+      "Checking",
+      "Restored",
+      "Compact"
+    ],
+    "aliases": [],
+    "keywords": "restore Calendar permissions system settings preferences denied blocked onboarding compact dashboard setup privacy"
   },
   {
     "id": "button",
@@ -901,5 +1396,104 @@
       "activity"
     ],
     "keywords": "roster person initials recent activity open session view all multi agent list featured"
+  },
+  {
+    "id": "clock",
+    "title": "Clock",
+    "group": "Widgets",
+    "description": "Start a timer directly from the clock and manage active tools together.",
+    "measure": "152 × 139 pt · 34 pt controls",
+    "use": "Give the current time or countdown the most space. Keep the quick duration in the action label and show a count when more than one tool is active.",
+    "states": "Pausing keeps the time visible. At zero, show a check, Finished and the restart duration. Open Tools for a timer, alarm, stopwatch or Pomodoro.",
+    "check": "Start, pause and resume a timer. Check the two-item list and restart from Finished. The tile should keep its size.",
+    "icon": "clock",
+    "tokens": [
+      "widget-unit",
+      "widget-row",
+      "action",
+      "attention"
+    ],
+    "demo": "example",
+    "parts": [
+      "timer name",
+      "pause or resume",
+      "active count"
+    ],
+    "variants": [
+      "Clock",
+      "Running",
+      "Paused",
+      "Two items",
+      "Finished",
+      "Tools"
+    ],
+    "aliases": [],
+    "keywords": "time clock alarm stopwatch Pomodoro focus timer paused completed restart duration repeating days"
+  },
+  {
+    "id": "music-media",
+    "title": "Music & Media",
+    "group": "Widgets",
+    "description": "Control playback in a widget or expand the player from the notch.",
+    "measure": "316 × 139 pt · 20, 46 and 80 pt artwork",
+    "use": "Pair artwork and a waveform in both surfaces. A click on the collapsed player opens transport controls and a larger seek area.",
+    "states": "Without artwork the waveform is white. A pause flattens the bars. Live sources omit scrubbing, and unavailable commands stay disabled.",
+    "check": "Expand from Notch, seek with the arrow keys and switch tracks. Pause, then compare No artwork and Live.",
+    "icon": "music",
+    "tokens": [
+      "tile-width",
+      "widget-row",
+      "action",
+      "secondary"
+    ],
+    "demo": "example",
+    "parts": [
+      "track artwork",
+      "playback waveform",
+      "transport controls"
+    ],
+    "variants": [
+      "Widget",
+      "Notch",
+      "Player",
+      "No artwork",
+      "Live",
+      "Unavailable"
+    ],
+    "aliases": [],
+    "keywords": "music media playback waveform now playing play pause artwork seek scrubber live stream unavailable"
+  },
+  {
+    "id": "calendar",
+    "title": "Calendar",
+    "group": "Widgets",
+    "description": "See the next event, today’s agenda or a month and agenda together.",
+    "measure": "152 × 139 · 316 × 139 · 644 × 290 pt",
+    "use": "Use the small tile for the next event and the medium tile for a short agenda. The large tile keeps the month beside the selected day.",
+    "states": "Separate all-day events from timed rows. Mark the current event with Now. Keep the selected date visible on empty days and while inspecting details.",
+    "check": "In Large, move one day with the arrow keys and open Design review. Go back to the same date, then choose an empty day.",
+    "icon": "calendar",
+    "tokens": [
+      "widget-unit",
+      "tile-width",
+      "widget-wide",
+      "widget-row",
+      "tile-height"
+    ],
+    "demo": "example",
+    "parts": [
+      "selected day",
+      "all-day disclosure",
+      "current event"
+    ],
+    "variants": [
+      "Small",
+      "Medium",
+      "Large",
+      "Details",
+      "Empty"
+    ],
+    "aliases": [],
+    "keywords": "calendar month agenda dates today all day event details meetings time next day"
   }
 ]

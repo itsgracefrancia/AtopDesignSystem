@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Album cover">
+<g clip-path="url(#clip0_0_120)">
+<rect width="80" height="80" rx="16" fill="#F25429"/>
+<circle id="Sun" opacity="0.84" cx="23.75" cy="24.25" r="11.75" fill="white"/>
+<g id="Shore" opacity="0.78">
+<path id="Shore path" d="M0 80V66C42.5 58 53.5 35 80 33V80H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_120">
+<rect width="80" height="80" rx="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

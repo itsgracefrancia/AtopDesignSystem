@@ -62,7 +62,7 @@ function pane(s,t){
   const unread=s.mode==='earlier'&&t.id==='search'
   return `<div class="conversation-columns" ${grouped(s)?'role="tabpanel" aria-label="'+t.title+'"':''}>
     ${s.sidebar?sessionSidebar(withDraft(s),t.id):''}
-    <div class="session-body">${reader(t,unread)}${taskLine(t)}
+    <div class="session-body">${reader(t)}${taskLine(t)}
       ${t.id==='search'?`<button data-act="jump" class="at-btn follow-button" data-tier="primary" ${unread?'':'hidden'}>${unread?'2 new messages':'Jump to latest'} ${i('arrowdown',14)}</button>`:''}
       ${composer({...t,multiline:true},s.name)}
     </div>
@@ -120,7 +120,7 @@ function changeMode(s,mode){
   s.menu=''
   if(mode==='latest'||mode==='earlier'){
     s.active='search'
-    session(s,'search').position=null
+    session(s,'search').position=mode==='earlier'?0:null
   }
   if(mode==='grouped')s.sidebar=false
   if(['hidden','compact'].includes(mode))s.sidebar=false
@@ -182,7 +182,14 @@ function mount(root){
       const t=session(s,frameKey(region))
       const jump=region.closest('.session-body').querySelector(act('jump'))
       unobserve.push(observeReader(region,t,above=>{
-        if(jump&&s.mode!=='earlier')jump.hidden=!above
+        if(!jump)return
+        if(!above&&s.mode==='earlier'){
+          s.mode='latest'
+          for(const mode of root.querySelectorAll('[data-mode]'))mode.setAttribute('aria-pressed',mode.dataset.mode==='latest')
+          jump.innerHTML='Jump to latest '+i('arrowdown',14)
+          say(hint(s))
+        }
+        jump.hidden=!above
       }))
     }
     fit()

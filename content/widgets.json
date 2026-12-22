@@ -9,7 +9,8 @@
     ],
     "description": "Open a session for any agent. Quick Reply and review are separate actions.",
     "size": "316 × 290 pt",
-    "phase": "Done for now"
+    "phase": "Done for now",
+    "entry": "agents"
   },
   {
     "id": "pinned-agent",
@@ -28,12 +29,13 @@
     "title": "Calendar",
     "icon": "calendar",
     "states": [
-      "Access",
-      "Options"
+      "Agenda",
+      "All day"
     ],
-    "description": "Ask for access before displaying events. Available layouts depend on the tile width.",
-    "size": "316 × 139 pt",
-    "phase": "In context"
+    "description": "See the next event, today’s agenda or a month and agenda together.",
+    "size": "152 × 139 · 316 × 139 · 644 × 290 pt",
+    "phase": "Done for now",
+    "entry": "calendar"
   },
   {
     "id": "music-media",
@@ -41,23 +43,29 @@
     "icon": "music",
     "states": [
       "Playing",
-      "Not Playing"
+      "No artwork",
+      "Live"
     ],
-    "description": "Keep playback controls next to the source. The idle tile has no track details.",
+    "description": "Control playback in a widget or expand the player from the notch.",
     "size": "316 × 139 pt",
-    "phase": "In context"
+    "phase": "Done for now",
+    "entry": "music-media"
   },
   {
     "id": "clock",
     "title": "Clock",
     "icon": "clock",
     "states": [
-      "Time",
-      "Timer"
+      "Clock",
+      "Running",
+      "Paused",
+      "Two items",
+      "Finished"
     ],
-    "description": "Show local time and a quick timer. Leave the timer duration visible before starting it.",
-    "size": "316 × 139 pt",
-    "phase": "Reference"
+    "description": "Start a timer directly from the clock and manage active tools together.",
+    "size": "152 × 139 pt",
+    "phase": "Done for now",
+    "entry": "clock"
   },
   {
     "id": "system-monitor",

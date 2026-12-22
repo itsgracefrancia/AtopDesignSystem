@@ -1,3 +1,4 @@
+import {widgetPath} from './paths.js'
 import {slug,point,termText} from './library.js'
 async function load(name){
   const r=await fetch('./content/'+name+'.json')
@@ -38,7 +39,11 @@ export function route(hash,data) {
     if(id==='settings'||focus.startsWith('pref-'))return {page:'components',entry:data.components.find(c=>c.id==='settings'),view:'live',focus}
     return {page:'widgets',focus}
   }
-  if(name==='widgets'&&id==='ai-agents')return {page:name,entry:data.components.find(c=>c.id==='agents'),view:view==='anatomy'?'anatomy':'live',focus}
+  if(name==='widgets'&&id){
+    const w=data.widgets.find(w=>w.id===id)
+    if(w?.entry)return {page:name,entry:data.components.find(c=>c.id===w.entry),view:view==='anatomy'?'anatomy':'live',focus}
+    if(w)return {page:name,focus:'widget-'+w.id}
+  }
   if(name==='foundations'&&id){
     const rule=Object.hasOwn(ruleFor,id)?ruleFor[id]:id
     return {page:name,focus:focus||'rule-'+rule}
@@ -56,6 +61,6 @@ export function terms({site,components,tokens,settings,widgets}){
   for(const group of tokens)for(const t of group.items)add(t.name,point(t.value),'foundations:token-'+t.name,'layers','token --at-'+t.name+' '+t.value+' '+t.use+' '+group.label)
   add('Phosphor icons','Foundations','foundations:symbols','grid','Phosphor SVG icons Regular Bold Fill hand question mark check status Allo Variable')
   for(const group of settings.groups)for(const title of group.items)add(title,'Settings · '+group.section,'components/settings:pref-'+slug(title),'gear',title==='General'?settings.notes.flat().join(' '):'')
-  for(const w of widgets)add(w.title,'Widget',w.id==='ai-agents'?'widgets/ai-agents':'widgets:widget-'+w.id,w.icon,w.description+' '+w.states.join(' ')+(w.id==='ai-agents'?' '+termText(components.find(c=>c.id==='agents')):''))
+  for(const w of widgets)add(w.title,'Widget',widgetPath(w),w.icon,w.description+' '+w.states.join(' ')+(w.entry?' '+termText(components.find(c=>c.id===w.entry)):''))
   return result
 }

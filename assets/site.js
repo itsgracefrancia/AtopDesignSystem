@@ -1,3 +1,4 @@
+import {entryPath} from './paths.js'
 import {icon as i,escapeHTML as esc} from './icons.js'
 import {widgetsPage,setupSettings,setupWidgets} from './panes.js'
 import {read,route,terms} from './content.js'
@@ -164,13 +165,13 @@ function interactions(data){
       main.querySelectorAll('[data-panel]').forEach(panel=>{panel.hidden=panel.dataset.panel!==view})
       main.dispatchEvent(new Event('example-resize'))
       active.view=view
-      history.replaceState(null,'','#/'+(active.entry.group==='Widgets'?'widgets/ai-agents':'components/'+active.entry.id)+(view==='live'?'':'/'+view))
+      history.replaceState(null,'','#/'+entryPath(active.entry)+(view==='live'?'':'/'+view))
     }
     if(target.hasAttribute('data-copy')||target.hasAttribute('data-share')){
       const link=target.hasAttribute('data-share')
       const pref=main.querySelector('.settings-lab [data-destination][aria-pressed=true]')?.dataset.destination
       const sub=active.view==='live'?(pref&&pref!=='general'?':pref-'+pref:''):'/'+active.view
-      const text=link?publicURL+'#/'+(active.entry.group==='Widgets'?'widgets/ai-agents':'components/'+active.entry.id)+sub:target.dataset.copy
+      const text=link?publicURL+'#/'+entryPath(active.entry)+sub:target.dataset.copy
       try{
         await navigator.clipboard.writeText(text)
         announce(link?'Link copied':text+' copied')

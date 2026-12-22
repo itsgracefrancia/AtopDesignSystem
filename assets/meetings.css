@@ -1,0 +1,53 @@
+[data-source=studio]{--source:#64d2ff}
+[data-source=team]{--source:var(--at-attention)}
+[data-source=personal]{--source:#bf5af2}
+.source-line{display:inline-block;flex:none;width:3px;height:33px;background:var(--source);border-radius:99px}
+.event-card{display:flex;flex-direction:column;gap:10px;background:var(--at-widget);border-radius:var(--at-tile-radius);padding:13px;min-width:0}
+.product .event-heading,.product button.event-heading{display:flex;align-items:center;text-align:left;gap:9px;padding:0;justify-content:flex-start;min-height:36px;border-radius:6px}
+.event-heading>span:nth-last-child(2):not(.source-line),.product .event-heading span:last-child{flex:1}
+.event-heading>b,.event-heading b{font-size:15px}
+.event-heading>.ico{color:var(--at-secondary);margin-left:auto}
+.event-heading small{font-size:13px}
+.event-card dl{display:grid;grid-template-columns:65px minmax(0,1fr);gap:7px 9px;margin:0 12px;line-height:19px;font-size:13px}
+.event-card dt,.event-stale,.event-heading small{color:var(--at-secondary)}
+.event-card dd{margin:0;text-wrap:pretty}
+.event-card .event-stale{margin:6px 12px 0;font-size:13px;line-height:17px}
+.event-card .join-error{display:flex;align-items:center;gap:6px;margin:0 12px;color:var(--at-failure);font-size:13px}
+.product button.at-btn.join-call{
+  --face:#0b5cff;--text:white;display:flex;gap:7px;width:100%;height:34px;font-size:13px;justify-content:center
+}
+.product button.at-btn.join-call[data-provider=teams]{--face:#5059c9}
+.product button.at-btn.join-call:enabled:hover{background:color-mix(in srgb,var(--face) 91%,#000)}
+.join-call>span{width:20px;height:20px;background:white;border-radius:5.8px;display:grid;place-items:center;overflow:hidden}
+.meeting-clock.surface{width:371px;height:35px;padding:0 12px 3px;border-radius:0 0 12px 12px;--curve:7px}
+.meeting-clock.choosing{height:auto;min-height:212px;border-radius:0 0 24px 24px;padding-bottom:18px}
+.timer-band,.timer-options>div,.meeting-banner,.alert-pending{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.timer-band{height:32px}
+.timer-band .camera{width:185px}
+.timer-band button{height:32px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.timer-band button:first-child .ico,.timer-band [data-do=choose]{color:var(--source)}
+.timer-options{display:grid;gap:8px}
+.timer-options>div{padding:7px 2px 3px;font-size:18px}
+.timer-options small{font-size:13px}
+.product .timer-options button{display:flex;padding:10px;gap:8px;text-align:left;justify-content:flex-start;border-radius:15px;height:56px;background:var(--at-widget)}
+.product .timer-options button[aria-pressed=true]{background:var(--at-raised)}
+.timer-options button>span:nth-of-type(2){flex:1}
+.timer-options button b{font-size:14px}
+.timer-options button[aria-pressed=true]>:is(b,svg){color:var(--source)}
+.meeting-banner{background:var(--at-widget);border-radius:var(--at-tile-radius);padding:10px 13px;height:60px}
+.product .meeting-banner button:first-child{flex:1;min-width:0;gap:12px;text-align:left;justify-content:flex-start;height:40px}
+.meeting-banner b,.alert-pending b{font-size:14px}
+.meeting-banner button:first-child>.ico{color:#64d2ff}
+.meeting-banner button.at-btn{min-width:76px}
+.meeting-banner small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meeting-banner button>span{min-width:0}
+.alert-content,.alert-details{display:grid;gap:10px}
+.alert-content .alert-answer{gap:8px}
+.alert-answer label{font-size:15px;font-weight:600}
+.alert-answer input{color:white;height:49px;min-width:0;padding:0 13px;border-radius:17px;background:var(--at-raised);border:1px solid #fff3}
+.alert-answer input:focus-visible{outline:1px solid #fffb;outline-offset:-2px}
+.alert-pending{justify-content:start;padding:12px;border-radius:17px;background:var(--at-widget)}
+.alert-pending .hand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--at-hand)}
+.alert-details.surface{width:444px;padding:4px 18px 18px}
+.alert-details>b{font-size:20px}
+.product .other-meeting{background:var(--at-widget);border-radius:17px;height:58px;display:flex;justify-content:space-between;padding:0 13px;font-size:15px;font-weight:600}

@@ -1,3 +1,4 @@
+import {entryPath} from './paths.js'
 import {icon as i,escapeHTML as esc} from './icons.js'
 import {settingsCard,settingsExample,settingsDiagram} from './panes.js'
 import {symbolsFor,symbolGuidance,symbolNames} from './symbols.js'
@@ -52,9 +53,14 @@ const anatomy=c=>{
 }
 const chip=t=>`<a class="value-link" href="#/foundations:token-${t.name}">${t.value.startsWith('#')?swatch(t):''}${t.name} <code>${point(t.value)}</code></a>`
 const related={
+  'file-transfer':'file-preview','file-preview':'attachments',attachments:'composer',
+  'message-history':'live-transcript',questionnaire:'permission-review','permission-review':'approval',
+  'widget-editing':'dashboard','compact-utilities':'clock','music-media':'compact-utilities',clock:'compact-utilities',
+  calendar:'event-details','event-details':'meeting-timer','meeting-timer':'meeting-alert','meeting-alert':'calendar',
+  'setup-window':'dashboard-setup','dashboard-setup':'calendar-access','calendar-access':'calendar','display-placement':'dashboard-setup','app-configuration':'display-placement',
   'session-sidebar':'live-transcript','live-transcript':'detached-window','detached-window':'window-tabs','window-tabs':'session-sidebar',
-  'collapsed-notch':'status',question:'composer',
-  agents:'sessions',sessions:'session-sidebar',glass:'dashboard',dashboard:'agents',shell:'dashboard',status:'approval',approval:'composer',
+  'collapsed-notch':'status',question:'questionnaire',
+  agents:'sessions',sessions:'session-sidebar',glass:'dashboard',dashboard:'widget-editing',shell:'dashboard',status:'approval',approval:'permission-review',
   'quick-reply':'composer',composer:'approval',tasks:'conversation-header','conversation-header':'composer',
   dropdown:'form-row',switch:'form-row',slider:'form-row',checkbox:'radio',radio:'dropdown',menu:'conversation-header',
   button:'glass','text-field':'text-area','text-area':'text-field','form-row':'settings',settings:'sidebar',sidebar:'settings'
@@ -75,7 +81,7 @@ export function entry({components,values,settings},c,view='live'){
           <div class="segments" role="group" aria-label="Example view">${['Live','Anatomy'].map(v=>`<button data-view="${v.toLowerCase()}" aria-pressed="${view===v.toLowerCase()}">${v}</button>`).join('')}</div>
           <span>${native?'Native control · Sample values':'Sample data'}</span>
         </div>
-        <div data-panel="live" ${view==='live'?'':'hidden'}>${pane?settingsExample(c.id,settings):native?nativeExample(c):c.demo==='workspace'?`<div class="lab workspace" data-workspace="${c.id}"></div>`:c.demo==='pattern'?`<div class="lab pattern" data-pattern="${c.id}"></div>`:`<div class="lab" data-demo="${c.demo}"></div>`}</div>
+        <div data-panel="live" ${view==='live'?'':'hidden'}>${pane?settingsExample(c.id,settings):native?nativeExample(c):c.demo==='example'?`<div class="lab examples" data-example="${c.id}"></div>`:c.demo==='workspace'?`<div class="lab workspace" data-workspace="${c.id}"></div>`:c.demo==='pattern'?`<div class="lab pattern" data-pattern="${c.id}"></div>`:`<div class="lab" data-demo="${c.demo}"></div>`}</div>
         <div data-panel="anatomy" ${view==='anatomy'?'':'hidden'}>${pane?settingsDiagram(c,settings):anatomy(c)}</div>
 
         ${native?'<p class="fine">Sample values illustrate the control. Final defaults are still open.</p>':''}
@@ -85,7 +91,7 @@ export function entry({components,values,settings},c,view='live'){
         ${[['Use',c.use],['States',c.states],['Check',c.check]].map(([title,copy])=>`<section><h2>${title}</h2><p>${esc(copy)}</p></section>`).join('')}
         ${c.tokens.length?`<section><h2>Values</h2><div class="chips">${c.tokens.map(name=>chip(values.get(name))).join('')}</div></section>`:''}
         ${symbolsFor(c.id)}
-        ${link(next.id==='agents'?'widgets/ai-agents':'components/'+next.id,next.title)}
+        ${link(entryPath(next),next.title)}
       </aside>
     </div>
   </article>`

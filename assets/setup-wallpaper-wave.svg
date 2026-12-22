@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="486" height="402" viewBox="0 0 486 402" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Curve 3" clip-path="url(#clip0_0_9978)">
+<path id="Curve 3 path" d="M0 361.8C208.98 410.04 340.2 361.8 486 281.4V402H0V361.8Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_9978)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_9978" x1="0" y1="281.4" x2="56.3815" y2="508.609" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.26"/>
+<stop offset="1" stop-color="#405EA8" stop-opacity="0.48"/>
+</linearGradient>
+<clipPath id="clip0_0_9978">
+<rect width="486" height="402" fill="white"/>
+</clipPath>
+</defs>
+</svg>

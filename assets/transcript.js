@@ -9,8 +9,10 @@ export function sampleSessions(id){
     'Done. Each group is in alphabetical order.'
   ]}
   const data=id==='live-transcript'?[{
-    id:'search',title:'Search',state:'busy',text:'Show me the first match.',
+    id:'search',title:'Search',state:'busy',text:'Show me the first match.',position:0,
     lines:[
+      'I can start with the local records.',
+      'Can you check the index first?',
       'I can check the search index without changing any files.',
       'Start with Inbox and Archive.',
       'Both are available. Do you want the file counts or the pending items?',
@@ -37,6 +39,10 @@ export function sampleSessions(id){
     lines:[
       'Rebuild the docs index.',
       'The new index is ready. It covers Guides and Reference.',
+      'Did the page titles change?',
+      'The titles stayed the same. Two guides moved to Reference.',
+      'How will older links work?',
+      'The old addresses now point to the new pages.',
       'Anything left to check?',
       'I’ll check for links that lead to missing pages.',
       'Include external links too.',
@@ -84,71 +90,113 @@ const result=session=>`<div class="index-result">
     ${swiftExample()}
     ${activityList(session.open)}
   </div>`
-export function reader(session,unread){
+export function reader(session){
   const {id,lines,startsWithUser,sent}=session
-  const long=id==='index'||id==='search'
   const rows=lines.map((line,k)=>bubble(line,!!(k%2)!==!!startsWithUser)).join('')
   return `<div class="reading-area">
-    <div class="history at-end ${long?'marked':''}" tabindex="0" role="region" aria-label="${esc(session.title)} transcript">
+    <div class="history at-end" tabindex="0" role="region" aria-label="${esc(session.title)} transcript">
       <div class="entries">
         ${!rows&&!sent.length?'<div class="empty-thread">'+i('message',26)+'<b>No messages yet</b><small>Send a message to North to get started.</small></div>':''}
-        ${rows}${id==='index'?table(true):id==='search'&&!unread?result(session):''}
+        ${rows}${id==='index'?table(true):id==='search'?result(session):''}
         ${sent.map(text=>bubble(text,true)).join('')}
       </div>
     </div>
-    ${long?'<div class="reader-marks" aria-hidden="true"><span></span></div>':''}
+    ${readerMarks()}
   </div>`
 }
 
-// Keep the narrow position marks visible. The draggable scroll thumb is transient.
-export function observeReader(region,session,update){
+// A single keyboard control owns both the persistent ticks and transient thumb.
+export function readerMarks(){
+  return `<div class="reader-marks" hidden>
+    <div class="reader-ticks" aria-hidden="true"></div><span class="reader-thumb" aria-hidden="true"></span>
+    <input aria-label="Conversation position" type="range" min="0" max="100" step="1" value="100" aria-orientation="vertical">
+  </div>`
+}
+
+export function observeReader(region,session,update=()=>{}){
   const marks=region.nextElementSibling
-  let timeout,frame
+  const slider=marks.querySelector('input'),ticks=marks.querySelector('.reader-ticks')
+  const entries=region.querySelector('.entries')
+  let timeout,frame,selected
+  const distance=()=>Math.max(0,region.scrollHeight-region.clientHeight)
   function measure(scrolling){
-    const distance=region.scrollHeight-region.clientHeight
-    const progress=distance>1?region.scrollTop/distance:1
-    session.position=distance>1&&progress<.99?region.scrollTop:null
-    if(marks){
-      marks.style.setProperty('--position',Math.round(progress*100)+'%')
-      marks.style.setProperty('--thumb',Math.min(1,region.clientHeight/region.scrollHeight)*100+'%')
-      if(scrolling&&distance>1){
+    const extent=distance(),visible=extent>1
+    const progress=visible?Math.min(1,Math.max(0,region.scrollTop/extent)):1
+    session.position=visible&&progress<.99?region.scrollTop:null
+    marks.hidden=!visible
+    if(visible){
+      const count=region.clientHeight<300?8:33
+      if(ticks.childElementCount!==count)ticks.innerHTML='<i></i>'.repeat(count)
+      const next=ticks.children[Math.round(progress*(count-1))]
+      if(selected!==next){
+        selected?.classList.remove('current')
+        selected=next
+        next.classList.add('current')
+      }
+      const percent=Math.round(progress*100)
+      slider.value=percent
+      slider.setAttribute('aria-valuetext',percent===100?'Latest messages':percent===0?'Earliest messages':percent+'% through conversation')
+      marks.style.setProperty('--position',progress*100+'%')
+      marks.style.setProperty('--thumb',region.clientHeight/region.scrollHeight*100+'%')
+      if(scrolling){
         marks.classList.add('is-scrolling')
         clearTimeout(timeout)
         timeout=setTimeout(()=>marks.classList.remove('is-scrolling'),750)
       }
     }
-    update(distance-region.scrollTop>12)
+    update(extent-region.scrollTop>12)
   }
   function scroll(){measure(true)}
   function restore(){
     region.removeEventListener('scroll',scroll)
     if(region.clientHeight){
+      // Measure with the full width first. A short conversation needs no gutter.
+      region.classList.remove('marked')
+      region.classList.toggle('marked',distance()>1)
       region.scrollTop=session.position??region.scrollHeight
       measure(false)
     }
     cancelAnimationFrame(frame)
-    frame=requestAnimationFrame(()=>{region.addEventListener('scroll',scroll,{passive:true})})
+    frame=requestAnimationFrame(()=>region.addEventListener('scroll',scroll,{passive:true}))
   }
+  function seek(){region.scrollTop=Number(slider.value)/100*distance()}
   function scrub(e){
     if(e.button!==0)return
-    const bounds=marks.getBoundingClientRect()
+    e.preventDefault()
+    slider.focus({preventScroll:true})
     marks.setPointerCapture(e.pointerId)
+    const rail=marks.getBoundingClientRect(),column=ticks.getBoundingClientRect()
+    const bounds=e.clientX<column.right+2?column:rail
+    const thumb=marks.querySelector('.reader-thumb').getBoundingClientRect()
+    const drag=bounds===rail&&e.clientY>=thumb.top&&e.clientY<=thumb.bottom
+    const start=drag?e.clientY-thumb.top:bounds===rail?thumb.height/2:0
+    const travel=bounds.height-(bounds===rail?thumb.height:0)
     const move=event=>{
-      const ratio=(event.clientY-bounds.top)/bounds.height
-      region.scrollTop=ratio*region.scrollHeight-region.clientHeight/2
+      const ratio=(event.clientY-bounds.top-start)/Math.max(1,travel)
+      region.scrollTop=Math.min(1,Math.max(0,ratio))*distance()
     }
     move(e)
     marks.onpointermove=move
     marks.onlostpointercapture=()=>{marks.onpointermove=null}
   }
+  function wheel(e){
+    if(!e.deltaY||e.ctrlKey)return
+    e.preventDefault()
+    region.scrollTop+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?region.clientHeight:1)
+  }
   const observer=new ResizeObserver(restore)
   observer.observe(region)
-  marks?.addEventListener('pointerdown',scrub)
+  if(entries)observer.observe(entries)
+  slider.addEventListener('input',seek)
+  marks.addEventListener('pointerdown',scrub)
+  marks.addEventListener('wheel',wheel,{passive:false})
   restore()
   return ()=>{
     observer.disconnect()
     region.removeEventListener('scroll',scroll)
-    marks?.removeEventListener('pointerdown',scrub)
+    slider.removeEventListener('input',seek)
+    marks.removeEventListener('pointerdown',scrub)
+    marks.removeEventListener('wheel',wheel)
     cancelAnimationFrame(frame)
     clearTimeout(timeout)
   }

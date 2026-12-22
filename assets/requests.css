@@ -1,0 +1,48 @@
+.working-example .stack-requests{display:grid;gap:var(--at-request-gap)}
+.working-example .card-panel{display:flex;flex-direction:column;gap:16px;width:100%;padding:16px;
+  border:1px solid var(--at-glint);border-radius:var(--at-permission-radius);background:var(--at-widget)}
+.working-example .multi-form label,.multi-form legend,.review-heading b{font-size:16px;line-height:20px;font-weight:600}
+.working-example .multi-form>label{display:flex;justify-content:space-between;align-items:center}
+.multi-form label small{font-weight:500;margin:0}
+.working-example .multi-form>.sample-input{margin-top:-8px;height:var(--at-answer-field);font:inherit;font-size:14px;padding:0 14px;border:1px solid #ffffff38;background:var(--at-raised);border-radius:17px;color:white;min-width:0}
+.working-example .multi-form>.sample-input:focus-visible,.sample-draft:focus-within{outline:none;box-shadow:inset 0 0 0 var(--at-rim) #ffffffa8}
+.multi-form fieldset,.multi-form legend{min-width:0;padding:0;margin:0;border:0}
+.multi-form fieldset>div,.review-decisions{display:flex;gap:8px}
+.multi-form legend{margin-bottom:8px}
+.working-example .multi-form fieldset label{
+  display:flex;gap:14px;flex:1;align-items:center;height:34px;font-size:13px;font-weight:500;
+  padding:0 13px;border-radius:10px;background:#ffffff10;border:1px solid transparent;cursor:pointer
+}
+.multi-form fieldset label:has(:checked){border-color:#409cff;background:#007aff30}
+.multi-form input[type=radio]{appearance:none;margin:0;width:16px;height:16px;border-radius:50%;background:#ffffff29;border:1px solid #ffffff4d}
+.multi-form input[type=radio]:checked{background:white;border:5px solid #007aff}
+.send-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.send-row small{margin:0}
+.product .send-row .error{color:var(--at-failure)}
+.working-example .send-row .at-btn{font-size:12px;min-width:76px;padding-inline:16px}
+.working-example .sample-draft{display:flex;min-width:0;align-items:center;height:var(--at-field);border-radius:var(--at-field-radius);background:var(--at-raised);padding:0 16px;gap:12px;color:var(--at-secondary);font-weight:400}
+.working-example .sample-draft input{flex:1;color:white;background:none;min-width:0;border:0;font-size:14px;outline:0}
+.review-heading{display:flex;gap:12px;align-items:center}
+.review-heading>div{flex:1;min-width:0}
+.review-heading small{margin:4px 0 0;font-size:13px}
+.review-heading .hand-mark{width:38px;height:38px;border-radius:50%;background:var(--at-hand);display:grid;place-items:center}
+.review-heading .at-btn{box-shadow:inset 0 0 0 1px #ffffff30}
+.working-example .review-decisions button{flex:1}
+.permission-review ul{margin:0;padding:0;display:grid;gap:6px}
+.permission-review li{display:flex;gap:9px;padding:0 10px;border-radius:10px;height:38px;align-items:center;background:#ffffff16;font-size:14px}
+.permission-review li small{margin:0 0 0 auto}
+.review-warning{display:flex;gap:8px;align-items:center}
+.review-warning svg{color:var(--at-warning)}
+.product .history-sample{width:500px;height:494px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.history-sample .reading-area{width:100%}
+.history-sample .history{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.page-control{flex:none;height:34px;display:flex;gap:8px;align-items:center;justify-content:center;color:var(--at-secondary)}
+.working-example .page-control button.at-btn{--height:var(--at-shortcut)}
+.working-example .history-actions{font-size:12px;color:var(--at-secondary);width:100%;line-height:18px}
+.history-actions .activity summary,.history-actions .activity>div,.history-actions>div{padding:0 8px;display:flex;align-items:center;gap:8px;height:18px}
+.history-actions .activity>div{padding-left:30px}
+.history-actions .activity small{margin:0 0 0 auto}
+.working-example .history-actions .activity summary{justify-content:space-between}
+.history-actions .activity summary>span{display:inline-flex;gap:8px;align-items:center}
+.history-sample .entries>*{flex:none}
+.history-sample .at-btn{min-width:128px}

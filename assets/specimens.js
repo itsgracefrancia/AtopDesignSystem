@@ -1,3 +1,7 @@
+import {examplePart as workingPart,mountExamples} from './examples.js'
+import {readerMarks,observeReader} from './transcript.js'
+import {calendarTile} from './utilities.js'
+import {music,musicTile} from './media.js'
 import {fitPreview,togglePreview} from './preview.js'
 import {avatar,busy,action,hand,topBar,bubble,composer,sidebarButton,sessionSidebar,pickerContent,filterRows,stageName} from './chat-parts.js'
 import {mountWorkspaces,workspacePart} from './workspace.js'
@@ -71,10 +75,9 @@ function dashboard(s) {
   return `<div class="dash">${topBar(s)}
     <div class="dash-title"><button class="profile" data-act="profile">Essentials ${i('down',18)}</button>
     ${action('edit','Edit dashboard','edit','',19)}${action('gear','Settings','settings','',18)}</div>
-    <div class="tiles">${agentWidget(s)}<div class="widget secondary-tile">
-      <strong>${i('calendar',15)} Calendar</strong>
-      <span>Choose calendars</span><button data-act="access">Enable Access</button></div>
-      <div class="widget secondary-tile media">Not Playing</div>
+    <div class="tiles">${agentWidget(s)}
+      ${calendarTile({index:1,offset:0,all:s.allDay})}
+      ${musicTile(s.music||music.make(0))}
     </div>
   </div>`
 }
@@ -128,9 +131,9 @@ function chat(s) {
   return `<div class="conversation">${topBar(s,waiting)}
     <div class="reading">${header}
       <div class="conversation-columns">${sidebar}<div class="session-body">
-      <div class="history at-end" tabindex="0" aria-label="Conversation with ${owner}">
+      <div class="reading-area"><div class="history at-end" tabindex="0" role="region" aria-label="Conversation with ${owner}">
         <div class="entries">${transcript}${s.sent?bubble(s.sent,true):''}</div>
-      </div>
+      </div>${readerMarks()}</div>
       ${task?`<div class="tracker"><button data-act="details" aria-expanded="${open}">${busy} ${item.action} <span>${taskLabel}</span>${i(open?'up':'down',12)}</button>
       ${open?'<div><button data-act="pause">Pause</button><button data-act="stop">Cancel</button></div>':''}</div>`:''}
       ${requestBox(s,owner)}
@@ -227,11 +230,13 @@ function hint(s) {
 function attachLab(root) {
   const kind=root.dataset.demo
   if(!presets[kind]) throw new Error('Unsupported example '+kind)
-  let s=sceneState(kind), delay
+  let s=sceneState(kind),delay,stopReading,stopMusic
   function clearResponse() { clearTimeout(delay) }
   function say(message) { root.querySelector('.lab-note').textContent=message }
   function fit(){fitPreview(root,s)}
   function draw(message='',refocus='') {
+    stopReading?.()
+    stopMusic?.()
     const small=['glass','composer'].includes(kind)||(['agents','sessions','reply'].includes(kind)&&isWidget(s))
     root.classList.toggle('compact-lab',small)
     root.innerHTML=`<div class="lab-head">${options(s)}
@@ -240,7 +245,12 @@ function attachLab(root) {
         <div class="lab-foot"><span class="lab-note" role="status">${esc(message||hint(s))}</span><button class="scale" data-scale></button></div>`
     fit()
     const history=root.querySelector('.history')
-    if(history)history.scrollTop=history.scrollHeight
+    if(history?.parentElement.classList.contains('reading-area'))stopReading=observeReader(history,{})
+    else if(history)history.scrollTop=history.scrollHeight
+    if(root.querySelector('.media-transport')){
+      s.music??=music.make(0)
+      stopMusic=music.bind(s.music,{get:sel=>root.querySelector(sel),draw})
+    }
     const pinned=root.querySelector('[data-act="pin"]')
     if(pinned) pinned.setAttribute('aria-pressed',s.pinned)
     if(s.find) filterRows(root,s.query)
@@ -313,6 +323,8 @@ function attachLab(root) {
       return
     }
     if(kind==='glass') { say(help[key]||button.getAttribute('aria-label')||button.textContent.trim());return }
+    if(key==='edit'){location.hash='#/components/widget-editing';return}
+    if(key==='settings'){location.hash='#/components/settings';return}
     if(key==='toggle-sidebar'){
       s.sidebar=!s.sidebar
       draw(s.sidebar?'Sessions shown.':'Sessions hidden.','[data-act="toggle-sidebar"]')
@@ -399,6 +411,13 @@ function attachLab(root) {
     }
     else if(b.dataset.scene) changeScene(b.dataset.scene)
     else if(b.dataset.act) interact(b.dataset.act,b)
+    else if(b.closest('.calendar-medium')){
+      if(b.dataset.do==='all'){s.allDay=!s.allDay;draw('','[data-do=all]')}
+      else location.hash='#/widgets/calendar'
+    }else if(b.closest('.media-transport')){
+      if(b.dataset.do==='expand')location.hash='#/widgets/music-media'
+      else music.click(s.music,b.dataset.do,{act:key=>'[data-do="'+key+'"]',draw:focus=>draw('',focus)})
+    }
   })
   root.addEventListener('change',e=>{
     const b=e.target
@@ -417,6 +436,8 @@ function attachLab(root) {
         row.querySelector('.draft-indicator')?.remove()
         if(s.text.trim())row.insertAdjacentHTML('beforeend','<span class="draft-indicator">·&nbsp; Draft</span>')
       }
+    }else if(e.target.dataset.field==='seek'){
+      music.input(s.music,'seek',e.target,{get:sel=>root.querySelector(sel)})
     }else if(e.target.matches('.session-search')){s.query=e.target.value;filterRows(root,s.query)}
   })
   root.addEventListener('keydown',e=>{
@@ -444,11 +465,11 @@ function attachLab(root) {
   observer.observe(root)
   const parent=root.closest('main')
   parent?.addEventListener('example-resize',fit)
-  return ()=>{clearResponse();cancelAnimationFrame(frame);observer.disconnect();parent?.removeEventListener('example-resize',fit)}
+  return ()=>{stopReading?.();stopMusic?.();clearResponse();cancelAnimationFrame(frame);observer.disconnect();parent?.removeEventListener('example-resize',fit)}
 }
 export function mountSpecimens(main) {
   const clean=[...main.querySelectorAll('[data-demo]')].map(root=>attachLab(root))
-  clean.push(mountControls(main),mountPatterns(main),mountWorkspaces(main))
+  clean.push(mountExamples(main),mountControls(main),mountPatterns(main),mountWorkspaces(main))
   return ()=>clean.forEach(dispose=>dispose())
 }
 
@@ -462,7 +483,7 @@ function fragment(html, query, n=0) {
   return match.outerHTML
 }
 export function examplePart(id,k=0) {
-  const basic=workspacePart(id)||patternPart(id,k)||controlSample(id,k)
+  const basic=workingPart(id)||workspacePart(id)||patternPart(id,k)||controlSample(id,k)
   if(basic)return basic
   const s=sceneState('agents')
   s.who='iris'
@@ -477,7 +498,7 @@ export function examplePart(id,k=0) {
     }
     case 'dashboard':
       return item(fragment(dashboard({...s,pinned:k===1}),'.cap-actions')+fragment(dashboard(s),'.dash-title')+
-        (k===2?`<div class="tiles mini-dash">${roster(s)}${fragment(dashboard(s),'.secondary-tile')}${fragment(dashboard(s),'.media')}</div>`:''),680,1,'header-sample')
+        (k===2?`<div class="tiles mini-dash">${roster(s)}${fragment(dashboard(s),'.calendar-medium')}${fragment(dashboard(s),'.media-transport')}</div>`:''),680,1,'header-sample')
     case 'conversation-header':return item(fragment(conversation(['robin','iris','maya'][k]),'.conversation-head'),500)
     case 'glass':return k===1?item(fragment(widgetTitle(),'.view-all'),77,1.6):
       item(`<div class="glass-row">${action('left','Back','back')}${action('more','More','more')}${action('window','Open in New Window','window')}${action(k===2?'pinned':'pin',k===2?'Unpin':'Pin','pin')}${action('x','Close','close')}</div>`,202,1.22)
@@ -514,7 +535,7 @@ export function examplePart(id,k=0) {
 }
 // Short catalog crops keep labels legible. Detail figures always keep the full specimen.
 function thumbnail(id,k){
-  const scene=workspacePart(id,true)
+  const scene=workingPart(id,true)||workspacePart(id,true)
   if(scene)return scene
   const part=examplePart(id,['agents','view-all','avatar','session-link'].includes(id)?1:k)
   const widths={dashboard:342,'conversation-header':330,tracker:342,history:340,approval:364,response:324}
@@ -528,7 +549,7 @@ export function figure(id,k=0,mode='card',description=''){
   const {content,width,zoom,kind}=mode==='card'?thumbnail(id,k):examplePart(id,k)
   const a=description?`role="img" aria-label="${esc(description)}"`:'aria-hidden="true"'
   return `<div class="spec-art art-${mode} art-${id} ${kind}" ${a}>
-    <div inert aria-hidden="true" class="product static-part" data-zoom="${mode==='card'?zoom:1}" style="width:${width}px">${content}</div>
+    <div inert aria-hidden="true" class="product static-part ${kind?.startsWith('working-example')?kind:''}" data-zoom="${mode==='card'?zoom:1}" style="width:${width}px">${content}</div>
   </div>`
 }
 export function mountFigures(root){

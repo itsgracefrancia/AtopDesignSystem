@@ -1,3 +1,5 @@
+import {widgetSample} from './utilities.js'
+import {widgetPath} from './paths.js'
 import {icon as i,escapeHTML as esc} from './icons.js'
 import {examplePart} from './specimens.js'
 const idFor=title=>title.toLowerCase().replace(/\s+/g,'-')
@@ -27,7 +29,7 @@ const general=()=>`<div class="pref-group">
     <p>Automatic keeps the Mac awake during local agent work. The display may sleep. Individual agent choices take priority.</p>
   </div>
   <div class="pref-group">
-    <div class="n-row setup-row"><img alt="" src="./assets/atop.png" width="40" height="40"><b>Atop</b><button data-local>Show Setup…</button></div>
+    <div class="n-row setup-row"><img alt="" src="./assets/atop.png" width="40" height="40"><b>Atop</b><button data-show-setup>Show Setup…</button></div>
     <div class="n-row pref-links"><button data-local>Licenses…</button><button data-local>Support Atop ${i('external',11)}</button></div>
   </div>`
 function windowBody(settings,solo){
@@ -101,7 +103,8 @@ export function setupSettings(main,settings,focus=''){
       for(const b of root.querySelectorAll('[data-side]'))b.setAttribute('aria-pressed',b===button)
       get('.preferences').classList.remove('collapsed-sidebar')
       get('[data-toggle-side]').setAttribute('aria-expanded','true')
-    }else if(button.hasAttribute('data-local'))note(button.textContent.trim().replace('…','')+' is shown for context. No window or link was opened.')
+    }else if(button.hasAttribute('data-show-setup'))location.hash='#/components/setup-window'
+    else if(button.hasAttribute('data-local'))note(button.textContent.trim().replace('…','')+' is shown for context. No window or link was opened.')
   })
   root.addEventListener('input',event=>{
     if(event.target.type==='range'){
@@ -125,8 +128,6 @@ export function setupSettings(main,settings,focus=''){
 
 function widgetContent(id,k){
   const heading=(label,icons='')=>`<div class="w-head"><b>${label}</b>${icons}</div>`
-  const media=()=>`<div class="track-name"><span class="track-art"></span><span>Long Way Home<small>Winter Coast</small></span></div>
-    <div class="position"></div><div class="music-actions">${i('backward',16)}${i('pause',16)}${i('forward',16)}</div>`
   const custom=label=>heading(label,i('pin',12)+i('lock',12))
   const tile=(body,extra='')=>`<div class="widget w-small ${extra}">${body}</div>`
   switch(id){
@@ -135,11 +136,9 @@ function widgetContent(id,k){
         <div class="widget-title"><strong>Pinned Agent</strong><button class="glass view-all">View All ${i('right',11)}</button></div>
         ${k?`<div class="offline"><img src="./assets/atop.png" width="48" height="48" alt=""><small>Agent offline</small><span>Connections</span></div>`:
         `<div class="pinned-tile-row">${examplePart('session-link',1).content}</div>`}</div>`
-    case 'calendar':return k?`<div class="calendar-layout"><div>Next event</div><div>${i('check',14)} Agenda</div><small>Monthly · Requires Large</small><small>Calendar and agenda · Requires Wide</small></div>`:
-      tile(`${heading(i('calendar',15)+' Calendar')}<span>Choose calendars</span><b class="access-prompt">Enable Access</b>`,'calendar-tile')
-    case 'music-media':return tile(k?'<small>Not Playing</small>':media(),k?'idle':'playing')
-    case 'clock':return tile(`${heading(k?'Timer':'Clock',i('plus',16))}<span class="dial">${k?'15:00':'11:56 AM'}</span>
-      <small>${i('play',13)} ${k?'2 items':'05:00'}</small>`,'time-tile')
+    case 'calendar':
+    case 'music-media':
+    case 'clock':return widgetSample(id,k)
     case 'system-monitor':return tile(`${heading(i('activity',15)+' System')}
       ${['CPU','RAM','GPU'].map((label,n)=>`<div class="metric"><span>${label}</span>${k&&n===2?'<small>Unavailable</small>':
       `<span><span style="width:${[24,73,57][n]}%"></span></span><span>${[24,73,57][n]}%</span>`}</div>`).join('')}
@@ -155,12 +154,12 @@ export function widgetsPage({site,widgets}) {
       <p>${esc(w.description)}</p>
       <div class="w-states" role="group" aria-label="${esc(w.title)} state">
         <div class="segments">${w.states.map((state,k)=>`<button data-w="${w.id}" data-state="${k}" aria-pressed="${k===0}">${state}</button>`).join('')}</div>
-        ${w.id==='ai-agents'?`<a class="more-link" href="#/widgets/ai-agents">Try it ${i('right',13)}</a>`:`<span>${w.size}</span>`}
+        ${w.entry?`<a class="more-link" href="#/${widgetPath(w)}" aria-label="Try it · ${esc(w.title)}">Try it ${i('right',13)}</a>`:`<span>${w.size}</span>`}
       </div>
     </div></article>`
   return `<div class="wrap interior">
     <h1 class="page-title">Widgets</h1>
-    <p class="intro-note">Compare tile states at the same size. Reference examples show existing layouts. Calendar access and idle media also appear in the working dashboard.</p>
+    <p class="intro-note">Switch states to compare tiles. Open a live example to try its controls.</p>
     <div class="widget-grid">${widgets.map(card).join('')}</div>
   </div>`
 }

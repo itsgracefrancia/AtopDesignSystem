@@ -1,6 +1,7 @@
+import {entryPath,widgetPath} from './paths.js'
 import {icon as i,escapeHTML as esc} from './icons.js'
 
-export const groups=['Conversation','Windows','Dashboard','Controls','Settings']
+export const groups=['Conversation','Files','Windows','Dashboard','Meetings','Setup','Controls','Settings']
 const groupPath=group=>'components:group-'+group.toLowerCase()
 export const category=path=>groups.find(g=>groupPath(g).endsWith(':'+path))
 
@@ -27,7 +28,7 @@ export function setupNavigation({site,components,widgets},onRepeat){
   nav.innerHTML=`<div class="rail-top">${sections.map(row=>link(...row)).join('')}</div>
     <div class="rail-list" data-list="components">${heading('Browse components')}${index}</div>
     <div class="rail-list" data-list="foundations" hidden>${heading('Foundations')}${site.rules.map(([key,name])=>link('foundations:rule-'+key,name)).join('')}${link('foundations:symbols','Phosphor icons')}</div>
-    <div class="rail-list" data-list="widgets" hidden>${heading('Widgets')}${widgets.map(w=>link(w.id==='ai-agents'?'widgets/ai-agents':'widgets:widget-'+w.id,w.title)).join('')}</div>`
+    <div class="rail-list" data-list="widgets" hidden>${heading('Widgets')}${widgets.map(w=>link(widgetPath(w),w.title)).join('')}</div>`
   const scroller=()=>nav.clientHeight<nav.scrollHeight?nav:nav.querySelector('.rail-list:not([hidden])')
   const current=()=>nav.querySelector('[aria-current=page]')
   const reveal=()=>{
@@ -67,6 +68,7 @@ export function setupNavigation({site,components,widgets},onRepeat){
   panel.addEventListener('click',e=>{
     const button=e.target.closest('.rail-section button')
     if(button){
+      button.dataset.manual='true'
       button.setAttribute('aria-expanded',button.getAttribute('aria-expanded')!=='true')
       return
     }
@@ -79,7 +81,7 @@ export function setupNavigation({site,components,widgets},onRepeat){
     const {page,entry,focus}=active
     const matched=category(focus)
     const section=entry?.id==='settings'?'components/settings':page
-    const path=entry?(entry.group==='Widgets'?'widgets/ai-agents':'components/'+entry.id)
+    const path=entry?entryPath(entry)
       :matched?groupPath(matched):focus?`${page}:${focus}`:section
     const group=matched||entry?.group
     const target=[...nav.querySelectorAll('a')].find(a=>a.hash==='#/'+path)
@@ -92,6 +94,10 @@ export function setupNavigation({site,components,widgets},onRepeat){
     ;(target||parent)?.setAttribute('aria-current','page')
     if(group){
       const toggle=get('group-'+group)?.previousElementSibling.querySelector('button')
+      if(toggle&&toggle.dataset.manual!=='true'){
+        for(const section of nav.querySelectorAll('.rail-section button:not([data-manual])'))
+          section.setAttribute('aria-expanded',section===toggle)
+      }
       toggle?.setAttribute('aria-expanded','true')
     }
     if(!entry&&!matched&&!focus){nav.scrollTop=0;nav.querySelector('.rail-list:not([hidden])').scrollTop=0}

@@ -7,6 +7,9 @@ import { strict as assert } from 'node:assert'
 import { agents, totalSessions } from '../assets/sessions.js'
 import { route, terms } from '../assets/content.js'
 import { controlSample } from '../assets/controls.js'
+import { examples,examplePart } from '../assets/examples.js'
+import { widgetSample } from '../assets/utilities.js'
+import { widgetPath,entryPath } from '../assets/paths.js'
 import { anatomy } from '../assets/parts.js'
 import { symbols, roles, icon } from '../assets/icons.js'
 import { artwork } from '../assets/phosphor.js'
@@ -15,7 +18,7 @@ import { sampleSessions,activityList } from '../assets/transcript.js'
 import { entry } from '../assets/library.js'
 import { groups,category } from '../assets/navigation.js'
 import { patternPart } from '../assets/patterns.js'
-import { symbolNames } from '../assets/symbols.js'
+import { symbolNames,localMarks } from '../assets/symbols.js'
 
 const dir=fileURLToPath(new URL('../',import.meta.url))
 const read=(path,encoding='utf8')=>readFileSync(dir+path,encoding)
@@ -70,6 +73,21 @@ for(const c of components){
   if(!pane)assert.equal(anatomy[c.id]?.length,3,c.id+' needs three anatomy markers')
   if(c.demo==='native'){
     c.variants.forEach((state,n)=>assert.ok(controlSample(c.id,n)?.content.length,c.id+' '+state))
+  }else if(c.demo==='example'){
+    const demo=examples[c.id]
+    assert.ok(demo,c.id+' needs an interactive example')
+    assert.deepEqual(c.variants,demo.labels)
+    for(const small of [true,false])assert.ok(examplePart(c.id,small).content,c.id+' needs a reusable figure')
+    c.variants.forEach((title,k)=>{
+      const state=demo.make(k)
+      assert.notEqual(demo.make(k),state)
+      for(const width of [480,1040]){
+        const view=demo.render(state,width)
+        assert.ok(view.width>0&&view.content&&!view.content.includes('undefined'),c.id+' '+title)
+        for(const match of view.content.matchAll(/src="\.\/([^"]+)"/g))assert.ok(existsSync(dir+match[1]),match[1])
+      }
+    })
+    assert.equal(route('#/'+entryPath(c)+'/anatomy',content).entry?.id,c.id)
   }else if(c.demo==='workspace'){
     assert.ok(workspacePart(c.id)?.content,c.id+' needs an anatomy example')
     assert.ok(workspacePart(c.id,true)?.content,c.id+' needs a catalog preview')
@@ -86,10 +104,55 @@ for(const c of components){
   for(const name of [c.id,...c.aliases])assert.equal(route('#/components/'+name,content).entry?.id,c.id)
   assert.ok(symbolNames(c.id).every(Boolean),c.id)
 }
+assert.deepEqual(components.filter(c=>c.demo==='example').map(c=>c.id).sort(),Object.keys(examples).sort())
 for(const w of widgets){
-  assert.ok(w.states.length===2&&w.description&&w.size&&w.phase)
+  assert.ok(w.states.length>=2&&w.description&&w.size&&w.phase)
+  if(w.entry){
+    assert.equal(route('#/'+widgetPath(w),content).entry?.id,w.entry)
+    if(w.entry!=='agents')w.states.forEach((_,n)=>assert.ok(widgetSample(w.id,n)))
+  }
   assert.ok(read('assets/panes.js').includes("case '"+w.id+"'"),w.id)
 }
+// Verify the interaction rules that cross examples without running a browser.
+const preview=(key,n,width=1100)=>{
+  const demo=examples[key]
+  return demo.render(demo.make(n),width).content
+}
+const isolated=examples['calendar-access']
+const state=isolated.make(0)
+const probe={act:key=>key,draw(){},say(){}}
+isolated.click(state,'continue',probe)
+assert.ok(state.pref&&state.access==='off')
+assert.match(isolated.render(state,1100).content,/Open Dashboard/)
+isolated.click(state,'restore',probe)
+assert.equal(state.access,'checking')
+isolated.key(state,{key:'Escape',preventDefault(){}},probe)
+assert.equal(state.access,'off')
+isolated.click(state,'restore',probe)
+isolated.bind(state,{...probe,after:(_,resolve)=>resolve()})
+assert.equal(state.access,'allowed')
+assert.match(isolated.render(state,1100).content,/calendar-medium/)
+assert.doesNotMatch(isolated.render(state,1100).content,/Open System Settings/)
+assert.match(preview('calendar-access',0,760),/compact-setup/)
+assert.match(preview('display-placement',0),/External Display/)
+assert.match(preview('display-placement',2),/setup-mini [^"]*island/)
+assert.match(preview('widget-editing',3),/mini-agents" data-tile="agents" data-selected="true"/)
+assert.match(preview('attachments',0),/\+4 more/)
+assert.match(preview('file-preview',1),/file-source[\s\S]*document-shell/)
+assert.match(preview('file-transfer',1),/Cancel upload/)
+assert.doesNotMatch(preview('permission-review',2),/data-do="approve"/)
+assert.match(preview('questionnaire',0),/data-do="submit"[^>]*disabled/)
+assert.match(preview('questionnaire',2),/Design review brief · Markdown/)
+assert.match(preview('music-media',3),/wave-bars[^>]+data-palette="white"/)
+assert.doesNotMatch(preview('music-media',4),/data-field="seek"/)
+assert.match(preview('clock',4),/Restart 5 min/)
+assert.match(preview('calendar',2),/month-grid[\s\S]*agenda-pane/)
+assert.match(preview('event-details',0),/Join Zoom/)
+assert.match(preview('event-details',1),/Join Microsoft Teams/)
+assert.match(preview('meeting-timer',0),/meeting-time.svg/)
+assert.match(preview('meeting-alert',2),/data-do="back"/)
+for(const match of css.matchAll(/url\(\.\/([\w.-]+)\)/g))assert.ok(assets.includes('assets/'+match[1]),match[1])
+
 const search=terms(content)
 for(const item of search){
   assert.ok(roles[item.icon],item.title+' icon '+item.icon)
@@ -105,7 +168,7 @@ assert.doesNotMatch(html+read('assets/library.js'),/data-demo="showcase"|class="
 assert.match(html,/id="nav-items"/)
 assert.match(html,/href="\.\/assets\/navigation\.css"/)
 const dimensions=Object.fromEntries(tokens.flatMap(g=>g.items.map(t=>[t.name,t.value])))
-for(const [key,expected] of Object.entries({action:'34px',decision:'34px',shortcut:'28px',portrait:'34px',field:'50px',compact:'44px',failure:'#ff453a'}))assert.equal(dimensions[key],expected,key)
+for(const [key,expected] of Object.entries({action:'34px',decision:'34px',shortcut:'28px',portrait:'34px',field:'50px',compact:'44px','scroll-rail':'28px','mark-step':'9px','widget-unit':'152px','widget-row':'139px','widget-wide':'644px','setup-preview':'486px',failure:'#ff453a'}))assert.equal(dimensions[key],expected,key)
 assert.match(activityList(),/data-detail="issue"[\s\S]*?data-phosphor="warning"/)
 assert.match(css,/\.activity\.issue>summary>span\{color:var\(--at-failure\)\}/)
 assert.equal(roles.expand,'arrows-out-simple')
@@ -124,6 +187,10 @@ assert.match(html,/href="\.\/assets\/AlloVariable\.woff2" as="font"/)
 assert.equal(createHash('sha256').update(read('assets/AlloVariable.woff2',null)).digest('hex'),'d7179b8324fe9bf458bf50a6d212c58d6e0dfbb49334899526f0852eed3b76f5')
 assert.match(read('licenses/Allo-OFL.txt'),/SIL OPEN FONT LICENSE/i)
 assert.match(read('licenses/Phosphor-MIT.txt'),/Phosphor Icons/)
+for(const [name,src] of Object.values(localMarks)){
+  assert.match(name,/^[a-z-]+-bold$/)
+  assert.ok(existsSync(dir+'assets/'+src),src)
+}
 for(const [name,key] of Object.entries(roles)){
   assert.ok(artwork[key],name)
   assert.doesNotMatch(artwork[key],/script|href=|<image|<foreign|\bon\w+=/i,key)
@@ -137,16 +204,19 @@ for(const name of ['left','right','message','hand','gear','send','search','switc
 for(const f of [...assets,...entries,'index.html','README.md']){
   if(f==='assets/AlloVariable.woff2')continue
   if(f.endsWith('.png')){
-    assert.equal(f,'assets/atop.png')
+    assert.ok(['assets/atop.png','assets/zoom.png','assets/twig.png'].includes(f))
+    if(f==='assets/twig.png')assert.equal(createHash('sha256').update(read(f,null)).digest('hex'),'3491cb9ae3f4fede13e13b1e48dbf5e456b114a88e92f31e90cc98ca671cb48b')
+    if(f==='assets/zoom.png')assert.equal(createHash('sha256').update(read(f,null)).digest('hex'),'40a8a4df3859ee01f662437e3d9fd05a9d798826ac85c2af69e12e2f4a1c7261')
     continue
   }
   assert.ok(/\.(js|css|svg|json|html|md)$/.test(f),f)
   const txt=read(f)
+  if(f.endsWith('.svg'))assert.doesNotMatch(txt,/<script|<foreignObject|\bon\w+\s*=|(?:xlink:)?href=['"](?!#)|url\(https?:/i,f)
   assert.doesNotMatch(txt,/figma\.com|SF Symbols|SF Pro|system-ui|apple-system|Ready for review/i,f)
   if(f.endsWith('.js')&&!f.endsWith('/icons.js'))assert.doesNotMatch(txt,/<svg(?! class="leaders")|<i class="ph-/i,f)
   assert.doesNotMatch(txt,/(?:\/Users\/|\/private\/tmp\/|(?:node|file)-id=|gh[pousr]_[a-z0-9]{25,}|BEGIN [A-Z ]+PRIVATE KEY)/i,f)
   for(const link of txt.matchAll(/https?:\/\/([^/\s"'<>]+)/g))assert.ok(['github.com','itsgracefrancia.github.io','www.w3.org','developer.apple.com','webkit.org'].includes(link[1]),'Unexpected host in '+f)
 }
 console.log(components.filter(c=>c.group!=='Widgets').length+' components · '+widgets.length+' widgets · '+settings.groups.flatMap(g=>g.items).length+' Settings destinations · '+values.size+' design values')
-console.log(agents.length+' agents · '+totalSessions+' sessions · '+search.length+' search results · '+Object.keys(artwork).length+' Phosphor SVGs')
+console.log(agents.length+' agents · '+totalSessions+' sessions · '+search.length+' search results · '+(Object.keys(artwork).length+Object.keys(localMarks).length)+' Phosphor SVGs')
 console.log('All offline checks passed.')

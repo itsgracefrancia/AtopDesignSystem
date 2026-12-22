@@ -40,7 +40,7 @@
       "spacing",
       "Spacing & focus",
       "Put spacing inside the sheet.",
-      "Start content 8 pt below the menu bar. Keep 18 pt at each side of the sheet, 16 pt inside the agent roster and 12 pt between tiles. Use 34 pt portraits on expanded surfaces. Add a neutral inset line for text focus.",
+      "Start content 8 pt below the menu bar. Keep 18 pt at each side of the sheet, 16 pt inside the agent roster and 12 pt between tiles. Use 34 pt portraits on expanded surfaces. Give text inputs a neutral inset focus line.",
       "sessions"
     ],
     [
@@ -54,7 +54,7 @@
       "motion",
       "Motion & return",
       "Keep the anchor still.",
-      "Expand down from the top center. Use a short fade for feedback. Defer rearranging agents while a pointer or keyboard focus is on a target. With Reduce Motion, update in place and restore focus after returning.",
+      "Expand from the top center. Slide only the widget grid when a collection fills. Keep the new widget selected. Defer reordering while a pointer or keyboard focus is on a target. With Reduce Motion, update in place and restore focus.",
       "collapsed-notch"
     ]
   ]
